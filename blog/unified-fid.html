@@ -347,6 +347,7 @@ blockquote p:last-child{margin-bottom:0}
   .lead-in{font-size:14.5px}
 }
 </style>
+<link rel="stylesheet" href="article-contents.css">
 </head>
 <body>
 
@@ -375,19 +376,18 @@ blockquote p:last-child{margin-bottom:0}
 
 <article>
 
-<header class="post-head">
-  <h1>分久必合：统一伪造图像检测
+<header class="post-head"><h1><span class="title-lead">分久必合：</span>统一伪造图像检测
     <small>Unified Fake Image Detection</small>
-  </h1>
-  <div class="byline">周吉喆&nbsp;·&nbsp;2026 年 8 月 28 日</div>
-  <div class="viewcount" id="read-count" hidden></div>
-  <div class="listen-top">
+  </h1><div class="post-meta"><div class="byline">周吉喆&nbsp;·&nbsp;2026 年 8 月 28 日</div><div class="listen-top">
     <button class="listen-btn" id="listen-top-btn" type="button" aria-label="听本文" title="听本文">
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
       <span id="listen-lab">听本文</span>
     </button>
-  </div>
-</header>
+  </div><details class="section-menu"><summary>目录</summary><nav aria-label="目录"><a href="#emergence">悖论的出现</a>
+<a href="#split-and-unification">赛道的分与合</a>
+<a href="#bp-definition">BP 定义</a>
+<a href="#research-blueprint">研究蓝图</a>
+<a href="#closing-thoughts">写在最后</a></nav></details></div><div class="viewcount" id="read-count" hidden></div></header>
 
 <p>大家猜猜看下面这张聊天截图用了什么伪造手法：</p>
 
@@ -416,7 +416,7 @@ blockquote p:last-child{margin-bottom:0}
 <p><strong>需要说明的是，你的答案对应了你需要调用什么样的伪造图像检测模型</strong>，因为现有的图像被动取证研究基本拆分为了多个独立的赛道<sup class="cite"><a href="#r1">[1]</a></sup>，这些赛道主要<strong>包括但不限于</strong> AIGC （整图生成）检测，（自然）图像（部分）篡改检测，（纯）文档（图像）篡改检测，Deepfake（伪造人脸）检测等。
 而且这些赛道的模型是不互通的<sup class="cite"><a href="#r1">[1]</a></sup>，也就是一个图像篡改检测模型不能检测文档篡改图像，一个 Deepfake 检测器也对 AIGC 的人脸不起效，以此类推。当然你可以硬用 deepfake 检测器检测 AIGC 图像，只不过结果是类似随机猜测，没有参考价值而已。</p>
 
-<h2><span class="num">一</span>悖论的出现</h2>
+<h2 id="emergence"><span class="num">一</span>悖论的出现</h2>
 
 <p>那么在实际中，对这张聊天截图进行真伪的检测就陷入了一个「<strong>预判悖论</strong>」：</p>
 
@@ -432,7 +432,7 @@ blockquote p:last-child{margin-bottom:0}
 <p>其实我认为「伪造图像」这个词本身就有统一的意思——它代表对伪造类型不设限，此前在学术上也没有人定义过伪造图像。但经过和<strong>吕建成</strong>老师的讨论，我还是把「统一」单独强调出来，作为这个任务的核心思想。</p>
 </div>
 
-<h2><span class="num">二</span>图像被动取证赛道的分与合</h2>
+<h2 id="split-and-unification"><span class="num">二</span>图像被动取证赛道的分与合</h2>
 
 <p>在我们继续深入 <abbr class="ufid">Unified FID</abbr> 之前，有一个必要讲的问题是，为什么图像被动取证领域或者叫内容安全领域发展成了（至少）四条完全独立的赛道呢，难道研究者们没有考虑实际应用情况？</p>
 
@@ -460,7 +460,7 @@ blockquote p:last-child{margin-bottom:0}
 
 <div class="keysent">当伪造手段走向统一的时候，伪造检测手段也必然走向统一。</div>
 
-<h2><span class="num">三</span>统一伪造图像检测任务的BP定义</h2>
+<h2 id="bp-definition"><span class="num">三</span>统一伪造图像检测任务的BP定义</h2>
 
 <h3><span class="num">3.1</span>统一伪造图像检测 = AIGC 检测吗</h3>
 
@@ -508,7 +508,7 @@ blockquote p:last-child{margin-bottom:0}
 
 <div class="keysent">但迄今为止，专才打败通才是常态，构建一个能超越多个专才的通才模型，是很难也很罕见的。</div>
 
-<h2><span class="num">四</span>统一伪造图像检测任务的研究蓝图</h2>
+<h2 id="research-blueprint"><span class="num">四</span>统一伪造图像检测任务的研究蓝图</h2>
 
 <p>那 <abbr class="ufid">Unified FID</abbr> 到底难在哪里，我们下面将梳理研究蓝图（blueprint）并逐点分析：</p>
 
@@ -602,7 +602,7 @@ blockquote p:last-child{margin-bottom:0}
 
 <p>现有研究对同步演进的关注还比较少，但这个问题一定会随着 agent 的发展被迅速重视起来：如何评估与表征 agent 能力、如何动态调整 agent 编排策略，都将成为未来的核心研究点。TTT（测试时训练）与 TTA（测试时适应）可以让模型在推理阶段自主对齐新出现的专家或 agent；在此基础上，持续学习与 RSI（递归自我改进）等技术，将是这一类问题的重要发力点。尤其 RSI 可以不断基于 agent 自身来持续告诉系统「这个 agent 现在会什么」，形成由 agent 自己构造任务、自己评判结果、再据此改写编排策略与工具调用的自我迭代闭环。RSI 的可信反馈、漂移避免等问题也将会是后续研究的重点。</p>
 
-<h2><span class="num">五</span>写在最后</h2>
+<h2 id="closing-thoughts"><span class="num">五</span>写在最后</h2>
 
 <p>综上我们大概梳理了 <abbr class="ufid">Unified FID</abbr> 这个任务的背景、定义、三条技术路线、各个路线对应的科学问题以及潜在的解决方案。这相当于为我们组过去 1-2 年的关键研究工作做了一个快速总结和对 <abbr class="ufid">Unified FID</abbr> 问题的阐述做了一个简单的开场。关于 <abbr class="ufid">Unified FID</abbr> 一些具体技术路线的可行性分析和潜力研判我会放到后一篇博文继续深入分析。</p>
 
@@ -1039,5 +1039,6 @@ blockquote p:last-child{margin-bottom:0}
 })();
 </script>
 
+<script src="article-contents.js"></script>
 </body>
 </html>

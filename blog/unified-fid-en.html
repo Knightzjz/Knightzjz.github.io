@@ -346,6 +346,7 @@ blockquote p:last-child{margin-bottom:0}
   .lead-in{font-size:14.5px}
 }
 </style>
+<link rel="stylesheet" href="article-contents.css">
 </head>
 <body>
 
@@ -374,19 +375,18 @@ blockquote p:last-child{margin-bottom:0}
 
 <article>
 
-<header class="post-head">
-  <h1>What Has Long Been Split Shall Unite: Unified Fake Image Detection
+<header class="post-head"><h1>What Has Long Been Split Shall Unite: Unified Fake Image Detection
     <small>Unified FID</small>
-  </h1>
-  <div class="byline">Ji-Zhe Zhou&nbsp;·&nbsp;August 28, 2026</div>
-  <div class="viewcount" id="read-count" hidden></div>
-  <div class="listen-top">
+  </h1><div class="post-meta"><div class="byline">Ji-Zhe Zhou&nbsp;·&nbsp;August 28, 2026</div><div class="listen-top">
     <button class="listen-btn" id="listen-top-btn" type="button" aria-label="Listen to this article" title="Listen to this article">
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
       <span id="listen-lab">Listen</span>
     </button>
-  </div>
-</header>
+  </div><details class="section-menu"><summary>Contents</summary><nav aria-label="Contents"><a href="#emergence">The paradox</a>
+<a href="#split-and-unification">Split and unification</a>
+<a href="#bp-definition">B/P definition</a>
+<a href="#research-blueprint">Research blueprint</a>
+<a href="#closing-thoughts">Closing thoughts</a></nav></details></div><div class="viewcount" id="read-count" hidden></div></header>
 
 <p>Take a guess: which forgery method was used to create the chat screenshot below?</p>
 
@@ -414,7 +414,7 @@ blockquote p:last-child{margin-bottom:0}
 
 <p>Your answer determines which fake-image detection model you need to use. Existing research on passive image forensics is essentially divided into several independent tracks. These include, but are not limited to, AIGC detection (whole-image generation), detection of partial tampering in natural images, tampering detection in (pure) document images, and Deepfake detection (face forgery)<sup class="cite"><a href="#r1">[1]</a></sup>. Moreover, models across these tracks are not interchangeable: an image tampering detector cannot detect tampered document images, a Deepfake detector is ineffective on faces in AIGC images, and so on<sup class="cite"><a href="#r1">[1]</a></sup>. Of course, applying a Deepfake detector to an AIGC image yields results little better than a random guess, offering no useful guidance.</p>
 
-<h2><span class="num">1</span>The Emergence of a Paradox</h2>
+<h2 id="emergence"><span class="num">1</span>The Emergence of a Paradox</h2>
 
 <p>In practice, then, checking the authenticity of this chat screenshot leads us into a "<strong>Preset Paradox</strong>":</p>
 
@@ -430,7 +430,7 @@ blockquote p:last-child{margin-bottom:0}
 <p>In fact, I think the term "fake image" is inherently unifying: it places no restriction on the type of forgery, and no one had previously defined the term in academic research. Still, after discussing this with Professor Jiancheng Lv, I decided to emphasize "Unified" separately as the task's central idea.</p>
 </div>
 
-<h2><span class="num">2</span>Split and Unification in Passive Image Forensics</h2>
+<h2 id="split-and-unification"><span class="num">2</span>Split and Unification in Passive Image Forensics</h2>
 
 <p>Before we go further into <abbr class="ufid">Unified FID</abbr>, there is a question we need to address: why did passive image forensics, or content safety, develop into at least four completely independent tracks? Did researchers never consider how these methods would be used in practice?</p>
 
@@ -458,7 +458,7 @@ blockquote p:last-child{margin-bottom:0}
 
 <div class="keysent">When forgery methods converge, forgery detection must converge as well.</div>
 
-<h2><span class="num">3</span>The B/P Definition of Unified Fake Image Detection</h2>
+<h2 id="bp-definition"><span class="num">3</span>The B/P Definition of Unified Fake Image Detection</h2>
 
 <h3><span class="num">3.1</span>Is Unified FID Just AIGC Detection?</h3>
 
@@ -510,7 +510,7 @@ blockquote p:last-child{margin-bottom:0}
 
 <div class="keysent">Yet specialists beating polymaths remains the norm. A polymath that outperforms multiple specialists is difficult to build, and rare.</div>
 
-<h2><span class="num">4</span>A Research Blueprint for Unified Fake Image Detection</h2>
+<h2 id="research-blueprint"><span class="num">4</span>A Research Blueprint for Unified Fake Image Detection</h2>
 
 <p>So what makes <abbr class="ufid">Unified FID</abbr> difficult? Let us lay out the research blueprint and examine it point by point.</p>
 
@@ -604,7 +604,7 @@ blockquote p:last-child{margin-bottom:0}
 
 <p>The coordinated evolution of large and small models has received relatively little research attention so far, but this issue will quickly gain prominence as agents continue to advance. Evaluating and characterizing agent capabilities, together with dynamically adjusting agent orchestration strategies, will become central research questions. Test-time training (TTT) and test-time adaptation (TTA) can enable models to autonomously adapt to newly emerging experts or agents during inference. Building on these approaches, continual learning and recursive self-improvement (RSI) will be important avenues for addressing this class of problems. RSI, in particular, can enable agents themselves to continually inform the system of "what this agent can do now." An agent generates its own tasks, evaluates its own results, and uses those evaluations to update orchestration strategies and tool-use policies, forming an iterative feedback loop. Questions of trustworthy feedback and drift avoidance in RSI will also become important directions for future research.</p>
 
-<h2><span class="num">5</span>Closing Thoughts</h2>
+<h2 id="closing-thoughts"><span class="num">5</span>Closing Thoughts</h2>
 
 <p>We have now outlined the background and definition of <abbr class="ufid">Unified FID</abbr>, its three technical routes, the scientific questions each raises, and some possible solutions. This is both a brief summary of our group's key research over the past 1-2 years and an opening account of the <abbr class="ufid">Unified FID</abbr> problem. In a follow-up post, I will look more closely at the feasibility and promise of specific technical approaches.</p>
 
@@ -1043,5 +1043,6 @@ blockquote p:last-child{margin-bottom:0}
 })();
 </script>
 
+<script src="article-contents.js"></script>
 </body>
 </html>
