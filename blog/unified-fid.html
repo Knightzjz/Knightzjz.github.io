@@ -102,7 +102,7 @@ h1 small{display:block;margin-top:18px;font-family:Georgia,"Times New Roman",ser
 .listen-btn:hover{border-color:var(--accent);color:var(--accent)}
 .listen-btn:active{transform:scale(.94)}
 .listen-btn[hidden]{display:none}
-/* 报告下载按钮 — 与主页共用同一个下载计数 key */
+/* 报告下载按钮 — 仅中文博文提供该中文 PDF 的下载入口（下箭头图标 + 文件名），悬停浮层显示下载计数 */
 .listen-top{gap:10px;flex-wrap:wrap}
 a.listen-btn{text-decoration:none}
 .listen-top .dl-report{position:relative;border-color:var(--accent);color:var(--accent)}
@@ -536,7 +536,7 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
     </button>
     <a class="listen-btn dl-report" id="report-dl" href="/downloads/unified-fake-image-detection.pdf" download="统一的伪造图像检测.pdf" aria-label="下载《统一的伪造图像检测》报告版 PDF（原版，37 页，约 9.6 MB），悬停可查看当前下载次数" aria-describedby="report-dl-tip">
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-      <span>下载《统一的伪造图像检测》报告版 PDF</span>
+      <span>《统一的伪造图像检测》报告版 PDF</span>
       <span class="dl-tip" id="report-dl-tip" role="tooltip">当前下载次数：<b id="report-dl-count">13</b></span>
     </a>
   </div>
@@ -1197,7 +1197,7 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
 })();
 
 /* 报告下载计数 — 计数默认隐藏，悬停/聚焦按钮时浮出「当前下载次数」。
-   与英文博文共用同一 countapi key，中英两处下载合并累计；
+   英文博文不再提供该中文 PDF 的下载入口，此处为唯一下载入口；
    显示从 13 起步：显示值 = API 原始计数 + BASE。 */
 (function(){
   var KEY = 'knightzjz-report-unified-fid-downloads';
