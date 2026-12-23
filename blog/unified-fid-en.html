@@ -99,6 +99,13 @@ h1 small{display:block;margin-top:18px;font-family:Georgia,"Times New Roman",ser
 .listen-btn:hover{border-color:var(--accent);color:var(--accent)}
 .listen-btn:active{transform:scale(.94)}
 .listen-btn[hidden]{display:none}
+/* Report download button — shares one download counter with the homepage */
+.listen-top{gap:10px;flex-wrap:wrap}
+a.listen-btn{text-decoration:none}
+.listen-top .dl-report{border-color:var(--accent);color:var(--accent)}
+.listen-top .dl-report:hover{background:var(--accent);color:#fff}
+.dl-count{font-variant-numeric:tabular-nums;opacity:.85}
+.dl-count:empty{display:none}
 #listen-toggle{width:48px;height:48px;color:var(--accent)}
 #listen-toggle .ic{display:none}
 #listen-toggle.idle .ic-speaker{display:block}
@@ -386,6 +393,11 @@ blockquote p:last-child{margin-bottom:0}
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
       <span id="listen-lab">Listen</span>
     </button>
+    <a class="listen-btn dl-report" id="report-dl" href="/downloads/unified-fake-image-detection.pdf" download="统一的伪造图像检测.pdf" title="Download the report PDF: Unified Fake Image Detection (Chinese edition, 37 pages, 9.6 MB)">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+      <span>Download Report PDF: Unified Fake Image Detection</span>
+      <span class="dl-count" id="report-dl-count" title="Total downloads"></span>
+    </a>
   </div>
 <details class="section-menu"><summary>Contents</summary><nav aria-label="Contents"><a href="#emergence">The paradox</a>
 <a href="#split-and-unification">Split and unification</a>
@@ -1046,6 +1058,51 @@ blockquote p:last-child{margin-bottom:0}
       }
     })
     .catch(function(){}); // silent: never affect the read counter or the page
+})();
+
+/* Report download counter — shares the SAME countapi key with the homepage
+   and the Chinese article, so all downloads merge into one total. */
+(function(){
+  var KEY = 'knightzjz-report-unified-fid-downloads';
+  var CACHE_KEY = 'report_dl_count_cache';
+  var btn = document.getElementById('report-dl');
+  var el = document.getElementById('report-dl-count');
+  if(!btn) return;
+
+  function render(v){
+    v = Number(v);
+    if(!Number.isFinite(v)) return;
+    if(el){
+      el.textContent = '(' + v.toLocaleString() + ')';
+      el.title = v.toLocaleString() + ' downloads';
+    }
+    try { localStorage.setItem(CACHE_KEY, String(v)); } catch(_){}
+  }
+  function showCached(){
+    var c = null; try { c = localStorage.getItem(CACHE_KEY); } catch(_){}
+    if(c !== null && Number.isFinite(Number(c))) render(c);
+  }
+
+  btn.addEventListener('click', function(){
+    fetch('https://countapi.mileshilliard.com/api/v1/hit/' + KEY)
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j && j.value !== undefined && j.value !== null) render(j.value);
+      })
+      .catch(function(){
+        var c = null; try { c = localStorage.getItem(CACHE_KEY); } catch(_){}
+        if(c !== null && Number.isFinite(Number(c))) render(Number(c) + 1);
+      });
+  });
+
+  fetch('https://countapi.mileshilliard.com/api/v1/get/' + KEY)
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(j && j.value !== undefined && j.value !== null) render(j.value);
+      else if (j && /not found/i.test(j.error || '')) render(0);
+      else showCached();
+    })
+    .catch(showCached);
 })();
 </script>
 

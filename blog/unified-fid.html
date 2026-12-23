@@ -98,6 +98,13 @@ h1 small{display:block;margin-top:18px;font-family:Georgia,"Times New Roman",ser
 .listen-btn:hover{border-color:var(--accent);color:var(--accent)}
 .listen-btn:active{transform:scale(.94)}
 .listen-btn[hidden]{display:none}
+/* 报告下载按钮 — 与主页共用同一个下载计数 key */
+.listen-top{gap:10px;flex-wrap:wrap}
+a.listen-btn{text-decoration:none}
+.listen-top .dl-report{border-color:var(--accent);color:var(--accent)}
+.listen-top .dl-report:hover{background:var(--accent);color:#fff}
+.dl-count{font-variant-numeric:tabular-nums;opacity:.85}
+.dl-count:empty{display:none}
 #listen-toggle{width:48px;height:48px;color:var(--accent)}
 #listen-toggle .ic{display:none}
 #listen-toggle.idle .ic-speaker{display:block}
@@ -387,6 +394,11 @@ blockquote p:last-child{margin-bottom:0}
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
       <span id="listen-lab">听本文</span>
     </button>
+    <a class="listen-btn dl-report" id="report-dl" href="/downloads/unified-fake-image-detection.pdf" download="统一的伪造图像检测.pdf" title="下载报告 PDF：《统一的伪造图像检测》（37 页，约 9.6 MB）">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+      <span>下载报告 PDF：《统一的伪造图像检测》</span>
+      <span class="dl-count" id="report-dl-count" title="Total downloads"></span>
+    </a>
   </div>
 <details class="section-menu"><summary>目录</summary><nav aria-label="目录"><a href="#emergence">悖论的出现</a>
 <a href="#split-and-unification">赛道的分与合</a>
@@ -1042,6 +1054,51 @@ blockquote p:last-child{margin-bottom:0}
       }
     })
     .catch(function(){}); // 静默失败：绝不拖累阅读计数与页面功能
+})();
+
+/* 报告下载计数 — 与主页（index.html）共用同一 countapi key，
+   主页按钮、中文博文按钮、英文博文按钮三处下载合并累计到同一个数。 */
+(function(){
+  var KEY = 'knightzjz-report-unified-fid-downloads';
+  var CACHE_KEY = 'report_dl_count_cache';
+  var btn = document.getElementById('report-dl');
+  var el = document.getElementById('report-dl-count');
+  if(!btn) return;
+
+  function render(v){
+    v = Number(v);
+    if(!Number.isFinite(v)) return;
+    if(el){
+      el.textContent = '(' + v.toLocaleString() + ')';
+      el.title = v.toLocaleString() + ' downloads';
+    }
+    try { localStorage.setItem(CACHE_KEY, String(v)); } catch(_){}
+  }
+  function showCached(){
+    var c = null; try { c = localStorage.getItem(CACHE_KEY); } catch(_){}
+    if(c !== null && Number.isFinite(Number(c))) render(c);
+  }
+
+  btn.addEventListener('click', function(){
+    fetch('https://countapi.mileshilliard.com/api/v1/hit/' + KEY)
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j && j.value !== undefined && j.value !== null) render(j.value);
+      })
+      .catch(function(){
+        var c = null; try { c = localStorage.getItem(CACHE_KEY); } catch(_){}
+        if(c !== null && Number.isFinite(Number(c))) render(Number(c) + 1);
+      });
+  });
+
+  fetch('https://countapi.mileshilliard.com/api/v1/get/' + KEY)
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(j && j.value !== undefined && j.value !== null) render(j.value);
+      else if (j && /not found/i.test(j.error || '')) render(0);
+      else showCached();
+    })
+    .catch(showCached);
 })();
 </script>
 
