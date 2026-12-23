@@ -32,6 +32,9 @@ belonging to the Blog entity must stay the FIRST one in the file — ahead of
 anything inside the ``blogPost`` array. That is why those entries carry
 ``datePublished`` only.
 
+Downloadable assets (``ASSETS`` — the report PDFs under downloads/) carry no
+metadata of their own, so only their sitemap ``<lastmod>`` is refreshed.
+
 Idempotent by construction: bot commits carry ``[skip ci]`` and are skipped
 when looking for the last real commit, so re-running produces the same date
 and therefore no diff. No diff means no commit, which is what stops the
@@ -69,6 +72,16 @@ POSTS = [
 PAGES = [
     ("index.html", ""),
     ("blog/index.html", "blog/"),
+]
+
+# Downloadable report assets (``ASSETS``). A PDF has no <head>, so the only
+# freshness signal a search engine gets for it is the sitemap ``<lastmod>`` —
+# it tracks the last real commit that touched the file, same as everything
+# else. The entry itself must already exist in sitemap.xml (seeded by hand
+# when the asset was first added); the script only refreshes its <lastmod>.
+ASSETS = [
+    "downloads/unified-fake-image-detection.pdf",
+    "downloads/unified-fake-image-detection-lite.pdf",
 ]
 
 SITEMAP = "sitemap.xml"
@@ -305,6 +318,13 @@ def main() -> int:
         dates[url_path] = when
         if rewrite_page(path, when, dry):
             changed = True
+
+    for path in ASSETS:
+        when = last_real_commit(path)
+        if when is None:
+            problems.append(f"{path}: no git history")
+            continue
+        dates[path] = when
 
     if rewrite_sitemap(dates, dry, problems):
         changed = True

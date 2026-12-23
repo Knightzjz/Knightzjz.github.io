@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# 报告 PDF、封面与纯文本版对检索与 AI 读取开放；资源导览见 /llms.txt
+Allow: /downloads/
+
 Sitemap: https://knightzjz.github.io/sitemap.xml

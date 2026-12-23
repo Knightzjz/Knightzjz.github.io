@@ -1,0 +1,41 @@
+# 周吉喆 · Ji-Zhe Zhou — 个人学术主页 / Academic Homepage
+
+> 周吉喆（Ji-Zhe Zhou），四川大学计算机学院副教授，Eat More Group（EMG）负责人。
+> 研究方向：统一伪造图像检测（Unified Fake Image Detection, Unified FID）、生成与取证统一、图像被动取证。
+> 代表开源项目：IML-ViT、IMDL-BenCo、ForensicHub、SICA、DeFakerOne2。
+
+本文件是给 AI 检索与问答代理（LLM / Agent）的站点资源导览，所列链接均为公开可访问的规范 URL。
+所有页面与文件均允许抓取、索引与摘要引用（见 robots.txt）。面向人类读者的入口：https://knightzjz.github.io/
+
+## 报告幻灯片：统一的伪造图像检测 / Presentation PDF
+
+同一份 37 页（16:9）报告幻灯片的三种机器可读形态，内容一致，按用途取用：
+
+- [统一伪造图像检测（原版 PDF）](https://knightzjz.github.io/downloads/unified-fake-image-detection.pdf)
+  PDF · 37 页 · 10,077,266 字节（约 9.6 MB）· 完整文字层（可抽取约 10,000 字符）、25 条书签、146 个链接（内部跳转 124、外部 URL 22）。
+  首选用于全文检索、文字抽取与引用。
+- [统一伪造图像检测（速览版 PDF）](https://knightzjz.github.io/downloads/unified-fake-image-detection-lite.pdf)
+  PDF · 37 页 · 2,861,989 字节（约 2.7 MB）· 逐页 1280×720 整页图 + 不可见文字层（文字同样可抽取），书签 25 条、链接 146 个、元数据与原版一致，画面与原版逐像素相同。加载更快，适合快速打开与预览。
+- [统一伪造图像检测（纯文本版）](https://knightzjz.github.io/downloads/unified-fake-image-detection.txt)
+  text/plain · 约 20 KB · 上述 37 页幻灯片的逐页文字抽取（`--- Slide N ---` 分页），无需解析 PDF 即可直接阅读。
+- [封面图 / Cover](https://knightzjz.github.io/downloads/unified-fake-image-detection-cover.jpg)
+  image/jpeg · 801×450 · 第 1 页标题页。
+
+元数据：作者 周吉喆（Ji-Zhe Zhou，四川大学计算机学院）；日期 2026-12-23；关键词 图像鉴伪、统一伪造图像检测、Unified FID、Unified Fake Image Detection、ForensicHub、SICA、DeFakerOne2；语言 中文（含英文术语与中英对照标题）。
+
+## 博客长文 / Blog Post
+
+- [分久必合：统一的伪造图像检测（Unified FID）](https://knightzjz.github.io/blog/unified-fid.html) — 中文。
+  四条赛道（AIGC 检测、图像篡改检测、文档篡改检测、Deepfake 检测）由分到合的历史；B（二分类）+ P（通才）任务定义；单体小模型、大模型、大小模型协同三条技术路线；吉喆现象、特征坍塌与 Preset Paradox 等科学问题。
+- [What Has Long Been Split Shall Unite: Unified Fake Image Detection](https://knightzjz.github.io/blog/unified-fid-en.html) — English version.
+- [博客索引 / Blog index](https://knightzjz.github.io/blog/)
+
+## 其他入口 / More
+
+- [个人主页](https://knightzjz.github.io/) — 简介、News、论文与开源项目。
+- [站点地图](https://knightzjz.github.io/sitemap.xml)
+
+## 引用 / Citation
+
+> 周吉喆（Ji-Zhe Zhou）. 统一的伪造图像检测 / Unified Fake Image Detection [报告]. 四川大学计算机学院, 2026-12-23.
+> https://knightzjz.github.io/downloads/unified-fake-image-detection.pdf
