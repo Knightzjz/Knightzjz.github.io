@@ -101,10 +101,18 @@ h1 small{display:block;margin-top:18px;font-family:Georgia,"Times New Roman",ser
 /* 报告下载按钮 — 与主页共用同一个下载计数 key */
 .listen-top{gap:10px;flex-wrap:wrap}
 a.listen-btn{text-decoration:none}
-.listen-top .dl-report{border-color:var(--accent);color:var(--accent)}
-.listen-top .dl-report:hover{background:var(--accent);color:#fff}
-.dl-count{font-variant-numeric:tabular-nums;opacity:.85}
-.dl-count:empty{display:none}
+.listen-top .dl-report{position:relative;border-color:var(--accent);color:var(--accent)}
+.listen-top .dl-report:hover,.listen-top .dl-report:focus-visible{background:var(--accent);color:#fff}
+.dl-tip{position:absolute;left:50%;top:calc(100% + 11px);transform:translate(-50%,-4px);
+  padding:6px 12px;border-radius:8px;white-space:nowrap;pointer-events:none;
+  background:var(--ink);color:var(--bg);font-size:12px;font-weight:400;line-height:1.7;
+  letter-spacing:.02em;box-shadow:0 10px 24px rgba(40,32,20,.22);
+  opacity:0;visibility:hidden;z-index:120;
+  transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.dl-tip::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;
+  background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+.dl-report:hover .dl-tip,.dl-report:focus-visible .dl-tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dl-tip b{font-weight:700;font-variant-numeric:tabular-nums;color:#f5c98a;margin-left:2px}
 #listen-toggle{width:48px;height:48px;color:var(--accent)}
 #listen-toggle .ic{display:none}
 #listen-toggle.idle .ic-speaker{display:block}
@@ -394,10 +402,10 @@ blockquote p:last-child{margin-bottom:0}
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
       <span id="listen-lab">听本文</span>
     </button>
-    <a class="listen-btn dl-report" id="report-dl" href="/downloads/unified-fake-image-detection.pdf" download="统一的伪造图像检测.pdf" title="下载报告 PDF：《统一的伪造图像检测》（37 页，约 9.6 MB）">
+    <a class="listen-btn dl-report" id="report-dl" href="/downloads/unified-fake-image-detection.pdf" download="统一的伪造图像检测.pdf" aria-label="下载《统一的伪造图像检测》报告版 PDF，悬停可查看当前下载次数" aria-describedby="report-dl-tip">
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-      <span>下载报告 PDF：《统一的伪造图像检测》</span>
-      <span class="dl-count" id="report-dl-count" title="Total downloads"></span>
+      <span>下载《统一的伪造图像检测》报告版 PDF</span>
+      <span class="dl-tip" id="report-dl-tip" role="tooltip">当前下载次数：<b id="report-dl-count">13</b></span>
     </a>
   </div>
 <details class="section-menu"><summary>目录</summary><nav aria-label="目录"><a href="#emergence">悖论的出现</a>
@@ -1056,46 +1064,55 @@ blockquote p:last-child{margin-bottom:0}
     .catch(function(){}); // 静默失败：绝不拖累阅读计数与页面功能
 })();
 
-/* 报告下载计数 — 与主页（index.html）共用同一 countapi key，
-   主页按钮、中文博文按钮、英文博文按钮三处下载合并累计到同一个数。 */
+/* 报告下载计数 — 计数默认隐藏，悬停/聚焦按钮时浮出「当前下载次数」。
+   与英文博文共用同一 countapi key，中英两处下载合并累计；
+   显示从 13 起步：显示值 = API 原始计数 + BASE。 */
 (function(){
   var KEY = 'knightzjz-report-unified-fid-downloads';
-  var CACHE_KEY = 'report_dl_count_cache';
+  var BASE = 13; // 起步值：当前下载次数从 13 开始
+  var CACHE_KEY = 'report_dl_count_cache'; // 缓存「已显示过的数字」（含 BASE）
   var btn = document.getElementById('report-dl');
   var el = document.getElementById('report-dl-count');
-  if(!btn) return;
+  if(!btn || !el) return;
 
-  function render(v){
-    v = Number(v);
-    if(!Number.isFinite(v)) return;
-    if(el){
-      el.textContent = '(' + v.toLocaleString() + ')';
-      el.title = v.toLocaleString() + ' downloads';
-    }
-    try { localStorage.setItem(CACHE_KEY, String(v)); } catch(_){}
+  function paint(shown){
+    shown = Number(shown);
+    if(!Number.isFinite(shown)) return;
+    el.textContent = shown.toLocaleString();
+  }
+  function show(raw){ // raw = API 原始计数
+    raw = Number(raw);
+    if(!Number.isFinite(raw)) return;
+    var shown = raw + BASE;
+    paint(shown);
+    try { localStorage.setItem(CACHE_KEY, String(shown)); } catch(_){}
+  }
+  function readCache(){
+    var c = null; try { c = localStorage.getItem(CACHE_KEY); } catch(_){}
+    return (c !== null && Number.isFinite(Number(c))) ? Number(c) : null;
   }
   function showCached(){
-    var c = null; try { c = localStorage.getItem(CACHE_KEY); } catch(_){}
-    if(c !== null && Number.isFinite(Number(c))) render(c);
+    var c = readCache();
+    paint(c !== null ? c : BASE);
   }
 
   btn.addEventListener('click', function(){
     fetch('https://countapi.mileshilliard.com/api/v1/hit/' + KEY)
       .then(function(r){ return r.json(); })
       .then(function(j){
-        if(j && j.value !== undefined && j.value !== null) render(j.value);
+        if(j && j.value !== undefined && j.value !== null) show(j.value);
       })
       .catch(function(){
-        var c = null; try { c = localStorage.getItem(CACHE_KEY); } catch(_){}
-        if(c !== null && Number.isFinite(Number(c))) render(Number(c) + 1);
+        var c = readCache();
+        if(c !== null){ paint(c + 1); try { localStorage.setItem(CACHE_KEY, String(c + 1)); } catch(_){} }
       });
   });
 
   fetch('https://countapi.mileshilliard.com/api/v1/get/' + KEY)
     .then(function(r){ return r.json(); })
     .then(function(j){
-      if(j && j.value !== undefined && j.value !== null) render(j.value);
-      else if (j && /not found/i.test(j.error || '')) render(0);
+      if(j && j.value !== undefined && j.value !== null) show(j.value);
+      else if(j && /not found/i.test(j.error || '')) show(0);
       else showCached();
     })
     .catch(showCached);
