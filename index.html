@@ -782,6 +782,19 @@ a.research-keyword:focus-visible {
   color: #8b5e5e;
   border-color: #c9a0a0;
 }
+/* 重点方向标签（预训练 / 基模）：实心渐变，比 honor-tag 更醒目；白字对渐变两端对比度均 ≥ 5:1 */
+.track-tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  display: inline-block;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1e40af, #2563eb);
+  box-shadow: 0 1px 3px rgba(30, 64, 175, 0.3);
+}
 
 /* ============================================================
    Sections
@@ -1789,7 +1802,8 @@ a.research-keyword:focus-visible {
           <div class="student-card-header">
             <div class="student-avatar" style="background: linear-gradient(135deg, #be185d, #f472b6);">冯凯文</div>
             <div class="student-info">
-              <p class="student-role">Master · Intern @ 蚂蚁安全</p>
+              <p class="student-role">Master · Intern @ 蚂蚁基模 (Ant Foundation Model)</p>
+              <div class="student-honors"><span class="track-tag">基模</span></div>
             </div>
           </div>
           <p class="student-research">伪造图像检测</p>
@@ -1885,7 +1899,7 @@ a.research-keyword:focus-visible {
             <div class="student-avatar" style="background: linear-gradient(135deg, #0f766e, #2563eb);">朱学康</div>
             <div class="student-info">
               <p class="student-role">Master → 蚂蚁安全</p>
-              <div class="student-honors"><span class="honor-tag">蚂蚁光鉴 Team Leader</span></div>
+              <div class="student-honors"><span class="track-tag">基模</span> <span class="honor-tag">蚂蚁光鉴 Team Leader</span></div>
             </div>
           </div>
           <p class="student-research">生成与取证统一</p>
@@ -1906,8 +1920,8 @@ a.research-keyword:focus-visible {
           <div class="student-card-header">
             <div class="student-avatar" style="background: linear-gradient(135deg, #2563eb, #60a5fa);">马晓晨</div>
             <div class="student-info">
-              <p class="student-role">PhD @ HKUST · Intern @ 腾讯混元 (Tencent Hunyuan)</p>
-              <div class="student-honors"><span class="honor-tag">优秀毕业论文</span></div>
+              <p class="student-role">PhD @ HKUST · 腾讯混元预训练 (Hunyuan Pretraining)</p>
+              <div class="student-honors"><span class="track-tag">预训练</span> <span class="honor-tag">优秀毕业论文</span></div>
             </div>
           </div>
           <p class="student-research">图像篡改检测</p>
