@@ -1198,17 +1198,21 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
 
 /* 报告下载计数 — 计数默认隐藏，悬停/聚焦按钮时浮出「当前下载次数」。
    与主页 News 的「速览版 PDF 下载」共用同一个 countapi key：两处下载合并累计。
-   显示从 13 起步：显示值 = API 原始计数 + BASE。 */
+   显示从 13 起步：显示值 = API 原始计数 + BASE。
+   除首次加载外，页面重新可见/获得焦点/从往返缓存恢复，以及其他标签页更新了
+   计数时都会刷新，避免「刚下载完切回来数字没变」。 */
 (function(){
-  var KEY = 'knightzjz-report-unified-fid-downloads-v2';
+  var KEY = 'knightzjz-report-unified-fid-downloads-v3';
   var BASE = 13; // 起步值：当前下载次数从 13 开始
-  var CACHE_KEY = 'report_dl_count_cache_v2'; // 缓存「已显示过的数字」（含 BASE）
+  var CACHE_KEY = 'report_dl_count_cache_v3'; // 缓存「已显示过的数字」（含 BASE）
   var API = 'https://countapi.mileshilliard.com/api/v1/';
   var btn = document.getElementById('report-dl');
   var el = document.getElementById('report-dl-count');
   if(!btn || !el) return;
   var current = null; // 当前显示值
   var clicked = false; // 本次页面加载期间是否已点过下载（防止慢 GET 把乐观 +1 盖回去）
+  var pulling = false;
+  var lastPull = 0;
 
   function paint(shown){
     shown = Number(shown);
@@ -1230,6 +1234,26 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
     var c = readCache();
     paint(c !== null ? c : BASE);
   }
+  function applyGet(j){
+    var serverShown = (j && j.value !== undefined && j.value !== null) ? Number(j.value) + BASE : NaN;
+    if(Number.isFinite(serverShown)){
+      // 若点击后才有响应：只接受比当前显示更大的服务器值，不回退
+      if(clicked && current !== null && serverShown < current) return;
+      show(j.value);
+    }
+    else if(j && /not found/i.test(j.error || '')){
+      if(!(clicked && current !== null && current > BASE)) show(0);
+    }
+    else if(!clicked) showCached();
+  }
+  function pull(){
+    if(pulling) return;
+    pulling = true; lastPull = Date.now();
+    fetch(API + 'get/' + KEY)
+      .then(function(r){ return r.json(); })
+      .then(function(j){ pulling = false; applyGet(j); },
+            function(){ pulling = false; if(!clicked) showCached(); });
+  }
 
   btn.addEventListener('click', function(){
     clicked = true;
@@ -1249,21 +1273,22 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
       .catch(function(){}); // 失败时保留乐观 +1，不回退已显示的数字
   });
 
-  fetch(API + 'get/' + KEY)
-    .then(function(r){ return r.json(); })
-    .then(function(j){
-      var serverShown = (j && j.value !== undefined && j.value !== null) ? Number(j.value) + BASE : NaN;
-      if(Number.isFinite(serverShown)){
-        // 若点击后才有响应：只接受比当前显示更大的服务器值，不回退
-        if(clicked && current !== null && serverShown < current) return;
-        show(j.value);
-      }
-      else if(j && /not found/i.test(j.error || '')){
-        if(!(clicked && current !== null && current > BASE)) show(0);
-      }
-      else showCached();
-    })
-    .catch(function(){ if(!clicked) showCached(); });
+  // 回到该页面 / 从其他标签页切回来 / 前进后退恢复时重新拉取
+  function refresh(){
+    if(Date.now() - lastPull < 1200) return;
+    pull();
+  }
+  window.addEventListener('pageshow', function(e){ if(e.persisted) refresh(); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) refresh(); });
+  window.addEventListener('focus', refresh);
+  // 另一个标签页（如主页 News 点击下载）更新了计数缓存时，立即同步显示
+  window.addEventListener('storage', function(e){
+    if(e.key !== CACHE_KEY || e.newValue === null) return;
+    var v = Number(e.newValue);
+    if(Number.isFinite(v) && (current === null || v > current)) paint(v);
+  });
+
+  pull(); // 首次加载
 })();
 </script>
 
