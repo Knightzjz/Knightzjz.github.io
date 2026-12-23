@@ -365,11 +365,121 @@ blockquote p:last-child{margin-bottom:0}
   .ackcard{font-size:15.5px;padding:14px 18px}
   .lead-in{font-size:14.5px}
 }
+/* ══════════ 圣诞氛围皮肤（2026-12，整段可整体删除） ══════════ */
+/* 顶部「圣诞信笺」饰带：14px 糖果斜纹 + 9px 白色扇贝花边，下缘立体投影 */
+.xm-top { position: fixed; top: 0; left: 0; right: 0; height: 23px; z-index: 9999; pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(120, 20, 20, 0.2)); }
+.xm-top::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px;
+  background: repeating-linear-gradient(-45deg, #c81e1e 0 10px, #ffffff 10px 20px); }
+.xm-top::after { content: ""; position: absolute; top: 14px; left: 0; right: 0; height: 9px;
+  background: radial-gradient(circle at 7.5px 5.4px, #166534 0 1.35px, transparent 1.65px) 0 0 / 15px 9px repeat-x,
+    radial-gradient(circle at 7.5px 0, #ffffff 0 7px, transparent 7.4px) 0 0 / 15px 9px repeat-x; }
+/* 邮票 + 邮戳：宽屏时贴在右上角，窄屏收到顶部正中；都不挡导航 */
+.xm-mail { position: absolute; top: 7px; right: 16px; display: flex; align-items: flex-start; }
+.xm-stamp { width: 54px; height: auto; transform: rotate(6deg); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22)); }
+.xm-postmark { width: 86px; height: auto; margin: 8px -10px 0 0; transform: rotate(-8deg); opacity: 0.85; }
+@media (max-width: 1239px) {
+  .xm-mail { left: 50%; right: auto; top: 1px; transform: translateX(-50%); }
+  .xm-stamp { width: 30px; transform: rotate(-4deg); }
+  .xm-postmark { display: none; }
+}
+/* 主页 sticky 导航给饰带让出 12px 顶部空间 */
+.site-header { padding-top: calc(1rem + 12px); }
+@media (max-width: 768px) { .site-header { padding-top: calc(0.75rem + 12px); } }
+.xm-snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.xm-flake { position: absolute; top: -6vh; color: #9cc4ee; opacity: 0; line-height: 1; user-select: none;
+  animation: xm-fall linear infinite; text-shadow: 0 0 6px rgba(147, 197, 253, 0.45); }
+@keyframes xm-fall {
+  0%   { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.85; }
+  80%  { opacity: 0.6; }
+  100% { transform: translate3d(var(--xm-drift, 26px), 110vh, 0) rotate(200deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .xm-flake, .xm-cane, .xm-cane-g { animation: none; display: none; } }
+.xm-cane, .xm-cane-g { position: absolute; top: -8vh; opacity: 0; line-height: 0; background-size: contain;
+  background-repeat: no-repeat; background-position: center; animation: xm-fall-drop linear infinite; }
+.xm-cane { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 46'%3E%3Cdefs%3E%3Cpattern id='s' width='9' height='9' patternUnits='userSpaceOnUse' patternTransform='rotate%2838%29'%3E%3Crect width='9' height='9' fill='%23d81f2a'/%3E%3Crect width='3.6' height='9' fill='%23ffffff'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M12 42V16a8 8 0 0 1 16 0v7' fill='none' stroke='url%28%23s%29' stroke-width='7.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.xm-cane-g { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 46'%3E%3Cdefs%3E%3Cpattern id='s' width='9' height='9' patternUnits='userSpaceOnUse' patternTransform='rotate%2838%29'%3E%3Crect width='9' height='9' fill='%2315803d'/%3E%3Crect width='3.6' height='9' fill='%23ffffff'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M12 42V16a8 8 0 0 1 16 0v7' fill='none' stroke='url%28%23s%29' stroke-width='7.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+@keyframes xm-fall-drop {
+  0%   { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.5; }
+  80%  { opacity: 0.4; }
+  100% { transform: translate3d(var(--xm-drift, 24px), 110vh, 0) rotate(var(--xm-spin, 160deg)); opacity: 0; }
+}
+/* 圣诞树分隔：三层松枝 + 金星 + 彩球 + 金线 */
+.xm-tree { display: block; width: auto; height: 42px; overflow: visible; }
+/* 文章头部的短横线换成圣诞红绿 */
+header.post-head::before { display: none; }
+header.post-head .xm-tree { margin: 0 auto 20px; }
 </style>
 <link rel="stylesheet" href="article-contents.css">
 </head>
 <body>
 
+  <div class="xm-top" aria-hidden="true"><div class="xm-mail"><svg class="xm-postmark" width="86" height="50" viewBox="0 0 86 50" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="#15803d" stroke-width="1.3" stroke-linecap="round">
+    <path d="M2 14q4-2.6 8 0t8 0 8 0 8 0 8 0"/>
+    <path d="M2 25q4-2.6 8 0t8 0 8 0 8 0 8 0"/>
+    <path d="M2 36q4-2.6 8 0t8 0 8 0 8 0 8 0"/>
+    <circle cx="60" cy="25" r="17.5"/>
+    <circle cx="60" cy="25" r="12"/>
+  </g>
+  <text x="60" y="28" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="8" font-weight="700" fill="#166534">2027</text>
+</svg><svg class="xm-stamp" width="54" height="68" viewBox="0 0 64 80" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="xm-stamp-perf" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="80">
+      <rect width="64" height="80" fill="#fff"/>
+      <g fill="#000"><circle cx="4" cy="0" r="2.7"/><circle cx="12" cy="0" r="2.7"/><circle cx="20" cy="0" r="2.7"/><circle cx="28" cy="0" r="2.7"/><circle cx="36" cy="0" r="2.7"/><circle cx="44" cy="0" r="2.7"/><circle cx="52" cy="0" r="2.7"/><circle cx="60" cy="0" r="2.7"/><circle cx="4" cy="80" r="2.7"/><circle cx="12" cy="80" r="2.7"/><circle cx="20" cy="80" r="2.7"/><circle cx="28" cy="80" r="2.7"/><circle cx="36" cy="80" r="2.7"/><circle cx="44" cy="80" r="2.7"/><circle cx="52" cy="80" r="2.7"/><circle cx="60" cy="80" r="2.7"/><circle cx="0" cy="8" r="2.7"/><circle cx="0" cy="16" r="2.7"/><circle cx="0" cy="24" r="2.7"/><circle cx="0" cy="32" r="2.7"/><circle cx="0" cy="40" r="2.7"/><circle cx="0" cy="48" r="2.7"/><circle cx="0" cy="56" r="2.7"/><circle cx="0" cy="64" r="2.7"/><circle cx="0" cy="72" r="2.7"/><circle cx="64" cy="8" r="2.7"/><circle cx="64" cy="16" r="2.7"/><circle cx="64" cy="24" r="2.7"/><circle cx="64" cy="32" r="2.7"/><circle cx="64" cy="40" r="2.7"/><circle cx="64" cy="48" r="2.7"/><circle cx="64" cy="56" r="2.7"/><circle cx="64" cy="64" r="2.7"/><circle cx="64" cy="72" r="2.7"/></g>
+    </mask>
+    <linearGradient id="xm-stamp-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b91c1c"/><stop offset="1" stop-color="#7f1d1d"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="80" fill="#fffdf6" mask="url(#xm-stamp-perf)"/>
+  <rect x="5.5" y="5.5" width="53" height="69" rx="2" fill="url(#xm-stamp-red)"/>
+  <rect x="8.6" y="8.6" width="46.8" height="62.8" rx="1.4" fill="none" stroke="#fcd34d" stroke-width="1" opacity="0.9"/>
+  <polygon points="32,15 36.5,22 27.5,22" fill="#fffdf6"/>
+  <polygon points="32,20.5 38.5,30 25.5,30" fill="#fffdf6"/>
+  <polygon points="32,27 41,39 23,39" fill="#fffdf6"/>
+  <rect x="29.6" y="39" width="4.8" height="4.2" rx="0.8" fill="#fcd34d"/>
+  <polygon points="32,8.6 32.82,10.87 35.23,10.95 33.33,12.43 34,14.75 32,13.4 30,14.75 30.67,12.43 28.77,10.95 31.18,10.87" fill="#fcd34d"/>
+  <circle cx="29.3" cy="26" r="1.2" fill="#dc2626"/>
+  <circle cx="35" cy="34.2" r="1.2" fill="#dc2626"/>
+  <circle cx="27" cy="36.2" r="1.2" fill="#dc2626"/>
+  <text x="32" y="56" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10" font-weight="700" fill="#fde68a" letter-spacing="0.6">2027</text>
+  <circle cx="14" cy="58" r="1" fill="#fde68a" opacity="0.85"/>
+  <circle cx="50" cy="58" r="1" fill="#fde68a" opacity="0.85"/>
+</svg></div></div>
+<div class="xm-snow" aria-hidden="true">
+  <span class="xm-flake" style="left:12.8%;font-size:16px;animation-duration:31.4s;animation-delay:-8.5s;--xm-drift:30px">❆</span>
+  <span class="xm-flake" style="left:4.9%;font-size:20px;animation-duration:19.1s;animation-delay:-14.6s;--xm-drift:-36px">❅</span>
+  <span class="xm-flake" style="left:9.8%;font-size:12px;animation-duration:29.0s;animation-delay:-10.3s;--xm-drift:2px">•</span>
+  <span class="xm-flake" style="left:21.1%;font-size:22px;animation-duration:33.1s;animation-delay:-24.8s;--xm-drift:-19px">❄</span>
+  <span class="xm-flake" style="left:32.2%;font-size:11px;animation-duration:24.3s;animation-delay:-15.9s;--xm-drift:-32px">❅</span>
+  <span class="xm-flake" style="left:31.8%;font-size:20px;animation-duration:16.8s;animation-delay:-24.4s;--xm-drift:5px">❄</span>
+  <span class="xm-flake" style="left:9.3%;font-size:10px;animation-duration:30.6s;animation-delay:-29.2s;--xm-drift:-32px">❅</span>
+  <span class="xm-flake" style="left:92.9%;font-size:22px;animation-duration:28.6s;animation-delay:-17.1s;--xm-drift:18px">❄</span>
+  <span class="xm-flake" style="left:19.3%;font-size:13px;animation-duration:20.1s;animation-delay:-8.9s;--xm-drift:-9px">❄</span>
+  <span class="xm-flake" style="left:36.2%;font-size:9px;animation-duration:30.3s;animation-delay:-18.9s;--xm-drift:31px">❆</span>
+  <span class="xm-flake" style="left:8.1%;font-size:18px;animation-duration:24.9s;animation-delay:-21.5s;--xm-drift:-3px">❆</span>
+  <span class="xm-flake" style="left:74.1%;font-size:14px;animation-duration:18.5s;animation-delay:-2.8s;--xm-drift:1px">•</span>
+  <span class="xm-flake" style="left:69.3%;font-size:20px;animation-duration:28.1s;animation-delay:-6.0s;--xm-drift:-11px">❅</span>
+  <span class="xm-flake" style="left:29.8%;font-size:10px;animation-duration:17.3s;animation-delay:-4.0s;--xm-drift:34px">❄</span>
+  <span class="xm-flake" style="left:94.8%;font-size:9px;animation-duration:31.4s;animation-delay:-6.7s;--xm-drift:-27px">•</span>
+  <span class="xm-flake" style="left:85.6%;font-size:22px;animation-duration:28.4s;animation-delay:-17.1s;--xm-drift:-3px">❄</span>
+  <span class="xm-flake" style="left:72.1%;font-size:16px;animation-duration:29.0s;animation-delay:-21.2s;--xm-drift:-4px">❄</span>
+  <span class="xm-flake" style="left:34.6%;font-size:22px;animation-duration:25.3s;animation-delay:-15.2s;--xm-drift:-4px">❄</span>
+  <span class="xm-flake" style="left:32.2%;font-size:22px;animation-duration:22.8s;animation-delay:-28.4s;--xm-drift:23px">❆</span>
+  <span class="xm-flake" style="left:46.9%;font-size:20px;animation-duration:27.5s;animation-delay:-16.3s;--xm-drift:36px">❄</span>
+  <span class="xm-cane" style="left:81.8%;width:18px;height:24.4px;animation-duration:34.1s;animation-delay:-4.5s;--xm-drift:-25px;--xm-spin:-200deg"></span>
+  <span class="xm-cane-g" style="left:70.9%;width:15px;height:20.3px;animation-duration:31.0s;animation-delay:-10.6s;--xm-drift:11px;--xm-spin:220deg"></span>
+  <span class="xm-cane" style="left:31.8%;width:22px;height:29.8px;animation-duration:32.2s;animation-delay:-24.3s;--xm-drift:-20px;--xm-spin:220deg"></span>
+  <span class="xm-cane" style="left:94.4%;width:14px;height:18.9px;animation-duration:29.9s;animation-delay:-2.2s;--xm-drift:3px;--xm-spin:-160deg"></span>
+  <span class="xm-cane-g" style="left:5.5%;width:18px;height:24.4px;animation-duration:37.2s;animation-delay:-13.4s;--xm-drift:-11px;--xm-spin:180deg"></span>
+  <span class="xm-cane" style="left:43.0%;width:18px;height:24.4px;animation-duration:28.8s;animation-delay:-33.8s;--xm-drift:26px;--xm-spin:180deg"></span>
+  <span class="xm-cane" style="left:56.4%;width:15px;height:20.3px;animation-duration:40.8s;animation-delay:-6.8s;--xm-drift:-13px;--xm-spin:220deg"></span>
+  <span class="xm-cane-g" style="left:17.0%;width:20px;height:27.1px;animation-duration:44.9s;animation-delay:-26.2s;--xm-drift:13px;--xm-spin:140deg"></span>
+</div>
 <div class="page-beans" id="page-beans" aria-hidden="true"></div>
 <div class="readbar" id="readbar" aria-hidden="true"></div>
 
@@ -396,6 +506,24 @@ blockquote p:last-child{margin-bottom:0}
 <article>
 
 <header class="post-head">
+  <svg class="xm-tree" width="202" height="42" viewBox="0 0 240 50" aria-hidden="true" focusable="false">
+  <line x1="4" y1="38" x2="86" y2="38" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+  <line x1="154" y1="38" x2="236" y2="38" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="90" cy="38" r="2" fill="#d4af37" opacity="0.85"/>
+  <circle cx="150" cy="38" r="2" fill="#d4af37" opacity="0.85"/>
+  <path d="M74 14l1.3 4.7L80 20l-4.7 1.3L74 26l-1.3-4.7L68 20l4.7-1.3z" fill="#d4af37" opacity="0.8"/>
+  <path d="M168 20l1.1 4L173 25l-3.9 1L168 30l-1.1-4L163 25l3.9-1z" fill="#d4af37" opacity="0.75"/>
+  <rect x="115" y="41" width="10" height="7" rx="1.5" fill="#92400e"/>
+  <path d="M120 12L131 25H109z" fill="#15803d" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M120 19L138 33H102z" fill="#166534" stroke="#166534" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M120 26L145 43H95z" fill="#14532d" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="120,1.6 121.35,5.14 125.14,5.33 122.19,7.71 123.18,11.37 120,9.3 116.82,11.37 117.81,7.71 114.86,5.33 118.65,5.14" fill="#fbbf24" stroke="#d97706" stroke-width="0.8" stroke-linejoin="round"/>
+  <circle cx="116" cy="21" r="1.9" fill="#fde68a"/>
+  <circle cx="126" cy="29" r="1.9" fill="#ef4444"/>
+  <circle cx="112" cy="35" r="1.9" fill="#ef4444"/>
+  <circle cx="131" cy="39" r="1.9" fill="#fde68a"/>
+  <circle cx="121" cy="38" r="1.9" fill="#ffffff"/>
+</svg>
   <h1>分久必合：统一伪造图像检测
     <small>Unified Fake Image Detection</small>
   </h1>
