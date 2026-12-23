@@ -1208,6 +1208,7 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
   var el = document.getElementById('report-dl-count');
   if(!btn || !el) return;
   var current = null; // 当前显示值
+  var clicked = false; // 本次页面加载期间是否已点过下载（防止慢 GET 把乐观 +1 盖回去）
 
   function paint(shown){
     shown = Number(shown);
@@ -1231,6 +1232,7 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
   }
 
   btn.addEventListener('click', function(){
+    clicked = true;
     // 先乐观 +1：不管网络快慢、下载是否中断页面，点完立刻能看到次数变化
     var cur = readCache();
     var baseVal = (current !== null) ? current : (cur !== null ? cur : BASE);
@@ -1250,11 +1252,18 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
   fetch(API + 'get/' + KEY)
     .then(function(r){ return r.json(); })
     .then(function(j){
-      if(j && j.value !== undefined && j.value !== null) show(j.value);
-      else if(j && /not found/i.test(j.error || '')) show(0);
+      var serverShown = (j && j.value !== undefined && j.value !== null) ? Number(j.value) + BASE : NaN;
+      if(Number.isFinite(serverShown)){
+        // 若点击后才有响应：只接受比当前显示更大的服务器值，不回退
+        if(clicked && current !== null && serverShown < current) return;
+        show(j.value);
+      }
+      else if(j && /not found/i.test(j.error || '')){
+        if(!(clicked && current !== null && current > BASE)) show(0);
+      }
       else showCached();
     })
-    .catch(showCached);
+    .catch(function(){ if(!clicked) showCached(); });
 })();
 </script>
 

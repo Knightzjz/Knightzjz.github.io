@@ -2359,7 +2359,13 @@ a.research-keyword:focus-visible {
           .then(function (r) { return r.json(); })
           .then(function (j) {
             if (j && j.value !== undefined && j.value !== null && Number.isFinite(Number(j.value))) {
-              try { localStorage.setItem(CACHE_KEY, String(Number(j.value) + BASE)); } catch (_) {}
+              var shown = Number(j.value) + BASE;
+              var prev = NaN;
+              try { prev = Number(localStorage.getItem(CACHE_KEY)); } catch (_) {}
+              // 连点多次时响应可能乱序：只把缓存往更大的数字更新
+              if (!Number.isFinite(prev) || shown > prev) {
+                try { localStorage.setItem(CACHE_KEY, String(shown)); } catch (_) {}
+              }
             }
           })
           .catch(function () { /* silent: never block the download */ });
