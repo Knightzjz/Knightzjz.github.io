@@ -2346,6 +2346,30 @@ a.research-keyword:focus-visible {
         });
     })();
 
+    /* ── 3b. Report PDF Download Counter — 与中文博文共用同一个 countapi key，
+           主页 News 的「速览版 PDF 下载」点击同样计数 ── */
+    (function () {
+      var KEY = 'knightzjz-report-unified-fid-downloads-v2';
+      var BASE = 13;
+      var CACHE_KEY = 'report_dl_count_cache_v2';
+      var links = document.querySelectorAll('a.news-dl');
+      if (!links.length) return;
+      function record() {
+        fetch('https://countapi.mileshilliard.com/api/v1/hit/' + KEY, { keepalive: true })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (j && j.value !== undefined && j.value !== null && Number.isFinite(Number(j.value))) {
+              try { localStorage.setItem(CACHE_KEY, String(Number(j.value) + BASE)); } catch (_) {}
+            }
+          })
+          .catch(function () { /* silent: never block the download */ });
+      }
+      Array.prototype.forEach.call(links, function (a) {
+        a.addEventListener('click', record);
+        a.addEventListener('auxclick', function (e) { if (e.button === 1) record(); });
+      });
+    })();
+
     /* ── 4. News Show More / Less ── */
     (function () {
       var btn = document.getElementById('news-toggle');

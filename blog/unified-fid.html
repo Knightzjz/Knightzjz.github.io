@@ -1197,27 +1197,29 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
 })();
 
 /* 报告下载计数 — 计数默认隐藏，悬停/聚焦按钮时浮出「当前下载次数」。
-   英文博文不再提供该中文 PDF 的下载入口，此处为唯一下载入口；
+   与主页 News 的「速览版 PDF 下载」共用同一个 countapi key：两处下载合并累计。
    显示从 13 起步：显示值 = API 原始计数 + BASE。 */
 (function(){
-  var KEY = 'knightzjz-report-unified-fid-downloads';
+  var KEY = 'knightzjz-report-unified-fid-downloads-v2';
   var BASE = 13; // 起步值：当前下载次数从 13 开始
-  var CACHE_KEY = 'report_dl_count_cache'; // 缓存「已显示过的数字」（含 BASE）
+  var CACHE_KEY = 'report_dl_count_cache_v2'; // 缓存「已显示过的数字」（含 BASE）
+  var API = 'https://countapi.mileshilliard.com/api/v1/';
   var btn = document.getElementById('report-dl');
   var el = document.getElementById('report-dl-count');
   if(!btn || !el) return;
+  var current = null; // 当前显示值
 
   function paint(shown){
     shown = Number(shown);
     if(!Number.isFinite(shown)) return;
+    current = shown;
     el.textContent = shown.toLocaleString();
+    try { localStorage.setItem(CACHE_KEY, String(shown)); } catch(_){}
   }
   function show(raw){ // raw = API 原始计数
     raw = Number(raw);
     if(!Number.isFinite(raw)) return;
-    var shown = raw + BASE;
-    paint(shown);
-    try { localStorage.setItem(CACHE_KEY, String(shown)); } catch(_){}
+    paint(raw + BASE);
   }
   function readCache(){
     var c = null; try { c = localStorage.getItem(CACHE_KEY); } catch(_){}
@@ -1229,18 +1231,23 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
   }
 
   btn.addEventListener('click', function(){
-    fetch('https://countapi.mileshilliard.com/api/v1/hit/' + KEY)
+    // 先乐观 +1：不管网络快慢、下载是否中断页面，点完立刻能看到次数变化
+    var cur = readCache();
+    var baseVal = (current !== null) ? current : (cur !== null ? cur : BASE);
+    var optimistic = baseVal + 1;
+    paint(optimistic);
+    fetch(API + 'hit/' + KEY, { keepalive: true })
       .then(function(r){ return r.json(); })
       .then(function(j){
-        if(j && j.value !== undefined && j.value !== null) show(j.value);
+        if(j && j.value !== undefined && j.value !== null){
+          var serverShown = Number(j.value) + BASE; // hit 返回值已含本次点击
+          if(Number.isFinite(serverShown) && serverShown >= optimistic) paint(serverShown);
+        }
       })
-      .catch(function(){
-        var c = readCache();
-        if(c !== null){ paint(c + 1); try { localStorage.setItem(CACHE_KEY, String(c + 1)); } catch(_){} }
-      });
+      .catch(function(){}); // 失败时保留乐观 +1，不回退已显示的数字
   });
 
-  fetch('https://countapi.mileshilliard.com/api/v1/get/' + KEY)
+  fetch(API + 'get/' + KEY)
     .then(function(r){ return r.json(); })
     .then(function(j){
       if(j && j.value !== undefined && j.value !== null) show(j.value);
