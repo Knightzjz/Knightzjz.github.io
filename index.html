@@ -1296,6 +1296,7 @@ a.research-keyword:focus-visible {
 .xm-mail { position: absolute; top: 7px; right: 16px; display: flex; align-items: flex-start; }
 .xm-stamp { width: 54px; height: auto; transform: rotate(6deg); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22)); }
 .xm-postmark { width: 86px; height: auto; margin: 8px -10px 0 0; transform: rotate(-8deg); opacity: 0.85; }
+@media (max-width: 1359px) { .xm-postmark { display: none; } }
 @media (max-width: 1239px) {
   .xm-mail { left: 50%; right: auto; top: 1px; transform: translateX(-50%); }
   .xm-stamp { width: 30px; transform: rotate(-4deg); }
@@ -1326,7 +1327,7 @@ a.research-keyword:focus-visible {
 }
 /* 圣诞树：立体丝绒分层插画，从正文流中移出，占据 hero 右侧留白；点击翻出祝福牌匾 */
 .hero { position: relative; }
-.xm-tree-card { position: absolute; top: -30px; right: -4px; width: 208px; z-index: 2; text-align: center; }
+.xm-tree-card { position: absolute; top: -30px; right: -40px; width: 208px; z-index: 2; text-align: center; }
 .xm-tree-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0;
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.3, 1), filter 0.4s ease;
   filter: drop-shadow(0 12px 18px rgba(8, 38, 24, 0.18)); }
