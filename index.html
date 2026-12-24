@@ -1376,7 +1376,7 @@ a.research-keyword:focus-visible {
 .xm-tree-hint::before { content: "✦"; color: #b98735; margin-right: 5px; font-size: 9px; }
 
 /* 五种材质牌匾：3D 翻出 + 金属扫光 + 丝绒织纹 + 珠光贝母 */
-.xm-wish { position: absolute; right: calc(100% + 6px); top: -14px; width: 206px; z-index: 8;
+.xm-wish { position: absolute; right: calc(100% + 6px); top: 57px; width: 198px; z-index: 8;
   perspective: 900px; pointer-events: none; }
 .xm-wish[hidden] { display: none; }
 .xm-plaque { position: relative; transform-origin: right center; transform-style: preserve-3d; pointer-events: auto;
@@ -1395,14 +1395,14 @@ a.research-keyword:focus-visible {
   100% { opacity: 1; transform: rotateY(0) scale(1); }
 }
 @keyframes xm-plaque-shine { 0% { opacity: 0; background-position: 150% 0; } 18% { opacity: 1; } 100% { opacity: 0; background-position: -60% 0; } }
-.xm-plaque-inner { position: relative; z-index: 1; padding: 14px 12px 8px; border-radius: 4px; }
+.xm-plaque-inner { position: relative; z-index: 1; padding: 10px 12px 6px; border-radius: 4px; }
 .xm-wish-crest { display: block; font-size: 11px; line-height: 1; margin-bottom: 4px; }
 .xm-wish-tag { display: block; font-family: Georgia, "Times New Roman", serif;
   font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em; line-height: 1.4; }
-.xm-wish-text { margin: 4px 0 0; font-family: Georgia, "Songti SC", "SimSun", serif;
-  font-size: 19px; line-height: 1.5; font-weight: 600; letter-spacing: 0.16em; }
+.xm-wish-text { margin: 2px 0 0; font-family: Georgia, "Songti SC", "SimSun", serif;
+  font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: 0.16em; }
 .xm-wish-foot { display: flex; align-items: center; justify-content: center; gap: 8px;
-  margin-top: 8px; padding-top: 6px; font-size: 9px; letter-spacing: 0.08em; }
+  margin-top: 5px; padding-top: 4px; font-size: 9px; letter-spacing: 0.08em; }
 .xm-wish-next { font-style: italic; }
 .xm-wish-mat { position: absolute; top: 7px; right: 8px; font-family: Georgia, serif;
   font-size: 7.5px; letter-spacing: 0.1em; opacity: 0.7; }
@@ -1418,7 +1418,7 @@ a.research-keyword:focus-visible {
     radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
     linear-gradient(128deg, #f9e8b4 0%, #dfb763 20%, #a97628 48%, #f1d793 74%, #c6933e 100%);
   border: 1px solid #8a5b1b;
-  box-shadow: 0 20px 42px rgba(70, 35, 10, 0.26), 0 3px 8px rgba(70, 35, 10, 0.14),
+  box-shadow: 0 9px 20px rgba(70, 35, 10, 0.26), 0 3px 8px rgba(70, 35, 10, 0.14),
     inset 0 1px 0 rgba(255, 250, 220, 0.9), inset 0 -2px 5px rgba(90, 55, 10, 0.35); }
 .xm-wish.mat-gold .xm-plaque::before { border-color: rgba(105, 65, 15, 0.42); }
 .xm-wish.mat-gold .xm-plaque-inner { background: linear-gradient(158deg, rgba(255, 251, 236, 0.94), rgba(250, 239, 211, 0.88)); border: 1px solid rgba(138, 91, 27, 0.28); }
@@ -1438,7 +1438,7 @@ a.research-keyword:focus-visible {
     radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
     linear-gradient(128deg, #ffffff 0%, #dbe3ec 20%, #94a6b9 48%, #f0f5fa 74%, #b6c4d3 100%);
   border: 1px solid #6b7c8e;
-  box-shadow: 0 20px 42px rgba(28, 45, 66, 0.24), 0 3px 8px rgba(28, 45, 66, 0.12),
+  box-shadow: 0 9px 20px rgba(28, 45, 66, 0.24), 0 3px 8px rgba(28, 45, 66, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 5px rgba(40, 60, 85, 0.3); }
 .xm-wish.mat-silver .xm-plaque::before { border-color: rgba(62, 82, 105, 0.38); box-shadow: inset 0 1px 0 rgba(255,255,255,0.8); }
 .xm-wish.mat-silver .xm-plaque-inner { background: linear-gradient(158deg, rgba(255, 255, 255, 0.94), rgba(235, 242, 249, 0.88)); border-color: rgba(90, 110, 135, 0.28); }
@@ -1458,7 +1458,7 @@ a.research-keyword:focus-visible {
     radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #ffe9ae 0 1.7px, #d9ae63 1.9px 2.7px, transparent 2.9px),
     linear-gradient(135deg, #a92222 0%, #7d1111 42%, #4a0606 100%);
   border: 1px solid #d9ae63;
-  box-shadow: 0 20px 42px rgba(74, 6, 6, 0.34), 0 3px 8px rgba(74, 6, 6, 0.18),
+  box-shadow: 0 9px 20px rgba(74, 6, 6, 0.34), 0 3px 8px rgba(74, 6, 6, 0.18),
     inset 0 1px 0 rgba(255, 210, 160, 0.34), inset 0 -3px 10px rgba(30, 0, 0, 0.5); }
 .xm-wish.mat-velvet .xm-plaque::before { border-color: rgba(235, 194, 116, 0.6); box-shadow: inset 0 1px 0 rgba(255, 220, 160, 0.24); }
 .xm-wish.mat-velvet .xm-plaque-inner { background: linear-gradient(150deg, rgba(155, 26, 26, 0.78), rgba(88, 9, 9, 0.82)); border-color: rgba(235, 194, 116, 0.42); }
@@ -1478,7 +1478,7 @@ a.research-keyword:focus-visible {
     radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #ffe9ae 0 1.7px, #c99b4e 1.9px 2.7px, transparent 2.9px),
     linear-gradient(135deg, #25704c 0%, #144b31 45%, #07281a 100%);
   border: 1px solid #c99b4e;
-  box-shadow: 0 20px 42px rgba(7, 40, 26, 0.34), 0 3px 8px rgba(7, 40, 26, 0.18),
+  box-shadow: 0 9px 20px rgba(7, 40, 26, 0.34), 0 3px 8px rgba(7, 40, 26, 0.18),
     inset 0 1px 0 rgba(190, 240, 210, 0.3), inset 0 -3px 10px rgba(0, 15, 8, 0.5); }
 .xm-wish.mat-emerald .xm-plaque::before { border-color: rgba(228, 190, 118, 0.58); box-shadow: inset 0 1px 0 rgba(190, 240, 210, 0.22); }
 .xm-wish.mat-emerald .xm-plaque-inner { background: linear-gradient(150deg, rgba(30, 96, 64, 0.76), rgba(10, 47, 30, 0.82)); border-color: rgba(228, 190, 118, 0.4); }
@@ -1497,7 +1497,7 @@ a.research-keyword:focus-visible {
     radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #fff 0 1.7px, #c0a59f 1.9px 2.7px, transparent 2.9px),
     linear-gradient(125deg, #fffdf9 0%, #f4e9f0 22%, #e5eef6 48%, #fff8ec 74%, #f0e3ea 100%);
   border: 1px solid #c4aba2;
-  box-shadow: 0 20px 42px rgba(90, 72, 78, 0.2), 0 3px 8px rgba(90, 72, 78, 0.1),
+  box-shadow: 0 9px 20px rgba(90, 72, 78, 0.2), 0 3px 8px rgba(90, 72, 78, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -2px 6px rgba(160, 135, 145, 0.22); }
 .xm-wish.mat-pearl .xm-plaque::before { border-color: rgba(180, 150, 145, 0.4); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9); }
 .xm-wish.mat-pearl .xm-plaque-inner { background: linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(250, 244, 246, 0.82)); border-color: rgba(180, 150, 145, 0.28); }
@@ -1507,13 +1507,14 @@ a.research-keyword:focus-visible {
 .xm-wish.mat-pearl .xm-wish-foot { border-top: 1px solid rgba(180, 150, 145, 0.3); color: #9a7c82; }
 .xm-wish.mat-pearl .xm-wish-close { border: 1px solid #c4aba2; background: linear-gradient(180deg, #fff, #e6d8d4); color: #6a4d55; }
 
-@media (max-width: 1180px) { .xm-tree-card { width: 162px; top: -22px; right: 0; } .xm-wish { width: 200px; } }
+@media (max-width: 1180px) { .xm-tree-card { width: 162px; top: -22px; right: 0; } .xm-wish { width: 190px; top: 49px; } }
 @media (max-width: 980px) {
   .xm-tree-card { width: 120px; top: -14px; right: -2px; }
   .xm-tree-hint { font-size: 9px; padding: 2px 7px; }
-  .xm-wish { width: 184px; right: calc(100% + 6px); top: -10px; }
-  .xm-plaque-inner { padding: 10px 10px 7px; }
-  .xm-wish-text { font-size: 15px; } .xm-wish-foot { font-size: 8.5px; }
+  .xm-wish { width: 146px; right: calc(100% + 6px); top: 64px; }
+  .xm-plaque { padding: 5px; }
+  .xm-plaque-inner { padding: 8px 8px 5px; }
+  .xm-wish-text { font-size: 14px; } .xm-wish-foot { display: none; }
 }
 @media (max-width: 768px) { .xm-tree-card { display: none; } }
 @media (prefers-reduced-motion: reduce) { .xm-tree-card *, .xm-tree-card *::before, .xm-tree-card *::after { animation: none !important; } }
