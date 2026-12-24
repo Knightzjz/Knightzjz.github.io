@@ -212,7 +212,7 @@ body {
   border-radius: 50%;
   object-fit: cover;
   border: 4px solid white;
-  box-shadow: 0 8px 32px rgba(185, 28, 28, 0.16);
+  box-shadow: 0 8px 32px rgba(20, 83, 45, 0.18);
   transition: box-shadow 0.3s ease;
 }
 .avatar-wrapper:hover .avatar {
@@ -223,14 +223,12 @@ body {
   position: absolute;
   top: -6px; left: -6px; right: -6px; bottom: -6px;
   border-radius: 50%;
-  /* 圣诞花环：红-绿双色主环（深色过渡，不带明显黄/橙）+ 点缀的冬青红果与一颗雪白珠 */
+  /* 圣诞花环：整体绿色渐变（深松绿 → 亮绿），红色只留给圣诞帽 */
   background:
-    radial-gradient(circle at 15% 22%, #dc2626 0 4.6px, transparent 5.2px),
-    radial-gradient(circle at 86% 20%, #ef4444 0 4.6px, transparent 5.2px),
-    radial-gradient(circle at 92% 58%, #dc2626 0 4.6px, transparent 5.2px),
-    radial-gradient(circle at 12% 66%, #fff1f2 0 4.2px, transparent 4.8px),
-    radial-gradient(circle at 50% 96%, #ef4444 0 4.6px, transparent 5.2px),
-    conic-gradient(from 200deg, #991b1b, #ef4444 12%, #b91c1c 22%, #7f1d1d 30%, #14532d 38%, #16a34a 50%, #22c55e 60%, #15803d 70%, #166534 77%, #7f1d1d 84%, #dc2626 92%, #991b1b);
+    conic-gradient(from 210deg,
+      #14532d, #166534 12%, #15803d 24%, #22c55e 40%,
+      #16a34a 53%, #4ade80 63%, #16a34a 72%, #15803d 83%,
+      #166534 92%, #14532d);
   z-index: -1;
 }
 .hero-text h1 { font-size: 1.8rem; margin-bottom: 0.75rem; font-weight: 600; }
