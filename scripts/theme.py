@@ -39,6 +39,7 @@ import datetime as dt
 import difflib
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -133,6 +134,37 @@ def apply_patches(texts, patches, reverse=False):
         texts[f] = texts[f].replace(src, dst, 1)
 
 
+
+# Machine-refreshed timestamps (GitHub Action rewrites them on every push).  They must
+# never be captured in a theme snapshot, otherwise every bot commit drifts the patches.
+_VOLATILE = (
+    re.compile(r'("dateModified"\s*:\s*")[^"]*(")'),
+    re.compile(r'(<meta property="article:modified_time" content=")[^"]*(")'),
+)
+
+
+def is_volatile_line(line):
+    return any(rx.search(line) for rx in _VOLATILE)
+
+
+def _canon_volatile(line):
+    for rx in _VOLATILE:
+        line = rx.sub(r"\1<ts>\2", line)
+    return line
+
+
+def sync_volatile(base_text, cur_text):
+    """Copy the bot-maintained timestamps from cur into base so they are never diffed."""
+    al, bl = base_text.splitlines(keepends=True), cur_text.splitlines(keepends=True)
+    ai = [i for i, x in enumerate(al) if is_volatile_line(x)]
+    bi = [i for i, y in enumerate(bl) if is_volatile_line(y)]
+    if [ _canon_volatile(al[i]) for i in ai ] != [ _canon_volatile(bl[i]) for i in bi ]:
+        return base_text
+    for i, j in zip(ai, bi):
+        al[i] = bl[j]
+    return "".join(al)
+
+
 def build_patches(base, cur):
     """Diff two {file: text} maps into anchored literal patches.
 
@@ -143,9 +175,11 @@ def build_patches(base, cur):
     patches = []
     for f in sorted(set(base) | set(cur)):
         a, b = base.get(f, ""), cur.get(f, "")
+        a = sync_volatile(a, b)
         if a == b:
             continue
         al, bl = a.splitlines(keepends=True), b.splitlines(keepends=True)
+        vol = [is_volatile_line(x) for x in al]
         sm = difflib.SequenceMatcher(None, al, bl, autojunk=False)
         groups = []  # (i1, i2, j1, j2)
         for tag, i1, i2, j1, j2 in sm.get_opcodes():
@@ -159,6 +193,12 @@ def build_patches(base, cur):
         for gi, (i1, i2, j1, j2) in enumerate(groups):
             avail_before = i1 - (groups[gi - 1][1] if gi else 0)
             avail_after = (groups[gi + 1][0] if gi + 1 < len(groups) else len(al)) - i2
+            # bot-refreshed timestamp lines must never become context, or the patch
+            # drifts on the next automated commit — stop context growth at them
+            while avail_before and vol[i1 - avail_before]:
+                avail_before -= 1
+            while avail_after and vol[i2 + avail_after - 1]:
+                avail_after -= 1
             k = 2
             while True:
                 kb, ka = min(k, avail_before), min(k, avail_after)
