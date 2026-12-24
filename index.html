@@ -1357,36 +1357,16 @@ a.research-keyword:focus-visible {
   box-shadow: 0 2px 8px rgba(70, 35, 10, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
 .xm-tree-hint::before { content: "✦"; color: #b98735; margin-right: 5px; font-size: 9px; }
 
-/* 鎏金 / 鎏银牌匾：3D 翻出 + 金属扫光 + 四角铆钉 */
+/* 五种材质牌匾：3D 翻出 + 金属扫光 + 丝绒织纹 + 珠光贝母 */
 .xm-wish { position: absolute; right: calc(100% + 6px); top: -14px; width: 206px; z-index: 8;
   perspective: 900px; pointer-events: none; }
 .xm-wish[hidden] { display: none; }
 .xm-plaque { position: relative; transform-origin: right center; transform-style: preserve-3d; pointer-events: auto;
-  padding: 10px; border-radius: 9px; text-align: center;
-  background:
-    radial-gradient(circle at 9px 9px, #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
-    radial-gradient(circle at calc(100% - 9px) 9px, #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
-    radial-gradient(circle at 9px calc(100% - 9px), #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
-    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
-    linear-gradient(128deg, #f9e8b4 0%, #dfb763 20%, #a97628 48%, #f1d793 74%, #c6933e 100%);
-  border: 1px solid #8a5b1b;
-  box-shadow: 0 20px 42px rgba(70, 35, 10, 0.26), 0 3px 8px rgba(70, 35, 10, 0.14),
-    inset 0 1px 0 rgba(255, 250, 220, 0.9), inset 0 -2px 5px rgba(90, 55, 10, 0.35); }
-.xm-wish.silver .xm-plaque {
-  background:
-    radial-gradient(circle at 9px 9px, #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
-    radial-gradient(circle at calc(100% - 9px) 9px, #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
-    radial-gradient(circle at 9px calc(100% - 9px), #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
-    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
-    linear-gradient(128deg, #ffffff 0%, #dbe3ec 20%, #94a6b9 48%, #f0f5fa 74%, #b6c4d3 100%);
-  border-color: #6b7c8e;
-  box-shadow: 0 20px 42px rgba(28, 45, 66, 0.24), 0 3px 8px rgba(28, 45, 66, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 5px rgba(40, 60, 85, 0.3); }
+  padding: 10px; border-radius: 9px; text-align: center; }
 .xm-plaque::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(105, 65, 15, 0.42);
   border-radius: 5px; pointer-events: none; box-shadow: inset 0 1px 0 rgba(255, 250, 220, 0.65); }
-.xm-wish.silver .xm-plaque::before { border-color: rgba(62, 82, 105, 0.38); box-shadow: inset 0 1px 0 rgba(255,255,255,0.8); }
 .xm-plaque::after { content: ""; position: absolute; inset: 0; border-radius: 9px; pointer-events: none;
-  background: linear-gradient(108deg, transparent 34%, rgba(255, 255, 255, 0.6) 49%, transparent 64%);
+  background: linear-gradient(108deg, transparent 34%, rgba(255, 255, 255, 0.58) 49%, transparent 64%);
   background-size: 240% 100%; opacity: 0; }
 .xm-plaque.flip { animation: xm-plaque-flip 0.72s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .xm-plaque.flip::after { animation: xm-plaque-shine 1.15s ease-out 0.3s both; }
@@ -1397,30 +1377,118 @@ a.research-keyword:focus-visible {
   100% { opacity: 1; transform: rotateY(0) scale(1); }
 }
 @keyframes xm-plaque-shine { 0% { opacity: 0; background-position: 150% 0; } 18% { opacity: 1; } 100% { opacity: 0; background-position: -60% 0; } }
-.xm-plaque-inner { position: relative; z-index: 1; padding: 8px 12px 6px; border-radius: 4px;
-  background: linear-gradient(158deg, rgba(255, 251, 236, 0.94), rgba(250, 239, 211, 0.88));
-  border: 1px solid rgba(138, 91, 27, 0.28); }
-.xm-wish.silver .xm-plaque-inner { background: linear-gradient(158deg, rgba(255, 255, 255, 0.94), rgba(235, 242, 249, 0.88));
-  border-color: rgba(90, 110, 135, 0.28); }
-.xm-wish-crest { display: block; color: #a97628; font-size: 11px; line-height: 1; margin-bottom: 4px; }
-.xm-wish.silver .xm-wish-crest { color: #6b7c8e; }
-.xm-wish-tag { display: block; color: #7f1d1d; font-family: Georgia, "Times New Roman", serif;
-  font-size: 9.5px; font-weight: 700; letter-spacing: 0.22em; line-height: 1.4; }
-.xm-wish.silver .xm-wish-tag { color: #334e68; }
+.xm-plaque-inner { position: relative; z-index: 1; padding: 8px 12px 6px; border-radius: 4px; }
+.xm-wish-crest { display: block; font-size: 11px; line-height: 1; margin-bottom: 4px; }
+.xm-wish-tag { display: block; font-family: Georgia, "Times New Roman", serif;
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em; line-height: 1.4; }
 .xm-wish-text { margin: 7px 0 0; font-family: Georgia, "Songti SC", "SimSun", serif;
-  font-size: 12.5px; line-height: 1.8; color: #4f2517; font-weight: 500; letter-spacing: 0.02em; }
-.xm-wish.silver .xm-wish-text { color: #243b53; }
+  font-size: 12.5px; line-height: 1.8; font-weight: 500; letter-spacing: 0.02em; }
 .xm-wish-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(138, 91, 27, 0.28);
-  color: #8a5b1b; font-size: 9.5px; letter-spacing: 0.05em; }
-.xm-wish.silver .xm-wish-foot { border-top-color: rgba(90, 110, 135, 0.28); color: #5b7188; }
+  margin-top: 7px; padding-top: 6px; font-size: 9.5px; letter-spacing: 0.05em; }
 .xm-wish-next { font-style: italic; }
+.xm-wish-mat { position: absolute; top: 7px; right: 8px; font-family: Georgia, serif;
+  font-size: 7.5px; letter-spacing: 0.1em; opacity: 0.7; }
 .xm-wish-close { position: absolute; top: -9px; right: -9px; width: 20px; height: 20px; border-radius: 50%;
-  border: 1px solid #8a5b1b; background: linear-gradient(180deg, #f6df9e, #c6933e);
-  color: #4f2517; font-size: 13px; line-height: 16px; cursor: pointer; padding: 0;
-  box-shadow: 0 2px 6px rgba(70, 35, 10, 0.3); }
-.xm-wish.silver .xm-wish-close { border-color: #6b7c8e; background: linear-gradient(180deg, #fff, #b6c4d3); color: #243b53; }
-.xm-wish-close:hover { filter: brightness(1.06); }
+  font-size: 13px; line-height: 16px; cursor: pointer; padding: 0; box-shadow: 0 2px 6px rgba(70, 35, 10, 0.3); }
+
+/* 1. 鎏金 */
+.xm-wish.mat-gold .xm-plaque {
+  background:
+    radial-gradient(circle at 9px 9px, #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at 9px calc(100% - 9px), #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
+    linear-gradient(128deg, #f9e8b4 0%, #dfb763 20%, #a97628 48%, #f1d793 74%, #c6933e 100%);
+  border: 1px solid #8a5b1b;
+  box-shadow: 0 20px 42px rgba(70, 35, 10, 0.26), 0 3px 8px rgba(70, 35, 10, 0.14),
+    inset 0 1px 0 rgba(255, 250, 220, 0.9), inset 0 -2px 5px rgba(90, 55, 10, 0.35); }
+.xm-wish.mat-gold .xm-plaque::before { border-color: rgba(105, 65, 15, 0.42); }
+.xm-wish.mat-gold .xm-plaque-inner { background: linear-gradient(158deg, rgba(255, 251, 236, 0.94), rgba(250, 239, 211, 0.88)); border: 1px solid rgba(138, 91, 27, 0.28); }
+.xm-wish.mat-gold .xm-wish-crest { color: #a97628; }
+.xm-wish.mat-gold .xm-wish-tag, .xm-wish.mat-gold .xm-wish-foot, .xm-wish.mat-gold .xm-wish-mat { color: #8a5b1b; }
+.xm-wish.mat-gold .xm-wish-tag { color: #7f1d1d; }
+.xm-wish.mat-gold .xm-wish-text { color: #4f2517; }
+.xm-wish.mat-gold .xm-wish-foot { border-top: 1px solid rgba(138, 91, 27, 0.28); }
+.xm-wish.mat-gold .xm-wish-close { border: 1px solid #8a5b1b; background: linear-gradient(180deg, #f6df9e, #c6933e); color: #4f2517; }
+
+/* 2. 鎏银 */
+.xm-wish.mat-silver .xm-plaque {
+  background:
+    radial-gradient(circle at 9px 9px, #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at 9px calc(100% - 9px), #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
+    linear-gradient(128deg, #ffffff 0%, #dbe3ec 20%, #94a6b9 48%, #f0f5fa 74%, #b6c4d3 100%);
+  border: 1px solid #6b7c8e;
+  box-shadow: 0 20px 42px rgba(28, 45, 66, 0.24), 0 3px 8px rgba(28, 45, 66, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 5px rgba(40, 60, 85, 0.3); }
+.xm-wish.mat-silver .xm-plaque::before { border-color: rgba(62, 82, 105, 0.38); box-shadow: inset 0 1px 0 rgba(255,255,255,0.8); }
+.xm-wish.mat-silver .xm-plaque-inner { background: linear-gradient(158deg, rgba(255, 255, 255, 0.94), rgba(235, 242, 249, 0.88)); border-color: rgba(90, 110, 135, 0.28); }
+.xm-wish.mat-silver .xm-wish-crest, .xm-wish.mat-silver .xm-wish-mat { color: #6b7c8e; }
+.xm-wish.mat-silver .xm-wish-tag { color: #334e68; }
+.xm-wish.mat-silver .xm-wish-text { color: #243b53; }
+.xm-wish.mat-silver .xm-wish-foot { border-top: 1px solid rgba(90, 110, 135, 0.28); color: #5b7188; }
+.xm-wish.mat-silver .xm-wish-close { border: 1px solid #6b7c8e; background: linear-gradient(180deg, #fff, #b6c4d3); color: #243b53; }
+
+/* 3. 酒红丝绒 · 烫金 */
+.xm-wish.mat-velvet .xm-plaque {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 9px 9px, #ffe9ae 0 1.7px, #d9ae63 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #ffe9ae 0 1.7px, #d9ae63 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at 9px calc(100% - 9px), #ffe9ae 0 1.7px, #d9ae63 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #ffe9ae 0 1.7px, #d9ae63 1.9px 2.7px, transparent 2.9px),
+    linear-gradient(135deg, #a92222 0%, #7d1111 42%, #4a0606 100%);
+  border: 1px solid #d9ae63;
+  box-shadow: 0 20px 42px rgba(74, 6, 6, 0.34), 0 3px 8px rgba(74, 6, 6, 0.18),
+    inset 0 1px 0 rgba(255, 210, 160, 0.34), inset 0 -3px 10px rgba(30, 0, 0, 0.5); }
+.xm-wish.mat-velvet .xm-plaque::before { border-color: rgba(235, 194, 116, 0.6); box-shadow: inset 0 1px 0 rgba(255, 220, 160, 0.24); }
+.xm-wish.mat-velvet .xm-plaque-inner { background: linear-gradient(150deg, rgba(155, 26, 26, 0.78), rgba(88, 9, 9, 0.82)); border-color: rgba(235, 194, 116, 0.42); }
+.xm-wish.mat-velvet .xm-wish-crest, .xm-wish.mat-velvet .xm-wish-mat { color: #f3d48b; }
+.xm-wish.mat-velvet .xm-wish-tag { color: #f6dc9e; }
+.xm-wish.mat-velvet .xm-wish-text { color: #fff2d6; }
+.xm-wish.mat-velvet .xm-wish-foot { border-top: 1px solid rgba(235, 194, 116, 0.38); color: #e6c584; }
+.xm-wish.mat-velvet .xm-wish-close { border: 1px solid #d9ae63; background: linear-gradient(180deg, #b93434, #6b0d0d); color: #f6dfb0; }
+
+/* 4. 松绿丝绒 · 金线 */
+.xm-wish.mat-emerald .xm-plaque {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 9px 9px, #ffe9ae 0 1.7px, #c99b4e 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #ffe9ae 0 1.7px, #c99b4e 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at 9px calc(100% - 9px), #ffe9ae 0 1.7px, #c99b4e 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #ffe9ae 0 1.7px, #c99b4e 1.9px 2.7px, transparent 2.9px),
+    linear-gradient(135deg, #25704c 0%, #144b31 45%, #07281a 100%);
+  border: 1px solid #c99b4e;
+  box-shadow: 0 20px 42px rgba(7, 40, 26, 0.34), 0 3px 8px rgba(7, 40, 26, 0.18),
+    inset 0 1px 0 rgba(190, 240, 210, 0.3), inset 0 -3px 10px rgba(0, 15, 8, 0.5); }
+.xm-wish.mat-emerald .xm-plaque::before { border-color: rgba(228, 190, 118, 0.58); box-shadow: inset 0 1px 0 rgba(190, 240, 210, 0.22); }
+.xm-wish.mat-emerald .xm-plaque-inner { background: linear-gradient(150deg, rgba(30, 96, 64, 0.76), rgba(10, 47, 30, 0.82)); border-color: rgba(228, 190, 118, 0.4); }
+.xm-wish.mat-emerald .xm-wish-crest, .xm-wish.mat-emerald .xm-wish-mat { color: #f0d28c; }
+.xm-wish.mat-emerald .xm-wish-tag { color: #f4da9b; }
+.xm-wish.mat-emerald .xm-wish-text { color: #f5fbef; }
+.xm-wish.mat-emerald .xm-wish-foot { border-top: 1px solid rgba(228, 190, 118, 0.36); color: #d9c08b; }
+.xm-wish.mat-emerald .xm-wish-close { border: 1px solid #c99b4e; background: linear-gradient(180deg, #2d7d55, #0d3b26); color: #f6dfb0; }
+
+/* 5. 珠光贝母 */
+.xm-wish.mat-pearl .xm-plaque {
+  background:
+    radial-gradient(circle at 9px 9px, #fff 0 1.7px, #c0a59f 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #fff 0 1.7px, #c0a59f 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at 9px calc(100% - 9px), #fff 0 1.7px, #c0a59f 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #fff 0 1.7px, #c0a59f 1.9px 2.7px, transparent 2.9px),
+    linear-gradient(125deg, #fffdf9 0%, #f4e9f0 22%, #e5eef6 48%, #fff8ec 74%, #f0e3ea 100%);
+  border: 1px solid #c4aba2;
+  box-shadow: 0 20px 42px rgba(90, 72, 78, 0.2), 0 3px 8px rgba(90, 72, 78, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -2px 6px rgba(160, 135, 145, 0.22); }
+.xm-wish.mat-pearl .xm-plaque::before { border-color: rgba(180, 150, 145, 0.4); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9); }
+.xm-wish.mat-pearl .xm-plaque-inner { background: linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(250, 244, 246, 0.82)); border-color: rgba(180, 150, 145, 0.28); }
+.xm-wish.mat-pearl .xm-wish-crest, .xm-wish.mat-pearl .xm-wish-mat { color: #b28a8f; }
+.xm-wish.mat-pearl .xm-wish-tag { color: #8c5a68; }
+.xm-wish.mat-pearl .xm-wish-text { color: #4d3b44; }
+.xm-wish.mat-pearl .xm-wish-foot { border-top: 1px solid rgba(180, 150, 145, 0.3); color: #9a7c82; }
+.xm-wish.mat-pearl .xm-wish-close { border: 1px solid #c4aba2; background: linear-gradient(180deg, #fff, #e6d8d4); color: #6a4d55; }
+
 @media (max-width: 1180px) { .xm-tree-card { width: 162px; top: -22px; right: 0; } .xm-wish { width: 200px; } }
 @media (max-width: 980px) {
   .xm-tree-card { width: 120px; top: -14px; right: -2px; }
@@ -1812,11 +1880,12 @@ a.research-keyword:focus-visible {
           </svg>
         </button>
         <span class="xm-tree-hint" aria-hidden="true">点树抽祝福</span>
-        <div class="xm-wish" id="xm-wish" role="status" aria-live="polite" hidden>
+        <div class="xm-wish mat-gold" id="xm-wish" role="status" aria-live="polite" hidden>
           <div class="xm-plaque">
             <div class="xm-plaque-inner">
               <span class="xm-wish-crest" aria-hidden="true">✦ ❄ ✦</span>
               <span class="xm-wish-tag">MERRY CHRISTMAS · 2026</span>
+              <span class="xm-wish-mat" aria-hidden="true"></span>
               <p class="xm-wish-text"></p>
               <div class="xm-wish-foot"><span>圣诞快乐 · 新年进步</span><span class="xm-wish-next">点树再翻一块</span></div>
             </div>
@@ -3018,20 +3087,23 @@ a.research-keyword:focus-visible {
       var wish = document.getElementById('xm-wish');
       var plaque = wish.querySelector('.xm-plaque');
       var txt = wish.querySelector('.xm-wish-text');
+      var badge = wish.querySelector('.xm-wish-mat');
       var close = wish.querySelector('.xm-wish-close');
       var blessings = [
-        '圣诞快乐 · 愿你代码无 Bug，论文皆 Oral',
-        'Merry Christmas · 愿新岁的灵感常驻，投稿必中',
-        '岁末将至 · 感谢这一年的同行与合作',
-        '平安喜乐 · 愿家人常伴，万事顺遂',
-        '新年进步 · 愿每一份坚持都被世界温柔看见'
+        { text: '圣诞快乐 · 愿你代码无 Bug，论文皆 Oral', mat: 'mat-gold', label: 'GOLD · 鎏金' },
+        { text: 'Merry Christmas · 愿新岁的灵感常驻，投稿必中', mat: 'mat-silver', label: 'SILVER · 鎏银' },
+        { text: '岁末将至 · 感谢这一年的同行与合作', mat: 'mat-velvet', label: 'VELVET · 丝绒' },
+        { text: '平安喜乐 · 愿家人常伴，万事顺遂', mat: 'mat-emerald', label: 'EMERALD · 松绿' },
+        { text: '新年进步 · 愿每一份坚持都被世界温柔看见', mat: 'mat-pearl', label: 'PEARL · 珠光' }
       ];
       var i = -1;
       try { var saved = parseInt(localStorage.getItem('xm-tree-wish'), 10); if (!isNaN(saved)) i = saved; } catch (e) {}
       function pick() {
         i = (i + 1) % blessings.length;
-        txt.textContent = blessings[i];
-        wish.classList.toggle('silver', i % 2 === 1);
+        var b = blessings[i];
+        txt.textContent = b.text;
+        wish.className = 'xm-wish ' + b.mat;
+        badge.textContent = b.label;
         wish.hidden = false;
         plaque.classList.remove('flip'); void plaque.offsetWidth; plaque.classList.add('flip');
         card.classList.remove('shaking'); void card.offsetWidth; card.classList.add('shaking');
