@@ -20,8 +20,8 @@ a human can actually see, so 1 and 2 must never drift apart. That is also why
 the old JavaScript updater was deleted: it overwrote ``dateModified`` at
 render time with the deploy timestamp, which silently broke that agreement.
 
-Landing pages (``PAGES`` — the home page and the blog index) get machine
-readable metadata only: their JSON-LD ``dateModified`` and their sitemap
+Landing pages (``PAGES`` — the home page, the blog index and the report
+reading page) get machine-readable metadata only: their JSON-LD ``dateModified`` and their sitemap
 ``<lastmod>``. They deliberately carry NO visible updated date. Google never
 renders a date for a non-article page, so a visible line would have nothing
 to corroborate and would only clutter the layout; sitemap ``<lastmod>`` is a
@@ -72,6 +72,7 @@ POSTS = [
 PAGES = [
     ("index.html", ""),
     ("blog/index.html", "blog/"),
+    ("report/unified-fid.html", "report/unified-fid.html"),
 ]
 
 # Downloadable report assets (``ASSETS``). A PDF has no <head>, so the only

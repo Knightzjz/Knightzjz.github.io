@@ -9,15 +9,18 @@
 
 ## 报告幻灯片：统一的伪造图像检测 / Presentation PDF
 
-同一份 37 页（16:9）报告幻灯片的三种机器可读形态，内容一致，按用途取用：
+同一份 37 页（16:9）报告幻灯片的多种机器可读形态，内容一致，按用途取用。
+⚠️ PDF 是二进制文件，纯文本型 WebFetch / 抓取工具通常读不到内容；这类工具请优先抓取下面的 **网页全文版（HTML）** 或 **纯文本版（TXT）**。
 
+- [统一伪造图像检测（网页全文版 · 推荐给 WebFetch / 文本型 AI）](https://knightzjz.github.io/report/unified-fid.html)
+  text/html · 37 页幻灯片的逐页文字 + 四章结构 + 封面图，打开即可直接阅读与引用；页内附速览版 / 原版 PDF 与 TXT 下载，是供人类与 AI 共用的报告入口。
 - [统一伪造图像检测（原版 PDF）](https://knightzjz.github.io/downloads/unified-fake-image-detection.pdf)
   PDF · 37 页 · 10,077,266 字节（约 9.6 MB）· 完整文字层（可抽取约 10,000 字符）、25 条书签、146 个链接（内部跳转 124、外部 URL 22）。
   首选用于全文检索、文字抽取与引用。
 - [统一伪造图像检测（速览版 PDF）](https://knightzjz.github.io/downloads/unified-fake-image-detection-lite.pdf)
   PDF · 37 页 · 2,861,989 字节（约 2.7 MB）· 逐页 1280×720 整页图 + 不可见文字层（文字同样可抽取），书签 25 条、链接 146 个、元数据与原版一致，画面与原版逐像素相同。加载更快，适合快速打开与预览。
 - [统一伪造图像检测（纯文本版）](https://knightzjz.github.io/downloads/unified-fake-image-detection.txt)
-  text/plain · 约 20 KB · 上述 37 页幻灯片的逐页文字抽取（`--- Slide N ---` 分页），无需解析 PDF 即可直接阅读。
+  text/plain · 约 20 KB · 上述 37 页幻灯片的逐页文字抽取（`--- Slide N ---` 分页），无需解析 PDF 即可直接阅读；与网页全文版内容一致，适合只接受纯文本的工具。
 - [封面图 / Cover](https://knightzjz.github.io/downloads/unified-fake-image-detection-cover.jpg)
   image/jpeg · 801×450 · 第 1 页标题页。
 
