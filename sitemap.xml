@@ -32,8 +32,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://knightzjz.github.io/blog/unified-fid.html"/>
   </url>
   <url>
+    <loc>https://knightzjz.github.io/report/</loc>
+    <lastmod>2026-12-24T22:40:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://knightzjz.github.io/report/unified-fid.html</loc>
-    <lastmod>2026-12-24T13:24:17+08:00</lastmod>
+    <lastmod>2026-12-24T22:40:00+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

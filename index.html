@@ -262,6 +262,10 @@ body {
   text-decoration: none;
 }
 .btn:active { transform: translateY(0); }
+.btn.github { background: #24292f; }
+.btn.github:hover { background: #1b1f24; box-shadow: 0 8px 20px rgba(36, 41, 47, 0.4); transform: translateY(-4px); }
+.btn.report { background: #b45309; }
+.btn.report:hover { background: #92400e; box-shadow: 0 8px 20px rgba(180, 83, 9, 0.45); transform: translateY(-4px); }
 .btn.scholar { background: #4285f4; }
 .btn.scholar:hover { background: #357ae8; box-shadow: 0 8px 20px rgba(66, 133, 244, 0.45); transform: translateY(-4px); }
 .btn.semantic { background: #0f766e; }
@@ -1322,13 +1326,21 @@ a.research-keyword:focus-visible {
 }
 /* 圣诞树分隔：三层松枝 + 金星 + 彩球 + 金线 */
 .xm-tree { display: block; width: auto; height: 42px; overflow: visible; }
-/* 圣诞帽：毛绒帽檐 + 折角 + 绒毛球，趴在头像右上角，悬停歪一下 */
-.xm-hat { position: absolute; top: -48px; right: -34px; width: 112px; height: auto; z-index: 3;
-  transform: rotate(26deg); transform-origin: 70% 94%; pointer-events: none;
-  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.18)); transition: transform 0.3s ease; }
-.avatar-wrapper:hover .xm-hat { transform: rotate(32deg) translateY(-2px); }
-@media (max-width: 768px) { .xm-hat { width: 72px; top: -29px; right: -21px; } }
-@media (max-width: 480px) { .xm-hat { width: 62px; top: -25px; right: -18px; } }
+/* 圣诞帽：小小地歪戴在「喆」字头边上；头像只保留花环与飘雪氛围 */
+.name-with-hat { position: relative; display: inline-block; }
+.hat-on-last { position: relative; display: inline-block; }
+.xm-hat { position: absolute; top: -17px; right: -9px; width: 46px; height: auto; z-index: 3;
+  transform: rotate(28deg); transform-origin: 72% 96%; pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.16));
+  animation: xm-hat-bob 3.2s ease-in-out infinite; }
+@keyframes xm-hat-bob {
+  0%, 100% { transform: rotate(28deg) translateY(0); }
+  50% { transform: rotate(33deg) translateY(-2px); }
+}
+.hat-on-last:hover .xm-hat { animation: none; transform: rotate(40deg) translateY(-3px); transition: transform 0.3s ease; }
+@media (prefers-reduced-motion: reduce) { .xm-hat { animation: none; } }
+@media (max-width: 768px) { .xm-hat { width: 40px; top: -15px; right: -8px; } }
+@media (max-width: 480px) { .xm-hat { width: 36px; top: -14px; right: -7px; } }
 /* 圣诞·新年 火漆印章：替代原先的分隔线，把「圣诞快乐 · 新年进步」压进邮戳式印章里（悬停/聚焦才浮出小签） */
 .xm-seal-wrap { position: relative; display: inline-block; margin: 0.5rem 0 0.3rem; line-height: 0; vertical-align: top; }
 .xm-seal-row { display: inline-flex; align-items: center; gap: 10px; cursor: default; outline: none; border-radius: 999px; }
@@ -1457,7 +1469,9 @@ a.research-keyword:focus-visible {
           <source srcset="images/avatar-393w.webp" type="image/webp">
           <img src="images/avatar.jpeg" alt="周吉喆, Ji-Zhe Zhou" class="avatar" fetchpriority="high" decoding="async" width="393" height="393">
         </picture>
-        <svg class="xm-hat" width="114" height="93" viewBox="0 0 160 130" aria-hidden="true" focusable="false">
+      </div>
+      <div class="hero-text">
+        <h1><span class="name-with-hat">周吉<span class="hat-on-last">喆<svg class="xm-hat" width="46" height="37" viewBox="0 0 160 130" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="xm-hat-red" x1="0.05" y1="0" x2="0.95" y2="1">
               <stop offset="0" stop-color="#fb7185"/><stop offset="0.42" stop-color="#dc2626"/><stop offset="1" stop-color="#8f1414"/>
@@ -1516,10 +1530,7 @@ a.research-keyword:focus-visible {
             <circle cx="25" cy="107" r="3.8" fill="#dc2626"/><circle cx="31.5" cy="109" r="3.2" fill="#ef4444"/><circle cx="21" cy="111.5" r="2.7" fill="#b91c1c"/>
             <circle cx="24" cy="105.8" r="1.05" fill="#fff" opacity="0.85"/>
           </g>
-        </svg>
-      </div>
-      <div class="hero-text">
-        <h1>周吉喆, Ji-Zhe Zhou</h1>
+        </svg></span></span>, Ji-Zhe Zhou</h1>
         <p class="position-cn">四川大学计算机学院副教授</p>
         <div class="xm-seal-wrap">
           <div class="xm-seal-row" role="img" tabindex="0" aria-label="圣诞快乐 · 新年进步（火漆印章：圣诞树与星）">
@@ -1571,13 +1582,17 @@ a.research-keyword:focus-visible {
             <svg aria-hidden="true" focusable="false" height="16" width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
             Blog <span aria-hidden="true">🔥</span>
           </a>
-          <a href="https://github.com/Knightzjz" target="_blank" rel="noopener noreferrer" class="btn">
+          <a href="https://github.com/Knightzjz" target="_blank" rel="noopener noreferrer" class="btn github">
             <svg aria-hidden="true" focusable="false" height="16" width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
             GitHub
           </a>
           <a href="https://scholar.google.com/citations?user=-cNWmJMAAAAJ" target="_blank" rel="noopener noreferrer" class="btn scholar">
             <svg aria-hidden="true" focusable="false" height="16" width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
             Scholar <span id="citation-count" title="Google Scholar citations"></span>
+          </a>
+          <a href="/report/" class="btn report">
+            <svg aria-hidden="true" focusable="false" height="16" width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-7v2h3v2H8v-2h3v-2H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v10h14V6H5zm3 8V9h2v5H8zm4 0V7h2v7h-2zm4 0v-3h2v3h-2z"/></svg>
+            Report
           </a>
           <a href="mailto:jzzhou@scu.edu.cn" class="btn email">
             <svg aria-hidden="true" focusable="false" height="16" width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>

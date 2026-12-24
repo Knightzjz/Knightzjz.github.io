@@ -5,12 +5,11 @@
   "title": "统一的伪造图像检测",
   "subtitle": "Unified Fake Image Detection",
   "kicker": "报告幻灯片 · 37 页 · 2026-12-23",
-  "byline": "周吉喆 · 四川大学计算机学院",
-  "lead": "37 页整页图，从上往下逐页看；点击任意一页可看原尺寸大图。",
+  "byline": "2026 中国人工智能学会青年科学家大会（青科会）· 多模态智能构建与可信安全论坛 · 2026 年 12 月 20 日 · 广州南沙花园酒店",
   "page_title": "统一的伪造图像检测 · 37 页全文预览 | 周吉喆",
-  "description": "《统一的伪造图像检测 / Unified Fake Image Detection》37 页报告幻灯片网页预览：37 张整页页面图逐页排列，点开即看；附速览版 PDF（约 2.7 MB）、原版 PDF（约 9.6 MB）与纯文本版。",
+  "description": "《统一的伪造图像检测 / Unified Fake Image Detection》37 页报告幻灯片网页预览：37 张整页页面图逐页排列，可切换内嵌 PDF 预览，附速览版与原版 PDF 下载。",
   "og_title": "统一的伪造图像检测 · 37 页全文预览",
-  "og_description": "37 页报告幻灯片整页图逐页预览：一页一张图，向下滑看完；附速览版与原版 PDF 下载。",
+  "og_description": "37 页报告幻灯片整页图逐页预览，可切换内嵌 PDF 预览，附速览版与原版 PDF 下载。",
   "og_image": "https://knightzjz.github.io/downloads/unified-fake-image-detection-cover.jpg",
   "og_image_alt": "《统一的伪造图像检测》报告封面：Unified Fake Image Detection",
   "keywords": "统一伪造图像检测, Unified Fake Image Detection, Unified FID, 图像鉴伪, 伪造图像检测, AIGC 检测, Deepfake 检测, 图像篡改检测, 文档篡改检测, ForensicHub, SICA, DeFakerOne2",
@@ -56,17 +55,6 @@
         "description": "37 页幻灯片完整版 PDF，含完整文字层、25 条书签与 146 个链接。",
         "encodingFormat": "application/pdf"
       }
-    },
-    {
-      "label": "纯文本 TXT",
-      "note": "约 20 KB",
-      "href": "/downloads/unified-fake-image-detection.txt",
-      "ghost": true,
-      "encoding": {
-        "name": "统一的伪造图像检测（纯文本版）",
-        "description": "37 页幻灯片的逐页文字抽取，约 20 KB。",
-        "encodingFormat": "text/plain"
-      }
     }
   ],
   "alternates": [
@@ -74,11 +62,6 @@
       "type": "application/pdf",
       "href": "https://knightzjz.github.io/downloads/unified-fake-image-detection-lite.pdf",
       "title": "统一的伪造图像检测（速览版 PDF，37 页，约 2.7 MB）"
-    },
-    {
-      "type": "text/plain",
-      "href": "https://knightzjz.github.io/downloads/unified-fake-image-detection.txt",
-      "title": "统一的伪造图像检测（纯文本版）"
     }
   ],
   "nav": [
@@ -102,5 +85,65 @@
     "cache": "report_dl_count_cache_v3",
     "api": "https://countapi.mileshilliard.com/api/v1/",
     "comment": "报告 PDF 下载计数：与中文博文的报告下载按钮共用同一个 countapi key，两处下载合并累计。"
-  }
+  },
+  "page_alts": [
+    "统一的伪造图像检测",
+    "图像鉴伪的性能鸿沟",
+    "图像鉴伪的性能鸿沟",
+    "图像鉴伪领域的研究现状",
+    "图像鉴伪论文年均净增 30.25 篇，接近 2021 年全年发文量",
+    "四类检测器在各自基准上的代表性指标均达到 99%",
+    "中美鉴伪产品能识别哪些伪造手法？",
+    "从基准测试到真实场景，性能鸿沟在哪里？",
+    "这个性能鸿沟通常被归因于“泛化能力”不足",
+    "泛化能力增强了，性能鸿沟为什么还在？",
+    "统一图像伪造检测的需求与定义",
+    "现有任务严格按伪造手法划分，检测范围狭隘、不互通",
+    "单纯提升任务泛化性不解决检测范围问题",
+    "鉴伪必须先预判手法，但在实际场景中不现实",
+    "不只是泛化问题，关键还在任务定义",
+    "统一伪造图像检测（Unified FID ）的定义",
+    "科学问题与技术方案",
+    "猜想：把各任务的数据合起来训练就行了吗？",
+    "四个域之间难以简单统一训测",
+    "ForensicHub 的设计框架",
+    "ForensicHub ：首次统一四个任务的模型训练和评测",
+    "全参数微调中的领域负迁移",
+    "为什么加入更多训练数据，性能反而下降？",
+    "Artifacts 的表征坍塌",
+    "表征坍塌的溯因：①训练过程中的梯度冲突（优化）",
+    "表征坍塌的溯因：② 不同域的专家激活偏好（表征）",
+    "表征坍塌的溯因：② 专家分化与跨域共享并存（表征）",
+    "表征坍塌的溯因：③各域的 artifacts 几乎不能互相迁移（任务）",
+    "伪造痕迹的跨域异构性与表征坍塌",
+    "统一伪造图像检测任务中的核心科学问题是：",
+    "SICA 用语义先验和低秩更新重建特征空间",
+    "SICA 四域宏平均准确率达 85.4% ，三个领域排名第一",
+    "DeFakerOne2 通过三阶段潮汐训练适配不同难度的样本",
+    "DeFakerOne2 在八项评测中全部领先",
+    "统一图像伪造检测的研究展望",
+    "研究展望  |  不同的伪造痕迹如何在一个模型里共存？",
+    "统一伪造图像检测"
+  ],
+  "pdf_preview": "/downloads/unified-fake-image-detection-lite.pdf",
+  "pdf_title": "统一的伪造图像检测 / Unified Fake Image Detection（37 页）",
+  "dateModified": "2026-12-24T13:24:17+08:00",
+  "index_links": [
+    {
+      "label": "查看速览",
+      "href": "/report/unified-fid.html",
+      "primary": true
+    },
+    {
+      "label": "下载原版",
+      "href": "/downloads/unified-fake-image-detection.pdf",
+      "download": "统一的伪造图像检测.pdf",
+      "count": true,
+      "dl_icon": true
+    },
+    {
+      "label": "下载 PPT",
+      "placeholder": true
+    }
+  ]
 }
