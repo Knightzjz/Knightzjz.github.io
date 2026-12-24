@@ -1324,13 +1324,13 @@ a.research-keyword:focus-visible {
   80%  { opacity: 0.4; }
   100% { transform: translate3d(var(--xm-drift, 24px), 110vh, 0) rotate(var(--xm-spin, 160deg)); opacity: 0; }
 }
-/* 圣诞树：丝绒质感插画，从正文流中移出，占据 hero 右侧留白；点击抽祝福 */
+/* 圣诞树：立体丝绒分层插画，从正文流中移出，占据 hero 右侧留白；点击翻出祝福牌匾 */
 .hero { position: relative; }
-.xm-tree-card { position: absolute; top: -28px; right: -2px; width: 198px; z-index: 2; text-align: center; }
+.xm-tree-card { position: absolute; top: -30px; right: -4px; width: 208px; z-index: 2; text-align: center; }
 .xm-tree-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0;
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.3, 1), filter 0.4s ease;
-  filter: drop-shadow(0 10px 18px rgba(10, 46, 30, 0.16)); }
-.xm-tree-btn:hover { transform: translateY(-4px) rotate(-1.5deg) scale(1.025); filter: drop-shadow(0 14px 24px rgba(10, 46, 30, 0.24)); }
+  filter: drop-shadow(0 12px 18px rgba(8, 38, 24, 0.18)); }
+.xm-tree-btn:hover { transform: translateY(-4px) rotate(-1.2deg) scale(1.02); filter: drop-shadow(0 16px 24px rgba(8, 38, 24, 0.26)); }
 .xm-tree-btn:focus-visible { outline: 2px solid #c9a35c; outline-offset: 5px; border-radius: 14px; }
 .xm-tree-art { width: 100%; height: auto; overflow: visible; }
 .xm-tree-card.shaking .xm-tree-btn { animation: xm-tree-shake 0.66s ease-in-out; }
@@ -1342,54 +1342,92 @@ a.research-keyword:focus-visible {
   62% { transform: rotate(2.5deg); }
   82% { transform: rotate(-1deg); }
 }
-.xm-tr-star { animation: xm-star-glow 3s ease-in-out infinite; }
+.xm-tr-star { animation: xm-star-glow 3.2s ease-in-out infinite; }
 @keyframes xm-star-glow {
-  0%, 100% { filter: drop-shadow(0 0 2px rgba(246, 206, 122, 0.55)); }
-  50% { filter: drop-shadow(0 0 9px rgba(246, 206, 122, 0.95)); }
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(246, 206, 122, 0.5)); }
+  50% { filter: drop-shadow(0 0 10px rgba(246, 206, 122, 0.95)); }
 }
-.xm-tr-lights circle { animation: xm-light-blink 2.2s ease-in-out infinite; }
-.xm-tr-lights .l2 { animation-delay: 0.7s; }
-.xm-tr-lights .l3 { animation-delay: 1.4s; }
-@keyframes xm-light-blink { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; filter: drop-shadow(0 0 4px #fde6a6); } }
-.xm-tree-hint { display: inline-block; margin-top: -4px; padding: 3px 12px; border-radius: 999px;
-  background: linear-gradient(180deg, #fffdf8, #faf2e4); border: 1px solid rgba(186, 146, 74, 0.55);
+.xm-tr-lights circle { animation: xm-light-blink 2.4s ease-in-out infinite; }
+.xm-tr-lights .l2 { animation-delay: 0.8s; }
+.xm-tr-lights .l3 { animation-delay: 1.6s; }
+@keyframes xm-light-blink { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; filter: drop-shadow(0 0 5px #ffe6a6); } }
+.xm-tree-hint { display: inline-block; margin-top: -6px; padding: 3px 12px; border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf8, #f7ecda); border: 1px solid rgba(176, 134, 62, 0.55);
   color: #7d4a1e; font-size: 10.5px; line-height: 1.6; letter-spacing: 0.08em;
-  box-shadow: 0 2px 8px rgba(90, 29, 20, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
-.xm-tree-hint::before { content: "✦"; color: #c2923e; margin-right: 5px; font-size: 9px; }
-.xm-wish { position: absolute; right: calc(100% + 8px); top: -10px; width: 232px; padding: 0;
-  background: linear-gradient(155deg, #fffdf8 0%, #fcf3e4 58%, #f7e9d4 100%);
-  border: 1px solid #d5b16e; border-radius: 10px; text-align: left; z-index: 8;
-  box-shadow: 0 18px 40px rgba(90, 29, 20, 0.18), 0 3px 8px rgba(90, 29, 20, 0.08);
-  animation: xm-wish-in 0.36s cubic-bezier(0.18, 0.88, 0.3, 1.06); }
+  box-shadow: 0 2px 8px rgba(70, 35, 10, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+.xm-tree-hint::before { content: "✦"; color: #b98735; margin-right: 5px; font-size: 9px; }
+
+/* 鎏金 / 鎏银牌匾：3D 翻出 + 金属扫光 + 四角铆钉 */
+.xm-wish { position: absolute; right: calc(100% + 6px); top: -14px; width: 206px; z-index: 8;
+  perspective: 900px; pointer-events: none; }
 .xm-wish[hidden] { display: none; }
-.xm-wish::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(190, 148, 76, 0.42);
-  border-radius: 6px; pointer-events: none; }
-.xm-wish::after { content: ""; position: absolute; right: -6px; top: 64px; width: 10px; height: 10px;
-  background: #fbf1e0; border-top: 1px solid #d5b16e; border-right: 1px solid #d5b16e; transform: rotate(45deg); }
-.xm-wish-head { display: flex; align-items: center; gap: 8px; padding: 13px 20px 9px;
-  background: linear-gradient(90deg, #7f1d1d, #a52626 65%, #8a1c1c); border-radius: 9px 9px 0 0; }
-.xm-wish-crest { color: #f3d48b; font-size: 11px; line-height: 1; }
-.xm-wish-tag { color: #fbe9bf; font-family: Georgia, "Times New Roman", serif;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.22em; line-height: 1.2; }
-.xm-wish-body { padding: 14px 22px 10px; }
-.xm-wish-text { margin: 0; font-family: Georgia, "Songti SC", "SimSun", serif;
-  font-size: 13px; line-height: 1.85; color: #52271a; font-weight: 500; letter-spacing: 0.02em; }
+.xm-plaque { position: relative; transform-origin: right center; transform-style: preserve-3d; pointer-events: auto;
+  padding: 10px; border-radius: 9px; text-align: center;
+  background:
+    radial-gradient(circle at 9px 9px, #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at 9px calc(100% - 9px), #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #fff6d2 0 1.7px, #8a5b1b 1.9px 2.7px, transparent 2.9px),
+    linear-gradient(128deg, #f9e8b4 0%, #dfb763 20%, #a97628 48%, #f1d793 74%, #c6933e 100%);
+  border: 1px solid #8a5b1b;
+  box-shadow: 0 20px 42px rgba(70, 35, 10, 0.26), 0 3px 8px rgba(70, 35, 10, 0.14),
+    inset 0 1px 0 rgba(255, 250, 220, 0.9), inset 0 -2px 5px rgba(90, 55, 10, 0.35); }
+.xm-wish.silver .xm-plaque {
+  background:
+    radial-gradient(circle at 9px 9px, #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at 9px calc(100% - 9px), #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #fff 0 1.7px, #6b7c8e 1.9px 2.7px, transparent 2.9px),
+    linear-gradient(128deg, #ffffff 0%, #dbe3ec 20%, #94a6b9 48%, #f0f5fa 74%, #b6c4d3 100%);
+  border-color: #6b7c8e;
+  box-shadow: 0 20px 42px rgba(28, 45, 66, 0.24), 0 3px 8px rgba(28, 45, 66, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 5px rgba(40, 60, 85, 0.3); }
+.xm-plaque::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(105, 65, 15, 0.42);
+  border-radius: 5px; pointer-events: none; box-shadow: inset 0 1px 0 rgba(255, 250, 220, 0.65); }
+.xm-wish.silver .xm-plaque::before { border-color: rgba(62, 82, 105, 0.38); box-shadow: inset 0 1px 0 rgba(255,255,255,0.8); }
+.xm-plaque::after { content: ""; position: absolute; inset: 0; border-radius: 9px; pointer-events: none;
+  background: linear-gradient(108deg, transparent 34%, rgba(255, 255, 255, 0.6) 49%, transparent 64%);
+  background-size: 240% 100%; opacity: 0; }
+.xm-plaque.flip { animation: xm-plaque-flip 0.72s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.xm-plaque.flip::after { animation: xm-plaque-shine 1.15s ease-out 0.3s both; }
+@keyframes xm-plaque-flip {
+  0% { opacity: 0; transform: rotateY(-84deg) scale(0.86); }
+  52% { opacity: 1; transform: rotateY(9deg) scale(1.02); }
+  78% { transform: rotateY(-3deg) scale(1); }
+  100% { opacity: 1; transform: rotateY(0) scale(1); }
+}
+@keyframes xm-plaque-shine { 0% { opacity: 0; background-position: 150% 0; } 18% { opacity: 1; } 100% { opacity: 0; background-position: -60% 0; } }
+.xm-plaque-inner { position: relative; z-index: 1; padding: 8px 12px 6px; border-radius: 4px;
+  background: linear-gradient(158deg, rgba(255, 251, 236, 0.94), rgba(250, 239, 211, 0.88));
+  border: 1px solid rgba(138, 91, 27, 0.28); }
+.xm-wish.silver .xm-plaque-inner { background: linear-gradient(158deg, rgba(255, 255, 255, 0.94), rgba(235, 242, 249, 0.88));
+  border-color: rgba(90, 110, 135, 0.28); }
+.xm-wish-crest { display: block; color: #a97628; font-size: 11px; line-height: 1; margin-bottom: 4px; }
+.xm-wish.silver .xm-wish-crest { color: #6b7c8e; }
+.xm-wish-tag { display: block; color: #7f1d1d; font-family: Georgia, "Times New Roman", serif;
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.22em; line-height: 1.4; }
+.xm-wish.silver .xm-wish-tag { color: #334e68; }
+.xm-wish-text { margin: 7px 0 0; font-family: Georgia, "Songti SC", "SimSun", serif;
+  font-size: 12.5px; line-height: 1.8; color: #4f2517; font-weight: 500; letter-spacing: 0.02em; }
+.xm-wish.silver .xm-wish-text { color: #243b53; }
 .xm-wish-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin: 0 20px 13px; padding-top: 9px; border-top: 1px solid rgba(190, 148, 76, 0.35);
-  color: #9a7137; font-size: 10px; letter-spacing: 0.06em; }
-.xm-wish-next { color: #8c5a2b; font-style: italic; }
-.xm-wish-close { position: absolute; top: 10px; right: 10px; border: 0; background: rgba(255, 245, 220, 0.12);
-  color: #f6dfb0; font-size: 15px; line-height: 1; cursor: pointer; padding: 3px 6px; border-radius: 5px;
-  transition: background 0.2s ease, color 0.2s ease; }
-.xm-wish-close:hover { background: rgba(255, 245, 220, 0.24); color: #fff; }
-@keyframes xm-wish-in { from { opacity: 0; transform: translateX(10px) scale(0.96); } to { opacity: 1; transform: none; } }
-@media (max-width: 1180px) { .xm-tree-card { width: 156px; top: -20px; right: 0; } }
+  margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(138, 91, 27, 0.28);
+  color: #8a5b1b; font-size: 9.5px; letter-spacing: 0.05em; }
+.xm-wish.silver .xm-wish-foot { border-top-color: rgba(90, 110, 135, 0.28); color: #5b7188; }
+.xm-wish-next { font-style: italic; }
+.xm-wish-close { position: absolute; top: -9px; right: -9px; width: 20px; height: 20px; border-radius: 50%;
+  border: 1px solid #8a5b1b; background: linear-gradient(180deg, #f6df9e, #c6933e);
+  color: #4f2517; font-size: 13px; line-height: 16px; cursor: pointer; padding: 0;
+  box-shadow: 0 2px 6px rgba(70, 35, 10, 0.3); }
+.xm-wish.silver .xm-wish-close { border-color: #6b7c8e; background: linear-gradient(180deg, #fff, #b6c4d3); color: #243b53; }
+.xm-wish-close:hover { filter: brightness(1.06); }
+@media (max-width: 1180px) { .xm-tree-card { width: 162px; top: -22px; right: 0; } .xm-wish { width: 200px; } }
 @media (max-width: 980px) {
-  .xm-tree-card { width: 116px; top: -12px; right: -2px; }
+  .xm-tree-card { width: 120px; top: -14px; right: -2px; }
   .xm-tree-hint { font-size: 9px; padding: 2px 7px; }
-  .xm-wish { width: 184px; right: calc(100% + 6px); top: -8px; }
-  .xm-wish-head { padding: 10px 16px 8px; } .xm-wish-body { padding: 11px 16px 8px; }
-  .xm-wish-text { font-size: 11.5px; } .xm-wish-foot { margin: 0 14px 10px; font-size: 9px; }
+  .xm-wish { width: 184px; right: calc(100% + 6px); top: -10px; }
+  .xm-plaque-inner { padding: 8px 10px 7px; }
+  .xm-wish-text { font-size: 11px; } .xm-wish-foot { font-size: 8.5px; }
 }
 @media (max-width: 768px) { .xm-tree-card { display: none; } }
 @media (prefers-reduced-motion: reduce) { .xm-tree-card *, .xm-tree-card *::before, .xm-tree-card *::after { animation: none !important; } }
@@ -1613,148 +1651,177 @@ a.research-keyword:focus-visible {
         </div>
       </div>
       <div class="xm-tree-card" id="xm-tree-card">
-        <button type="button" class="xm-tree-btn" id="xm-tree-btn" aria-label="点击圣诞树抽取祝福" title="点一下，抽一张圣诞祝福">
-          <svg class="xm-tree-art" viewBox="0 0 200 250" aria-hidden="true" focusable="false">
+        <button type="button" class="xm-tree-btn" id="xm-tree-btn" aria-label="点击圣诞树抽取祝福" title="点一下，翻出一块圣诞祝福牌匾">
+          <svg class="xm-tree-art" viewBox="0 0 220 265" aria-hidden="true" focusable="false">
             <defs>
-              <radialGradient id="xm-tr-glow" cx="50%" cy="44%" r="54%">
-                <stop offset="0" stop-color="#fff5db" stop-opacity="0.9"/><stop offset="0.65" stop-color="#fff5db" stop-opacity="0.28"/><stop offset="1" stop-color="#fff5db" stop-opacity="0"/>
+              <radialGradient id="xm-tr-glow" cx="50%" cy="42%" r="56%">
+                <stop offset="0" stop-color="#fff4d8" stop-opacity="0.92"/><stop offset="0.62" stop-color="#fff4d8" stop-opacity="0.26"/><stop offset="1" stop-color="#fff4d8" stop-opacity="0"/>
               </radialGradient>
-              <linearGradient id="xm-tr-velvet" x1="0.16" y1="0.04" x2="0.86" y2="0.96">
-                <stop offset="0" stop-color="#2e8058"/><stop offset="0.28" stop-color="#16553a"/><stop offset="0.66" stop-color="#0b3b28"/><stop offset="1" stop-color="#052318"/>
+              <linearGradient id="xm-tr-velvet" x1="0.08" y1="0.02" x2="0.94" y2="0.92">
+                <stop offset="0" stop-color="#43a273"/><stop offset="0.18" stop-color="#24754e"/><stop offset="0.45" stop-color="#125036"/><stop offset="0.76" stop-color="#093324"/><stop offset="1" stop-color="#041d13"/>
               </linearGradient>
-              <linearGradient id="xm-tr-velvet2" x1="0.14" y1="0" x2="0.9" y2="1">
-                <stop offset="0" stop-color="#389268"/><stop offset="0.34" stop-color="#1b6343"/><stop offset="0.72" stop-color="#0d452e"/><stop offset="1" stop-color="#062b1d"/>
+              <linearGradient id="xm-tr-velvet2" x1="0.1" y1="0" x2="0.92" y2="0.95">
+                <stop offset="0" stop-color="#4eb07e"/><stop offset="0.22" stop-color="#2a8056"/><stop offset="0.52" stop-color="#155a3c"/><stop offset="0.82" stop-color="#0b3a27"/><stop offset="1" stop-color="#052317"/>
               </linearGradient>
-              <linearGradient id="xm-tr-sheen" x1="0" y1="0" x2="1" y2="0.25">
-                <stop offset="0" stop-color="#8fe0b4" stop-opacity="0.4"/><stop offset="0.35" stop-color="#4ca67a" stop-opacity="0.1"/><stop offset="0.72" stop-color="#000" stop-opacity="0.06"/><stop offset="1" stop-color="#000" stop-opacity="0.26"/>
+              <linearGradient id="xm-tr-sheen" x1="0" y1="0.1" x2="1" y2="0.35">
+                <stop offset="0" stop-color="#b6f0cf" stop-opacity="0.48"/><stop offset="0.3" stop-color="#58b788" stop-opacity="0.14"/><stop offset="0.66" stop-color="#000" stop-opacity="0.08"/><stop offset="1" stop-color="#000" stop-opacity="0.32"/>
               </linearGradient>
-              <linearGradient id="xm-tr-gold" x1="0" y1="0" x2="0.3" y2="1">
-                <stop offset="0" stop-color="#fff5cf"/><stop offset="0.45" stop-color="#d9a441"/><stop offset="1" stop-color="#94621d"/>
+              <linearGradient id="xm-tr-gold" x1="0" y1="0" x2="0.35" y2="1">
+                <stop offset="0" stop-color="#fff9de"/><stop offset="0.3" stop-color="#e6bc66"/><stop offset="0.55" stop-color="#a87022"/><stop offset="0.8" stop-color="#f3d996"/><stop offset="1" stop-color="#8c5a18"/>
               </linearGradient>
-              <radialGradient id="xm-tr-red" cx="32%" cy="26%" r="74%">
-                <stop offset="0" stop-color="#fca5a5"/><stop offset="0.4" stop-color="#c81e1e"/><stop offset="1" stop-color="#5c0b0b"/>
+              <radialGradient id="xm-tr-red" cx="30%" cy="24%" r="76%">
+                <stop offset="0" stop-color="#ffc0c0"/><stop offset="0.22" stop-color="#e23a3a"/><stop offset="0.62" stop-color="#a51414"/><stop offset="1" stop-color="#4d0707"/>
               </radialGradient>
-              <radialGradient id="xm-tr-cream" cx="32%" cy="26%" r="74%">
-                <stop offset="0" stop-color="#fffdf6"/><stop offset="0.6" stop-color="#e7d5b2"/><stop offset="1" stop-color="#ad8d5c"/>
+              <radialGradient id="xm-tr-cream" cx="30%" cy="24%" r="76%">
+                <stop offset="0" stop-color="#fffef8"/><stop offset="0.42" stop-color="#f2e4c6"/><stop offset="0.78" stop-color="#c9ad7c"/><stop offset="1" stop-color="#8f7348"/>
               </radialGradient>
               <radialGradient id="xm-tr-halo" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#ffe6a3" stop-opacity="0.85"/><stop offset="1" stop-color="#ffe6a3" stop-opacity="0"/>
+                <stop offset="0" stop-color="#ffe7a8" stop-opacity="0.9"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/>
               </radialGradient>
               <linearGradient id="xm-tr-snow" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fffdf8" stop-opacity="0.95"/><stop offset="1" stop-color="#dbe7ef" stop-opacity="0.12"/>
+                <stop offset="0" stop-color="#fffdf8" stop-opacity="0.96"/><stop offset="1" stop-color="#d7e5ee" stop-opacity="0.1"/>
               </linearGradient>
               <linearGradient id="xm-tr-bow" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#dc3535"/><stop offset="0.5" stop-color="#a31616"/><stop offset="1" stop-color="#5c0b0b"/>
+                <stop offset="0" stop-color="#e24545"/><stop offset="0.35" stop-color="#b21a1a"/><stop offset="0.75" stop-color="#7d0f0f"/><stop offset="1" stop-color="#4d0707"/>
               </linearGradient>
+              <radialGradient id="xm-tr-ground" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fffdf8" stop-opacity="0.98"/><stop offset="0.72" stop-color="#e9f0f5" stop-opacity="0.72"/><stop offset="1" stop-color="#d9e5ee" stop-opacity="0"/>
+              </radialGradient>
               <filter id="xm-tr-grain" x="0%" y="0%" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.88" numOctaves="3" seed="11" result="n"/>
-                <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.14 0" result="w"/>
+                <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="3" seed="11" result="n"/>
+                <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.17 0" result="w"/>
                 <feComposite in="w" in2="SourceAlpha" operator="in"/>
               </filter>
+              <filter id="xm-tr-tier-shadow" x="-20%" y="-20%" width="140%" height="150%">
+                <feDropShadow dx="0" dy="4" stdDeviation="3.2" flood-color="#02150d" flood-opacity="0.46"/>
+              </filter>
+              <filter id="xm-tr-orn-shadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0.8" dy="1.6" stdDeviation="1" flood-color="#02150d" flood-opacity="0.5"/>
+              </filter>
+              <filter id="xm-tr-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+              <!-- 四层丰盈枝梢 -->
+              <path id="xm-tr-t4" d="M110 118C98 138 76 160 22 178c9 8 23 10 34 5-9 11 2 19 15 13-4 10 12 13 26 5 4 6 12 6 16 0 14 8 30 5 26-5 13 6 24-2 15-13 11 5 25 3 34-5-54-18-76-40-88-60Z"/>
+              <path id="xm-tr-t3" d="M110 80C99 99 80 118 36 136c8 7 20 9 30 5-8 9 2 16 13 11-3 8 10 11 23 5 3 5 10 5 13 0 13 6 26 3 23-5 11 6 21-2 13-11 10 4 22 2 30-5-44-18-63-37-74-56Z"/>
+              <path id="xm-tr-t2" d="M110 44C100 61 84 79 52 96c7 6 17 7 26 4-7 7 2 13 11 9-2 7 9 10 20 5 3 4 8 4 11 0 11 5 22 2 20-5 9 4 18-2 11-9 9 3 19 2 26-4-32-17-48-35-58-52Z"/>
+              <path id="xm-tr-t1" d="M110 18C102 33 90 48 70 62c6 5 14 6 21 3-5 6 2 11 9 8-1 5 7 7 14 3 2 3 6 3 8 0 7 4 15 2 14-3 7 3 14-2 9-8 7 3 15 2 21-3-20-14-32-29-40-44Z"/>
+              <clipPath id="xm-tr-clip"><use href="#xm-tr-t4"/><use href="#xm-tr-t3"/><use href="#xm-tr-t2"/><use href="#xm-tr-t1"/></clipPath>
             </defs>
-            <ellipse cx="100" cy="122" rx="88" ry="104" fill="url(#xm-tr-glow)"/>
-            <!-- 雪地与柔影 -->
-            <ellipse cx="100" cy="225" rx="76" ry="9" fill="#cbd9e4" opacity="0.55"/>
-            <ellipse cx="100" cy="222" rx="64" ry="7" fill="#fffdf8" opacity="0.95"/>
-            <!-- 礼物：酒红丝绒 + 金缎带 -->
-            <g transform="translate(32,196)">
-              <rect x="0" y="4" width="30" height="21" rx="2" fill="url(#xm-tr-bow)" stroke="#5c0b0b" stroke-width="0.6"/>
-              <rect x="12.5" y="4" width="5" height="21" fill="url(#xm-tr-gold)"/>
-              <rect x="0" y="12" width="30" height="4.5" fill="url(#xm-tr-gold)"/>
-              <path d="M15 4C10-4 2-1 9 4c4 2 6 0 6 0zm0 0C20-4 28-1 21 4c-4 2-6 0-6 0z" fill="#f0cf86" stroke="#b7863a" stroke-width="0.4"/>
+            <ellipse cx="110" cy="128" rx="96" ry="112" fill="url(#xm-tr-glow)"/>
+            <!-- 雪地 + 树影 -->
+            <ellipse cx="110" cy="237" rx="84" ry="11" fill="url(#xm-tr-ground)"/>
+            <ellipse cx="110" cy="236" rx="52" ry="5" fill="#9fb5c4" opacity="0.28" filter="url(#xm-tr-soft)"/>
+            <!-- 礼物：丝绒盒 + 缎带高光 -->
+            <g transform="translate(28,205)">
+              <rect x="0" y="4" width="34" height="25" rx="2.5" fill="url(#xm-tr-bow)" stroke="#4d0707" stroke-width="0.7"/>
+              <rect x="2" y="6" width="3" height="21" fill="#fff" opacity="0.14"/>
+              <rect x="14" y="4" width="6" height="25" fill="url(#xm-tr-gold)"/>
+              <rect x="0" y="13" width="34" height="5" fill="url(#xm-tr-gold)"/>
+              <path d="M17 4C11-5 2-2 10 4c4 2 7 0 7 0zm0 0C23-5 32-2 24 4c-4 2-7 0-7 0z" fill="#f3d894" stroke="#a87022" stroke-width="0.45"/>
             </g>
-            <g transform="translate(136,199)">
-              <rect x="0" y="4" width="28" height="18" rx="2" fill="#165a3a" stroke="#0a3321" stroke-width="0.6"/>
-              <rect x="11.5" y="4" width="5" height="18" fill="url(#xm-tr-cream)"/>
-              <rect x="0" y="11" width="28" height="4" fill="url(#xm-tr-cream)"/>
-              <path d="M14 4C9-3 2-1 8 4c4 1.5 6 0 6 0zm0 0C19-3 26-1 20 4c-4 1.5-6 0-6 0z" fill="#fff6df"/>
+            <g transform="translate(156,208)">
+              <rect x="0" y="4" width="32" height="22" rx="2.5" fill="#165c3b" stroke="#092e1d" stroke-width="0.7"/>
+              <rect x="2" y="6" width="3" height="18" fill="#fff" opacity="0.12"/>
+              <rect x="13" y="4" width="6" height="22" fill="url(#xm-tr-cream)"/>
+              <rect x="0" y="12" width="32" height="4.5" fill="url(#xm-tr-cream)"/>
+              <path d="M16 4C10-4 2-1 9 4c4 1.5 7 0 7 0zm0 0C22-4 30-1 23 4c-4 1.5-7 0-7 0z" fill="#fff7e3"/>
             </g>
             <!-- 树干 -->
-            <path d="M93 190h14v27a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#6b3f22" stroke="#452511" stroke-width="0.8"/>
-            <path d="M97 193v25M103 194v24" stroke="#452511" stroke-width="0.65" opacity="0.55"/>
-            <!-- 丝绒枝层（蓬松扇贝边缘 + 明暗 + 针叶） -->
-            <g stroke="#082f20" stroke-width="0.8" stroke-linejoin="round">
-              <path id="xm-tr-t4" d="M100 126C90 142 70 160 28 174c7 7 18 9 28 5-7 9 2 16 13 11-3 8 11 11 23 4 4 5 12 5 16 0 12 7 26 4 23-4 11 5 20-2 13-11 10 4 21 2 28-5-42-14-62-32-72-48Z" fill="url(#xm-tr-velvet)"/>
-              <path id="xm-tr-t3" d="M100 86C91 101 74 118 40 132c7 7 16 8 25 4-6 8 2 14 11 10-1 8 11 11 20 5 3 4 5 4 8 0 9 6 21 3 20-5 9 4 17-2 11-10 9 4 18 3 25-4-34-14-51-31-60-46Z" fill="url(#xm-tr-velvet2)"/>
-              <path id="xm-tr-t2" d="M100 50C92 64 78 79 54 92c6 6 14 7 22 4-5 7 2 12 10 9 0 7 9 10 14 5 5 5 14 2 14-5 8 3 15-2 10-9 8 3 16 2 22-4-24-13-38-28-46-42Z" fill="url(#xm-tr-velvet)"/>
-              <path id="xm-tr-t1" d="M100 24C94 36 84 49 68 60c5 5 12 6 18 3-3 6 3 10 9 7 2 4 8 4 10 0 6 3 12-1 9-7 6 3 13 2 18-3-16-11-26-24-32-36Z" fill="url(#xm-tr-velvet2)"/>
+            <path d="M102 198h16v30a3 3 0 0 1-3 3h-10a3 3 0 0 1-3-3z" fill="#6b3f22" stroke="#3e2010" stroke-width="0.8"/>
+            <path d="M106 201v28M113 202v27" stroke="#3e2010" stroke-width="0.7" opacity="0.55"/>
+            <!-- 丝绒枝层：投影 + 渐变 + 受光 + 绒毛针叶边 -->
+            <g filter="url(#xm-tr-tier-shadow)">
+              <use href="#xm-tr-t4" fill="url(#xm-tr-velvet)"/>
+              <use href="#xm-tr-t3" fill="url(#xm-tr-velvet2)"/>
+              <use href="#xm-tr-t2" fill="url(#xm-tr-velvet)"/>
+              <use href="#xm-tr-t1" fill="url(#xm-tr-velvet2)"/>
             </g>
-            <!-- 丝绒受光面 + 绒面细颗粒 -->
             <g>
-              <use href="#xm-tr-t4" fill="url(#xm-tr-sheen)" stroke="none"/>
-              <use href="#xm-tr-t3" fill="url(#xm-tr-sheen)" stroke="none"/>
-              <use href="#xm-tr-t2" fill="url(#xm-tr-sheen)" stroke="none"/>
-              <use href="#xm-tr-t1" fill="url(#xm-tr-sheen)" stroke="none"/>
+              <use href="#xm-tr-t4" fill="url(#xm-tr-sheen)"/><use href="#xm-tr-t3" fill="url(#xm-tr-sheen)"/>
+              <use href="#xm-tr-t2" fill="url(#xm-tr-sheen)"/><use href="#xm-tr-t1" fill="url(#xm-tr-sheen)"/>
+              <ellipse cx="76" cy="128" rx="46" ry="88" fill="#b9f2d2" opacity="0.16" filter="url(#xm-tr-soft)" clip-path="url(#xm-tr-clip)"/>
               <g filter="url(#xm-tr-grain)">
+                <use href="#xm-tr-t4"/><use href="#xm-tr-t3"/><use href="#xm-tr-t2"/><use href="#xm-tr-t1"/>
+              </g>
+              <use href="#xm-tr-t4" fill="none" stroke="#041c12" stroke-width="0.9"/>
+              <use href="#xm-tr-t3" fill="none" stroke="#041c12" stroke-width="0.9"/>
+              <use href="#xm-tr-t2" fill="none" stroke="#041c12" stroke-width="0.9"/>
+              <use href="#xm-tr-t1" fill="none" stroke="#041c12" stroke-width="0.8"/>
+              <g fill="none" stroke="#9be3bf" stroke-width="0.95" stroke-dasharray="0.7 2.1" stroke-linecap="round" opacity="0.24">
                 <use href="#xm-tr-t4"/><use href="#xm-tr-t3"/><use href="#xm-tr-t2"/><use href="#xm-tr-t1"/>
               </g>
             </g>
             <!-- 细密针叶笔触 -->
-            <g stroke="#9ae0b8" stroke-width="0.65" stroke-linecap="round" opacity="0.28">
-              <path d="M97 132l-6 13M84 142l-8 13M70 152l-9 12M55 162l-10 10M103 132l6 13M116 142l8 13M130 152l9 12M145 162l10 10"/>
-              <path d="M97 94l-5 11M84 104l-7 11M70 114l-8 10M103 94l5 11M116 104l7 11M130 114l8 10"/>
-              <path d="M97 58l-4 9M85 68l-6 9M103 58l4 9M115 68l6 9"/>
+            <g stroke="#a2e6c2" stroke-width="0.65" stroke-linecap="round" opacity="0.3">
+              <path d="M106 126l-7 13M92 138l-8 13M78 149l-9 12M62 160l-10 11M114 126l7 13M128 138l8 13M142 149l9 12M158 160l10 11"/>
+              <path d="M106 90l-6 12M92 101l-8 12M76 112l-9 11M114 90l6 12M128 101l8 12M144 112l9 11"/>
+              <path d="M106 56l-5 10M92 67l-7 10M114 56l5 10M128 67l7 10"/>
             </g>
-            <!-- 枝梢积雪 -->
+            <!-- 枝梢薄雪 -->
             <g fill="url(#xm-tr-snow)">
-              <path d="M28 174c11-4 22-11 32-19-8 12-18 21-26 24zM172 174c-11-4-22-11-32-19 8 12 18 21 26 24z"/>
-              <path d="M40 132c10-4 19-10 27-17-7 10-15 18-22 21zM160 132c-10-4-19-10-27-17 7 10 15 18 22 21z"/>
-              <path d="M54 92c9-4 16-9 22-15-6 9-13 15-18 18zM146 92c-9-4-16-9-22-15 6 9 13 15 18 18z"/>
-              <path d="M68 60c8-4 14-9 19-15-5 8-11 14-15 17zM132 60c-8-4-14-9-19-15 5 8 11 14 15 17z"/>
+              <path d="M22 178c13-5 26-13 37-22-10 14-22 24-31 27zM198 178c-13-5-26-13-37-22 10 14 22 24 31 27z"/>
+              <path d="M36 136c11-4 21-11 30-19-8 11-17 20-25 23zM184 136c-11-4-21-11-30-19 8 11 17 20 25 23z"/>
+              <path d="M52 96c10-4 18-10 25-17-7 10-15 16-21 19zM168 96c-10-4-18-10-25-17 7 10 15 16 21 19z"/>
+              <path d="M70 62c8-4 15-9 20-15-6 9-12 15-17 18zM150 62c-8-4-15-9-20-15 6 9 12 15 17 18z"/>
             </g>
-            <!-- 金色珠链 -->
-            <g fill="none" stroke="url(#xm-tr-gold)" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="1.1 3.6">
-              <path d="M43 162q57 24 114 0"/><path d="M58 126q42 18 84 0"/><path d="M72 92q28 13 56 0"/>
+            <!-- 金线彩带 -->
+            <g fill="none" stroke="url(#xm-tr-gold)" stroke-width="1.35" stroke-linecap="round" stroke-dasharray="1 3.8">
+              <path d="M38 168q72 28 144 0"/><path d="M56 132q54 21 108 0"/><path d="M72 96q38 15 76 0"/>
             </g>
-            <!-- 丝绒彩球 -->
-            <g>
-              <path d="M62 152v6" stroke="#d9b26a" stroke-width="0.65"/><rect x="60.2" y="157.5" width="3.6" height="2.4" rx="0.6" fill="#d9b26a"/>
-              <circle cx="62" cy="165" r="5.8" fill="url(#xm-tr-red)"/><ellipse cx="60" cy="162.8" rx="1.8" ry="1.2" fill="#fff" opacity="0.55" transform="rotate(-28 60 162.8)"/>
-              <path d="M138 150v6" stroke="#d9b26a" stroke-width="0.65"/><rect x="136.2" y="155.5" width="3.6" height="2.4" rx="0.6" fill="#d9b26a"/>
-              <circle cx="138" cy="163" r="5.5" fill="url(#xm-tr-cream)"/><ellipse cx="136.2" cy="160.8" rx="1.7" ry="1.1" fill="#fff" opacity="0.7" transform="rotate(-28 136.2 160.8)"/>
-              <path d="M100 163v5" stroke="#d9b26a" stroke-width="0.65"/><rect x="98.4" y="167.5" width="3.2" height="2.2" rx="0.5" fill="#d9b26a"/>
-              <circle cx="100" cy="174" r="5.2" fill="url(#xm-tr-red)"/><ellipse cx="98.3" cy="172" rx="1.6" ry="1" fill="#fff" opacity="0.5"/>
-              <path d="M78 118v5" stroke="#d9b26a" stroke-width="0.6"/><rect x="76.5" y="122.5" width="3" height="2" rx="0.5" fill="#d9b26a"/>
-              <circle cx="78" cy="129" r="4.8" fill="url(#xm-tr-gold)"/><ellipse cx="76.5" cy="127.2" rx="1.4" ry="0.9" fill="#fff" opacity="0.7"/>
-              <path d="M122 118v5" stroke="#d9b26a" stroke-width="0.6"/><rect x="120.5" y="122.5" width="3" height="2" rx="0.5" fill="#d9b26a"/>
-              <circle cx="122" cy="129" r="4.8" fill="url(#xm-tr-red)"/><ellipse cx="120.5" cy="127.2" rx="1.4" ry="0.9" fill="#fff" opacity="0.5"/>
-              <circle cx="90" cy="88" r="4" fill="url(#xm-tr-cream)"/><circle cx="88.7" cy="86.8" r="1.2" fill="#fff" opacity="0.7"/>
-              <circle cx="112" cy="87" r="4" fill="url(#xm-tr-gold)"/><circle cx="110.7" cy="85.8" r="1.2" fill="#fff" opacity="0.7"/>
-              <circle cx="100" cy="64" r="3.4" fill="url(#xm-tr-red)"/>
+            <!-- 丝绒彩球（金属帽 + 镜面高光 + 投影） -->
+            <g filter="url(#xm-tr-orn-shadow)">
+              <path d="M68 158v7" stroke="#d9b26a" stroke-width="0.7"/><rect x="66" y="164" width="4" height="2.6" rx="0.6" fill="url(#xm-tr-gold)"/>
+              <circle cx="68" cy="173" r="6.4" fill="url(#xm-tr-red)"/><ellipse cx="65.7" cy="170.4" rx="2" ry="1.3" fill="#fff" opacity="0.62" transform="rotate(-28 65.7 170.4)"/>
+              <path d="M152 156v7" stroke="#d9b26a" stroke-width="0.7"/><rect x="150" y="162" width="4" height="2.6" rx="0.6" fill="url(#xm-tr-gold)"/>
+              <circle cx="152" cy="171" r="6" fill="url(#xm-tr-cream)"/><ellipse cx="149.8" cy="168.5" rx="1.9" ry="1.2" fill="#fff" opacity="0.78" transform="rotate(-28 149.8 168.5)"/>
+              <path d="M110 170v6" stroke="#d9b26a" stroke-width="0.7"/><rect x="108.4" y="175" width="3.2" height="2.4" rx="0.5" fill="url(#xm-tr-gold)"/>
+              <circle cx="110" cy="183" r="5.8" fill="url(#xm-tr-red)"/><ellipse cx="108" cy="180.8" rx="1.8" ry="1.1" fill="#fff" opacity="0.55"/>
+              <path d="M84 124v6" stroke="#d9b26a" stroke-width="0.65"/><rect x="82.5" y="129" width="3" height="2.2" rx="0.5" fill="url(#xm-tr-gold)"/>
+              <circle cx="84" cy="136" r="5.2" fill="url(#xm-tr-gold)"/><ellipse cx="82.3" cy="134" rx="1.5" ry="1" fill="#fff" opacity="0.75"/>
+              <path d="M136 124v6" stroke="#d9b26a" stroke-width="0.65"/><rect x="134.5" y="129" width="3" height="2.2" rx="0.5" fill="url(#xm-tr-gold)"/>
+              <circle cx="136" cy="136" r="5.2" fill="url(#xm-tr-red)"/><ellipse cx="134.3" cy="134" rx="1.5" ry="1" fill="#fff" opacity="0.55"/>
+              <circle cx="98" cy="96" r="4.4" fill="url(#xm-tr-cream)"/><circle cx="96.5" cy="94.5" r="1.3" fill="#fff" opacity="0.75"/>
+              <circle cx="122" cy="95" r="4.4" fill="url(#xm-tr-gold)"/><circle cx="120.5" cy="93.5" r="1.3" fill="#fff" opacity="0.75"/>
+              <circle cx="110" cy="68" r="3.8" fill="url(#xm-tr-red)"/><circle cx="108.8" cy="66.8" r="1.1" fill="#fff" opacity="0.55"/>
             </g>
             <!-- 拐杖糖 -->
-            <g transform="translate(156,142) rotate(12)">
-              <path d="M0 0v-15a6 6 0 0 1 12 0v5" fill="none" stroke="#fffaf0" stroke-width="5.2" stroke-linecap="round"/>
-              <path d="M0 0v-15a6 6 0 0 1 12 0v5" fill="none" stroke="#b91c1c" stroke-width="3.3" stroke-dasharray="3 3" stroke-linecap="round"/>
+            <g transform="translate(172,150) rotate(12)">
+              <path d="M0 0v-16a6 6 0 0 1 12 0v5" fill="none" stroke="#fffaf0" stroke-width="5.4" stroke-linecap="round"/>
+              <path d="M0 0v-16a6 6 0 0 1 12 0v5" fill="none" stroke="#b91c1c" stroke-width="3.4" stroke-dasharray="3 3" stroke-linecap="round"/>
             </g>
-            <!-- 闪烁小彩灯 -->
+            <!-- 暖色彩灯 -->
             <g class="xm-tr-lights">
-              <circle cx="48" cy="170" r="2" fill="#ffeaa7" class="l1"/><circle cx="152" cy="170" r="2" fill="#fca5a5" class="l2"/>
-              <circle cx="66" cy="136" r="1.9" fill="#fca5a5" class="l2"/><circle cx="134" cy="136" r="1.9" fill="#ffeaa7" class="l3"/>
-              <circle cx="82" cy="102" r="1.8" fill="#ffeaa7" class="l3"/><circle cx="118" cy="102" r="1.8" fill="#fca5a5" class="l1"/>
+              <circle cx="48" cy="176" r="2.1" fill="#ffeaa7" class="l1"/><circle cx="172" cy="176" r="2.1" fill="#fca5a5" class="l2"/>
+              <circle cx="66" cy="142" r="2" fill="#fca5a5" class="l2"/><circle cx="154" cy="142" r="2" fill="#ffeaa7" class="l3"/>
+              <circle cx="82" cy="108" r="1.9" fill="#ffeaa7" class="l3"/><circle cx="138" cy="108" r="1.9" fill="#fca5a5" class="l1"/>
             </g>
             <!-- 树底丝绒蝴蝶结 -->
-            <g transform="translate(100,198)">
-              <path d="M0 0C-11-10-23-9-25-1c-2 8 11 12 25 3Z" fill="url(#xm-tr-bow)" stroke="#5c0b0b" stroke-width="0.6"/>
-              <path d="M0 0C11-10 23-9 25-1c2 8-11 12-25 3Z" fill="url(#xm-tr-bow)" stroke="#5c0b0b" stroke-width="0.6"/>
-              <path d="M-3 2l-8 13 6-2 6-10M3 2l8 13-6-2-6-10" fill="#8f1414"/>
-              <ellipse cx="0" cy="0" rx="4.6" ry="3.6" fill="#b91c1c" stroke="#d9b26a" stroke-width="0.8"/>
-              <circle cx="-1" cy="-1" r="1.2" fill="#fca5a5" opacity="0.65"/>
+            <g transform="translate(110,206)">
+              <path d="M0 0C-12-11-25-10-27-1c-2 9 12 13 27 3Z" fill="url(#xm-tr-bow)" stroke="#4d0707" stroke-width="0.7"/>
+              <path d="M0 0C12-11 25-10 27-1c2 9-12 13-27 3Z" fill="url(#xm-tr-bow)" stroke="#4d0707" stroke-width="0.7"/>
+              <path d="M-8-3c-6-3-12-3-15 0M8-3c6-3 12-3 15 0" stroke="#fca5a5" stroke-width="0.7" opacity="0.45" fill="none"/>
+              <path d="M-3 2l-9 14 6-2 6-11M3 2l9 14-6-2-6-11" fill="#8a1111"/>
+              <ellipse cx="0" cy="0" rx="5" ry="4" fill="#b91c1c" stroke="#d9b26a" stroke-width="0.9"/>
+              <circle cx="-1.2" cy="-1.2" r="1.3" fill="#fca5a5" opacity="0.7"/>
             </g>
             <!-- 金星 -->
-            <circle cx="100" cy="28" r="23" fill="url(#xm-tr-halo)"/>
-            <g class="xm-tr-star" transform="translate(100,28)">
-              <path d="M0-13l3.4 9.2 9.8.8-7.5 6.4 2.3 9.6L0 8.5l-8 5.5 2.3-9.6-7.5-6.4 9.8-.8z" fill="url(#xm-tr-gold)" stroke="#9a6b22" stroke-width="0.8" stroke-linejoin="round"/>
-              <path d="M0-9l2 6 6 .5-4.7 4 1.4 6L0 4.6l-4.7 3.9 1.4-6L-8-2.5l6-.5z" fill="#fff8dc" opacity="0.6"/>
+            <circle cx="110" cy="28" r="25" fill="url(#xm-tr-halo)"/>
+            <g class="xm-tr-star" transform="translate(110,28)">
+              <path d="M0-14l3.7 9.9 10.5.9-8 6.9 2.5 10.3L0 9.1l-8.7 5.9 2.5-10.3-8-6.9 10.5-.9z" fill="url(#xm-tr-gold)" stroke="#8c5a18" stroke-width="0.85" stroke-linejoin="round"/>
+              <path d="M0-9.5l2.2 6.4 6.5.5-5 4.3 1.5 6.4L0 4.9l-5.2 3.7 1.5-6.4-5-4.3 6.5-.5z" fill="#fff8dc" opacity="0.62"/>
             </g>
           </svg>
         </button>
         <span class="xm-tree-hint" aria-hidden="true">点树抽祝福</span>
         <div class="xm-wish" id="xm-wish" role="status" aria-live="polite" hidden>
-          <div class="xm-wish-head"><span class="xm-wish-crest" aria-hidden="true">✦</span><span class="xm-wish-tag">CHRISTMAS WISH</span></div>
-          <div class="xm-wish-body"><p class="xm-wish-text"></p></div>
-          <div class="xm-wish-foot"><span>圣诞快乐 · 新年进步</span><span class="xm-wish-next">点树再抽一张</span></div>
-          <button type="button" class="xm-wish-close" aria-label="关闭祝福">×</button>
+          <div class="xm-plaque">
+            <div class="xm-plaque-inner">
+              <span class="xm-wish-crest" aria-hidden="true">✦ ❄ ✦</span>
+              <span class="xm-wish-tag">MERRY CHRISTMAS · 2026</span>
+              <p class="xm-wish-text"></p>
+              <div class="xm-wish-foot"><span>圣诞快乐 · 新年进步</span><span class="xm-wish-next">点树再翻一块</span></div>
+            </div>
+            <button type="button" class="xm-wish-close" aria-label="关闭祝福">×</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2949,6 +3016,7 @@ a.research-keyword:focus-visible {
       if (!card) return;
       var btn = document.getElementById('xm-tree-btn');
       var wish = document.getElementById('xm-wish');
+      var plaque = wish.querySelector('.xm-plaque');
       var txt = wish.querySelector('.xm-wish-text');
       var close = wish.querySelector('.xm-wish-close');
       var blessings = [
@@ -2963,8 +3031,9 @@ a.research-keyword:focus-visible {
       function pick() {
         i = (i + 1) % blessings.length;
         txt.textContent = blessings[i];
+        wish.classList.toggle('silver', i % 2 === 1);
         wish.hidden = false;
-        wish.style.animation = 'none'; void wish.offsetWidth; wish.style.animation = '';
+        plaque.classList.remove('flip'); void plaque.offsetWidth; plaque.classList.add('flip');
         card.classList.remove('shaking'); void card.offsetWidth; card.classList.add('shaking');
         if (typeof window.spawnXmas === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           var r = btn.getBoundingClientRect();
