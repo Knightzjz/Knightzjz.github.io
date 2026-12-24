@@ -35,6 +35,7 @@ import argparse
 import datetime as dt
 import html
 import json
+import math
 import os
 import sys
 from string import Template
@@ -111,7 +112,7 @@ def render_pages(manifest, force=False):
     quality = pcfg.get("quality", 80)
     os.makedirs(out_dir, exist_ok=True)
     doc = pymupdf.open(src)
-    size = (round(doc[0].rect.width * zoom), round(doc[0].rect.height * zoom))
+    size = (math.ceil(doc[0].rect.width * zoom), math.ceil(doc[0].rect.height * zoom))
     alts = []
     for i, page in enumerate(doc, 1):
         fn = os.path.join(out_dir, f"{prefix}{i:0{digits}d}.jpg")

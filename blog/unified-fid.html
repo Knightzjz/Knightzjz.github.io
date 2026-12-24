@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://giscus.app; connect-src 'self' https://countapi.mileshilliard.com; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://giscus.app; connect-src 'self' https://countapi.mileshilliard.com; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="icon" href="/images/avatar-180w.webp" type="image/webp" sizes="180x180">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -424,7 +424,7 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
   color: #9f1d1d; line-height: 1.5; white-space: nowrap; }
 .xm-greet-dot { color: #c9a24a; font-weight: 400; margin: 0 0.08em; }
 .xm-greet-sub { font-family: Georgia, "Times New Roman", serif; font-size: 9.5px; letter-spacing: 0.32em;
-  padding-left: 0.32em; color: #9a7b45; line-height: 1.4; white-space: nowrap; }
+  padding-left: 0.32em; color: #80632f; line-height: 1.4; white-space: nowrap; }
 .xm-greet--en .xm-greet-text { font-family: Georgia, "Times New Roman", serif; font-style: italic;
   font-size: clamp(15px, 3.6vw, 18px); font-weight: 600; letter-spacing: 0.06em; padding-left: 0.06em; }
 .xm-greet--en .xm-greet-dot { font-style: normal; }
@@ -433,6 +433,8 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
 .xm-greet-tw { animation: xm-greet-tw 3.4s ease-in-out infinite; }
 @keyframes xm-greet-tw { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .xm-greet-tw { animation: none; } }
+/* 窄屏把「听本文」按钮垫高一点，触控更好点（原 26px → 32px） */
+@media (max-width: 640px) { .listen-top .listen-btn { padding: 8px 16px; } }
 @media (max-width: 520px) {
   .xm-greet-row { gap: 7px; } .xm-greet-holly { width: 19px; height: 19px; }
   .xm-greet-sub { font-size: 8.5px; letter-spacing: 0.24em; padding-left: 0.24em; }
@@ -535,7 +537,7 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
 
 <header class="post-head">
 <div class="xm-greet" role="note" aria-label="圣诞快乐，新年进步">
-  <span class="xm-greet-row">
+  <span class="xm-greet-row" aria-hidden="true">
     <span class="xm-greet-rule l" aria-hidden="true"></span>
     <svg class="xm-greet-holly" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
       <path d="M16 27.5C10 24.5 4 18.5 2 10c7 .2 12 4.2 14 9.2 2-5 7-9 14-9.2-2 8.5-8 14.5-14 17.5z" fill="#15803d"/>
