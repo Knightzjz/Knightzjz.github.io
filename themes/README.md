@@ -34,6 +34,6 @@ python3 scripts/theme.py use christmas --push
 - GitHub Action 每次推送自动改写的 `dateModified` / `article:modified_time` 时间戳由 `theme.py` 自动忽略：既不进补丁，也不做锚点上下文，所以机器人提交不会让主题报 drifted。
 - 已保存主题：
   - `default`：普通（原始蓝金设计），内置基线，不需要 json；`use default` 时由主题包反向还原，和最近一次保存时的原始页面逐字节一致（时间戳除外）。
-  - `christmas`：最终版圣诞主题（2026-12，43 块补丁，覆盖 4 个页面）。
+  - `christmas`：最终版圣诞主题（2026-12，41 块补丁，覆盖 4 个页面）。
   `themes/active.txt` 记录当前生效主题（现为 `christmas`）。
 - 几处非装饰的通用修复（CSP 去掉无效的 `frame-ancestors`、窄屏「听本文」按钮触控高度、头像容器 `line-height:0` 让圆环成正圆）已写进普通基线、不再作为补丁，两套主题都生效。
