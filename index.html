@@ -1371,7 +1371,14 @@ a.research-keyword:focus-visible {
   font-size: 16px; line-height: 1; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
 .xm-wish-close:hover { color: #7f1d1d; background: rgba(180, 83, 9, 0.08); }
 @keyframes xm-wish-in { from { opacity: 0; transform: translateX(8px) scale(0.97); } to { opacity: 1; transform: none; } }
-@media (max-width: 1095px) { .xm-tree-card { display: none; } }
+@media (max-width: 1180px) { .xm-tree-card { width: 138px; top: -12px; right: 0; } }
+@media (max-width: 980px) {
+  .xm-tree-card { width: 104px; top: -8px; right: -2px; }
+  .xm-tree-hint { font-size: 9px; padding: 1px 6px; }
+  .xm-wish { width: 200px; right: calc(100% + 8px); top: 0; padding: 10px 24px 10px 12px; }
+  .xm-wish-text { font-size: 11.5px; }
+}
+@media (max-width: 768px) { .xm-tree-card { display: none; } }
 @media (prefers-reduced-motion: reduce) { .xm-tree-card *, .xm-tree-card *::before, .xm-tree-card *::after { animation: none !important; } }
 /* 圣诞帽：小小地歪戴在「喆」字头边上；头像只保留花环与飘雪氛围 */
 .name-with-hat { position: relative; display: inline-block; }
