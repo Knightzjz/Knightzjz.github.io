@@ -82,12 +82,20 @@
     }
   ],
   "nav": [
-    ["/", "← 周吉喆 · 主页"],
-    ["/blog/unified-fid.html", "博文：分久必合（中文）"],
-    ["/blog/unified-fid-en.html", "Blog (EN)"]
+    [
+      "/",
+      "← 周吉喆 · 主页"
+    ],
+    [
+      "/blog/unified-fid.html",
+      "博文：分久必合（中文）"
+    ],
+    [
+      "/blog/unified-fid-en.html",
+      "Blog (EN)"
+    ]
   ],
-  "note": "共 37 页，已全部在上方列出。需要离线保存或检索文字，请用上方的<a href=\"/downloads/unified-fake-image-detection-lite.pdf\">速览版 PDF</a>、<a href=\"/downloads/unified-fake-image-detection.pdf\">原版 PDF</a>，或<a href=\"/downloads/unified-fake-image-detection.txt\">纯文本版</a>。",
-  "footer": "© 2026 周吉喆（Ji-Zhe Zhou）· 四川大学计算机学院 · <a href=\"/\">个人主页</a> · <a href=\"/blog/unified-fid.html\">博文《分久必合：统一的伪造图像检测》</a> · <a href=\"/llms.txt\">llms.txt</a>",
+  "footer": "© 2026 周吉喆（Ji-Zhe Zhou）· 四川大学计算机学院 · <a href=\"/\">个人主页</a>",
   "counter": {
     "key": "knightzjz-report-unified-fid-downloads-v3",
     "base": 13,

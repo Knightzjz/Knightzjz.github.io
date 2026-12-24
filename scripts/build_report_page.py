@@ -28,7 +28,7 @@ Manifest fields (see scripts/reports/unified-fid.json for a filled-in example):
   og_title, og_description, og_image, og_image_alt, keywords, datePublished, author, publisher,
   cover {src, width, height, alt}, source_pdf, pages {dir, prefix, zoom, quality, digits},
   downloads [{label, note, href, download?, primary?, ghost?, count?, encoding?}],
-  alternates [{type, href, title}], nav [[href, text]], pages_label, note, footer,
+  alternates [{type, href, title}], nav [[href, text]], pages_label, footer,
   counter {key, base, cache, api?, comment?}
 """
 import argparse
@@ -239,7 +239,6 @@ def build(manifest_path, force_pages=False):
         actions="\n".join(buttons),
         pages_label=e(m.get("pages_label", f"全部 {count} 页页面图")),
         gallery=gallery,
-        note=m["note"],
         footer=m["footer"],
         counter_script=counter_js,
     )
