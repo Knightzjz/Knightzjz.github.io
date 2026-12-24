@@ -448,18 +448,53 @@ a.research-keyword:focus-visible {
 /* ============================================================
    Thanks Line
    ============================================================ */
+/* 致谢 Helen —— 圣诞致谢卡：上下糖杖细纹 + 两侧冬青枝（金星轻闪），保留原粉白配色 */
 .thanks-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.1rem auto 2.1rem;
+  padding: 10px 24px 9px;
+  overflow: hidden;
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: var(--text-light);
-  margin: -0.5rem 0 2rem;
   letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff6ee 100%);
+  border: 1px solid #f2ddca;
+  border-radius: 999px;
+  box-shadow: 0 2px 0 #fff inset, 0 10px 24px rgba(185, 28, 28, 0.10);
   cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+.thanks-line::before, .thanks-line::after {
+  content: ""; position: absolute; left: 26px; right: 26px; height: 3px; border-radius: 3px; pointer-events: none;
+  background: repeating-linear-gradient(115deg, #d92128 0 7px, #ffffff 7px 10px, #15803d 10px 17px, #ffffff 17px 20px);
+  opacity: 0.9;
+}
+.thanks-line::before { top: 0; }
+.thanks-line::after { bottom: 0; }
+.thanks-holly { flex: none; width: 24px; height: 24px; overflow: visible; background: none; transition: transform 0.3s ease; }
+.thanks-holly.r { transform: scaleX(-1); }
+.thanks-line:hover { transform: translateY(-2px); box-shadow: 0 2px 0 #fff inset, 0 14px 28px rgba(185, 28, 28, 0.17); }
+.thanks-line:hover .thanks-holly.l { transform: rotate(-12deg) scale(1.1); }
+.thanks-line:hover .thanks-holly.r { transform: scaleX(-1) rotate(-12deg) scale(1.1); }
+.thanks-tw { animation: thanks-tw 3.4s ease-in-out infinite; }
+@keyframes thanks-tw { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@media (max-width: 520px) {
+  .thanks-line { gap: 6px; padding: 9px 14px 8px; font-size: 0.78rem; letter-spacing: 0; }
+  .thanks-holly { width: 19px; height: 19px; }
+  .thanks-line::before, .thanks-line::after { left: 14px; right: 14px; height: 2.5px; }
 }
 .thanks-line:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 4px;
-  border-radius: 4px;
+  border-radius: 999px;
 }
 .supervisor-link {
   color: #92400e;
@@ -472,6 +507,10 @@ a.research-keyword:focus-visible {
 .thanks-line span {
   color: #ff6b9d;
   margin-right: 4px;
+}
+.thanks-line .thanks-copy {
+  color: var(--text-light);
+  margin-right: 0;
 }
 .thanks-line em {
   font-style: normal;
@@ -1562,8 +1601,24 @@ a.research-keyword:focus-visible {
     </section>
 
     <!-- ======================= THANKS ======================= -->
-    <div class="thanks-line" id="thanks-line" role="button" tabindex="0" title="Click for love!" aria-label="Special thanks to Ms. Helen Wang, click for hearts">
-      <span class="thanks-heart">♥</span> Special Thanks to <em>Ms. Helen Wang. YY</em>
+    <div class="thanks-line" id="thanks-line" role="button" tabindex="0" title="Click for love! ❤ → 🎄" aria-label="Special thanks to Ms. Helen Wang, click for hearts">
+      <svg class="thanks-holly l" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16 27.5C10 24.5 4 18.5 2 10c7 .2 12 4.2 14 9.2 2-5 7-9 14-9.2-2 8.5-8 14.5-14 17.5z" fill="#15803d"/>
+        <path d="M16 27.5V11M16 21.5l-4.5-3.6M16 21.5l4.5-3.6M16 24.4l-5.4-3.8M16 24.4l5.4-3.8" fill="none" stroke="#bbf7d0" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
+        <circle cx="11" cy="24.2" r="3.1" fill="#dc2626"/><circle cx="16" cy="26.2" r="3.1" fill="#ef4444"/><circle cx="21" cy="24.2" r="3.1" fill="#b91c1c"/>
+        <circle cx="10" cy="23.2" r=".9" fill="#fff" opacity="0.85"/><circle cx="15.1" cy="25.2" r=".8" fill="#fff" opacity="0.6"/>
+        <path class="thanks-tw" d="M26 5l.85 2.4 2.4.85-2.4.85L26 11.5l-.85-2.4-2.4-.85 2.4-.85z" fill="#e2ac3e"/>
+        <path class="thanks-tw" style="animation-delay:1.2s" d="M6 6.2l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="#e2ac3e"/>
+      </svg>
+      <span class="thanks-heart" aria-hidden="true">♥</span><span class="thanks-copy">Special Thanks to <em>Ms. Helen Wang. YY</em></span>
+      <svg class="thanks-holly r" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16 27.5C10 24.5 4 18.5 2 10c7 .2 12 4.2 14 9.2 2-5 7-9 14-9.2-2 8.5-8 14.5-14 17.5z" fill="#15803d"/>
+        <path d="M16 27.5V11M16 21.5l-4.5-3.6M16 21.5l4.5-3.6M16 24.4l-5.4-3.8M16 24.4l5.4-3.8" fill="none" stroke="#bbf7d0" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
+        <circle cx="11" cy="24.2" r="3.1" fill="#dc2626"/><circle cx="16" cy="26.2" r="3.1" fill="#ef4444"/><circle cx="21" cy="24.2" r="3.1" fill="#b91c1c"/>
+        <circle cx="10" cy="23.2" r=".9" fill="#fff" opacity="0.85"/><circle cx="15.1" cy="25.2" r=".8" fill="#fff" opacity="0.6"/>
+        <path class="thanks-tw" d="M26 5l.85 2.4 2.4.85-2.4.85L26 11.5l-.85-2.4-2.4-.85 2.4-.85z" fill="#e2ac3e"/>
+        <path class="thanks-tw" style="animation-delay:1.2s" d="M6 6.2l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="#e2ac3e"/>
+      </svg>
     </div>
 
     <!-- ======================= NEWS ======================= -->
@@ -2558,15 +2613,20 @@ a.research-keyword:focus-visible {
       var el = document.getElementById('thanks-line');
       if (!el) return;
       var hearts = ['♥', '💕', '💗', '💖', '✨'];
+      var xmas = ['🎄', '🎁', '⭐', '🍬', '❄️', '🔔', '🍭']; /* 升到半空变身成的圣诞小物 */
       function spawnHearts(x, y) {
         for (var i = 0; i < 6; i++) {
           var h = document.createElement('span');
           h.className = 'floating-heart';
+          h.setAttribute('aria-hidden', 'true');
           h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
           h.style.left = (x - 10 + (Math.random() - 0.5) * 60) + 'px';
           h.style.top  = (y - 10 + (Math.random() - 0.5) * 30) + 'px';
           document.body.appendChild(h);
-          setTimeout(function (node) { node.remove(); }, 1200, h);
+          (function (node) {
+            setTimeout(function () { node.textContent = xmas[Math.floor(Math.random() * xmas.length)]; }, 360 + Math.random() * 140);
+            setTimeout(function () { node.remove(); }, 1200);
+          })(h);
         }
       }
       el.addEventListener('click', function (e) {
