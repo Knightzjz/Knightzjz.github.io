@@ -102,6 +102,8 @@ h1 small{display:block;margin-top:18px;font-family:Georgia,"Times New Roman",ser
 .listen-btn:hover{border-color:var(--accent);color:var(--accent)}
 .listen-btn:active{transform:scale(.94)}
 .listen-btn[hidden]{display:none}
+/* 窄屏把「听本文」按钮垫高一点，触控更好点（原 26px → 32px） */
+@media (max-width: 640px) { .listen-top .listen-btn { padding: 8px 16px; } }
 /* 报告下载按钮 — 仅中文博文提供该中文 PDF 的下载入口（下箭头图标 + 文件名），悬停浮层显示下载计数 */
 .listen-top{gap:10px;flex-wrap:wrap}
 a.listen-btn{text-decoration:none}
@@ -469,8 +471,6 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
 .xm-greet-tw { animation: xm-greet-tw 3.4s ease-in-out infinite; }
 @keyframes xm-greet-tw { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .xm-greet-tw { animation: none; } }
-/* 窄屏把「听本文」按钮垫高一点，触控更好点（原 26px → 32px） */
-@media (max-width: 640px) { .listen-top .listen-btn { padding: 8px 16px; } }
 @media (max-width: 520px) {
   .xm-greet-row { gap: 7px; } .xm-greet-holly { width: 19px; height: 19px; }
   .xm-greet-sub { font-size: 8.5px; letter-spacing: 0.24em; padding-left: 0.24em; }

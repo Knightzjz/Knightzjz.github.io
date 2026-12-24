@@ -32,4 +32,8 @@ python3 scripts/theme.py use christmas --push
 - 主题生效期间**尽量不要手改主题区域**（彩带/雪花/花环/致谢卡等）。改了以后 `use default` 或切换会报「anchor 匹配数不对」——这时在主题状态下改好，跑一次 `save <当前主题>` 即可重新生成补丁。
 - 非主题内容（新闻、论文、博文正文、计数器等）随时可改，不受影响；普通版和主题版是同一份页面的两套装饰，不存在两份内容不同步的问题。
 - GitHub Action 每次推送自动改写的 `dateModified` / `article:modified_time` 时间戳由 `theme.py` 自动忽略：既不进补丁，也不做锚点上下文，所以机器人提交不会让主题报 drifted。
-- 已保存主题：`christmas`（圣诞主题，2026-12）。`themes/active.txt` 记录当前生效主题（现为 `christmas`）。
+- 已保存主题：
+  - `default`：普通（原始蓝金设计），内置基线，不需要 json；`use default` 时由主题包反向还原，和最近一次保存时的原始页面逐字节一致（时间戳除外）。
+  - `christmas`：最终版圣诞主题（2026-12，43 块补丁，覆盖 4 个页面）。
+  `themes/active.txt` 记录当前生效主题（现为 `christmas`）。
+- 几处非装饰的通用修复（CSP 去掉无效的 `frame-ancestors`、窄屏「听本文」按钮触控高度、头像容器 `line-height:0` 让圆环成正圆）已写进普通基线、不再作为补丁，两套主题都生效。
