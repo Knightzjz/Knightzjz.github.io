@@ -212,7 +212,7 @@ body {
   border-radius: 50%;
   object-fit: cover;
   border: 4px solid white;
-  box-shadow: 0 8px 32px rgba(20, 83, 45, 0.18);
+  box-shadow: 0 8px 32px rgba(185, 28, 28, 0.16);
   transition: box-shadow 0.3s ease;
 }
 .avatar-wrapper:hover .avatar {
@@ -223,17 +223,18 @@ body {
   position: absolute;
   top: -6px; left: -6px; right: -6px; bottom: -6px;
   border-radius: 50%;
-  /* 圣诞花环：整体绿色渐变（深松绿 → 亮绿），红色只留给圣诞帽 */
+  /* 圣诞花环：红-绿交替主环（深色过渡，不带明显黄/橙）+ 点缀的冬青红果与一颗雪白珠 */
   background:
-    conic-gradient(from 210deg,
-      #14532d, #166534 12%, #15803d 24%, #22c55e 40%,
-      #16a34a 53%, #4ade80 63%, #16a34a 72%, #15803d 83%,
-      #166534 92%, #14532d);
+    radial-gradient(circle at 15% 22%, #dc2626 0 4.6px, transparent 5.2px),
+    radial-gradient(circle at 86% 20%, #ef4444 0 4.6px, transparent 5.2px),
+    radial-gradient(circle at 92% 58%, #dc2626 0 4.6px, transparent 5.2px),
+    radial-gradient(circle at 12% 66%, #fff1f2 0 4.2px, transparent 4.8px),
+    radial-gradient(circle at 50% 96%, #ef4444 0 4.6px, transparent 5.2px),
+    conic-gradient(from 200deg, #991b1b, #ef4444 12%, #b91c1c 22%, #7f1d1d 30%, #14532d 38%, #16a34a 50%, #22c55e 60%, #15803d 70%, #166534 77%, #7f1d1d 84%, #dc2626 92%, #991b1b);
   z-index: -1;
 }
 .hero-text h1 { font-size: 1.8rem; margin-bottom: 0.75rem; font-weight: 600; }
 .position-cn { color: var(--text); font-weight: 500; margin-bottom: 0.25rem; font-size: 1rem; }
-.position-divider { width: 260px; height: 2px; background: linear-gradient(90deg, #0f766e, #2563eb); margin: 0.5rem 0; border-radius: 2px; }
 .position-en { color: var(--text-light); margin-bottom: 0.5rem; font-size: 0.95rem; }
 
 
@@ -1019,7 +1020,6 @@ a.research-keyword:focus-visible {
 @media (max-width: 768px) {
   .hero { flex-direction: column; align-items: center; text-align: center; }
   /* Fixed-width block is not affected by text-align; center it explicitly on stacked layout. */
-  .position-divider { margin-left: auto; margin-right: auto; max-width: 100%; }
   .links { justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
   .bio-section { padding: 1.25rem 1.5rem; }
   .bio-cn, .bio-en { padding-left: 0; }
@@ -1252,12 +1252,34 @@ a.research-keyword:focus-visible {
 .xm-tree { display: block; width: auto; height: 42px; overflow: visible; }
 .xm-tree-inline { display: inline-block; width: auto; height: 1.7em; vertical-align: -0.42em; margin-left: 0.4em; overflow: visible; }
 /* 圣诞帽：毛绒帽檐 + 折角 + 绒毛球，趴在头像右上角，悬停歪一下 */
-.xm-hat { position: absolute; top: -14px; right: 34px; width: 112px; height: auto; z-index: 3;
+.xm-hat { position: absolute; top: -15px; right: 32px; width: 114px; height: auto; z-index: 3;
   transform: rotate(10deg); transform-origin: 72% 92%; pointer-events: none;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2)); transition: transform 0.3s ease; }
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.18)); transition: transform 0.3s ease; }
 .avatar-wrapper:hover .xm-hat { transform: rotate(16deg) translateY(-2px); }
-@media (max-width: 768px) { .xm-hat { width: 75px; top: -9px; right: 22px; } }
-@media (max-width: 480px) { .xm-hat { width: 62px; top: -6px; right: 20px; } }
+@media (max-width: 768px) { .xm-hat { width: 76px; top: -10px; right: 21px; } }
+@media (max-width: 480px) { .xm-hat { width: 64px; top: -8px; right: 18px; } }
+/* 圣诞·新年 火漆印章：替代原先的分隔线，把「圣诞快乐 · 新年进步」压进邮戳式印章里（悬停/聚焦才浮出小签） */
+.xm-seal-wrap { position: relative; display: inline-block; margin: 0.5rem 0 0.3rem; line-height: 0; vertical-align: top; }
+.xm-seal-row { display: inline-flex; align-items: center; gap: 10px; cursor: default; outline: none; border-radius: 999px; }
+.xm-seal-row:focus-visible { box-shadow: 0 0 0 3px rgba(201, 162, 74, 0.5); }
+.xm-seal-rule { display: block; width: 88px; height: 2px; border-radius: 2px; transition: width 0.3s ease; }
+.xm-seal-rule.l { background: linear-gradient(90deg, rgba(185, 28, 28, 0), #b91c1c); }
+.xm-seal-rule.r { background: linear-gradient(270deg, rgba(22, 101, 52, 0), #166534); }
+.xm-seal { display: block; width: 56px; height: 56px; overflow: visible;
+  filter: drop-shadow(0 3px 5px rgba(127, 29, 29, 0.35)); transition: transform 0.35s ease; }
+.xm-seal-wrap:hover .xm-seal, .xm-seal-wrap:focus-within .xm-seal { transform: rotate(-8deg) scale(1.07); }
+.xm-seal-cap { position: absolute; left: 50%; bottom: calc(100% + 5px); z-index: 6;
+  transform: translate(-50%, 4px); padding: 3px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+  background: #7f1d1d; color: #fff7e6; border: 1px solid #f3d27a;
+  font-size: 12px; line-height: 1.65; letter-spacing: 0.16em;
+  box-shadow: 0 6px 16px rgba(127, 29, 29, 0.28);
+  opacity: 0; transition: opacity 0.22s ease, transform 0.22s ease; }
+.xm-seal-cap::after { content: ""; position: absolute; left: 50%; top: 100%; width: 7px; height: 7px;
+  background: #7f1d1d; border-right: 1px solid #f3d27a; border-bottom: 1px solid #f3d27a;
+  transform: translate(-50%, -4.5px) rotate(45deg); }
+.xm-seal-wrap:hover .xm-seal-cap, .xm-seal-wrap:focus-within .xm-seal-cap { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 768px) { .xm-seal-rule { width: 56px; } .xm-seal { width: 50px; height: 50px; } }
+@media (hover: none) { .xm-seal-cap { display: none; } }
   </style>
 </head>
 <body>
@@ -1364,34 +1386,65 @@ a.research-keyword:focus-visible {
           <source srcset="images/avatar-393w.webp" type="image/webp">
           <img src="images/avatar.jpeg" alt="周吉喆, Ji-Zhe Zhou" class="avatar" fetchpriority="high" decoding="async" width="393" height="393">
         </picture>
-        <svg class="xm-hat" width="112" height="91" viewBox="0 0 160 130" aria-hidden="true" focusable="false">
+        <svg class="xm-hat" width="114" height="93" viewBox="0 0 160 130" aria-hidden="true" focusable="false">
           <defs>
-            <linearGradient id="xm-hat-red" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f05252"/><stop offset="0.5" stop-color="#dc2626"/><stop offset="1" stop-color="#991b1b"/>
+            <linearGradient id="xm-hat-red" x1="0.05" y1="0" x2="0.95" y2="1">
+              <stop offset="0" stop-color="#fb7185"/><stop offset="0.42" stop-color="#dc2626"/><stop offset="1" stop-color="#8f1414"/>
             </linearGradient>
             <linearGradient id="xm-hat-fur" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e9ef"/>
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8ecf3"/>
             </linearGradient>
-            <radialGradient id="xm-hat-pom" cx="0.36" cy="0.3" r="0.85">
-              <stop offset="0" stop-color="#ffffff"/><stop offset="0.65" stop-color="#f1f3f7"/><stop offset="1" stop-color="#dde1e8"/>
+            <radialGradient id="xm-hat-pom" cx="0.35" cy="0.3" r="0.85">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="0.62" stop-color="#f3f5f9"/><stop offset="1" stop-color="#d5dae3"/>
             </radialGradient>
+            <filter id="xm-hat-soft" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="1.4" stdDeviation="1.2" flood-color="#98a3b5" flood-opacity="0.5"/>
+            </filter>
+            <clipPath id="xm-hat-clip"><path d="M30 84C36 50 64 20 102 8c18-6 38 4 40 22 1 14-8 24-18 32-10 8-12 16-6 22-26-12-58-10-88 0Z"/></clipPath>
           </defs>
+          <!-- 红色帽身：渐变 + 折角暗部 + 柔光高光 + 虚线缝线 -->
           <path d="M30 84C36 50 64 20 102 8c18-6 38 4 40 22 1 14-8 24-18 32-10 8-12 16-6 22-26-12-58-10-88 0Z" fill="url(#xm-hat-red)"/>
-          <path d="M118 84c-6-8-4-16 6-24 8-7 14-16 18-26-1 18-12 36-24 50Z" fill="#7f1d1d" opacity="0.35"/>
-          <path d="M38 78C44 50 68 24 100 12" fill="none" stroke="#fca5a5" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
-          <g fill="#ffffff" stroke="#dfe3ea" stroke-width="1">
-            <circle cx="31" cy="102" r="7"/><circle cx="47" cy="97" r="7"/><circle cx="63" cy="92.5" r="7"/>
-            <circle cx="79" cy="89.5" r="7"/><circle cx="95" cy="87" r="7"/><circle cx="111" cy="85.5" r="7"/>
-            <circle cx="126" cy="86" r="7"/><circle cx="136" cy="87.5" r="6"/>
+          <g clip-path="url(#xm-hat-clip)">
+            <path d="M108 4C132 12 150 28 153 48C155 66 138 82 118 94L96 96C116 78 128 40 108 4Z" fill="#7f1d1d" opacity="0.38"/>
+            <path d="M118 84c-6-8-4-16 6-24 8-7 14-16 18-26-1 18-12 36-24 50Z" fill="#7f1d1d" opacity="0.32"/>
+            <path d="M38 80C44 52 68 26 100 12" fill="none" stroke="#fecaca" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+            <path d="M60 88C66 62 86 36 114 20" fill="none" stroke="#fde2e2" stroke-width="1.5" stroke-dasharray="1.4 5" stroke-linecap="round" opacity="0.6"/>
           </g>
-          <path d="M18 94C30 74 66 60 104 60c16 0 28 6 32 14 2 6 0 12-6 14-26-6-68-2-100 14-8 0-14-4-12-8Z" fill="url(#xm-hat-fur)" stroke="#dfe3ea" stroke-width="1.2"/>
-          <path d="M30 96C58 84 96 78 130 84" fill="none" stroke="#d5dae2" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
-          <g fill="url(#xm-hat-pom)">
-            <circle cx="133" cy="22" r="6.5"/><circle cx="152" cy="20" r="6.5"/><circle cx="155" cy="34" r="6.5"/>
-            <circle cx="140" cy="41" r="6.5"/><circle cx="128" cy="34" r="6"/>
-            <circle cx="143" cy="29" r="13.5"/>
+          <!-- 毛绒球 -->
+          <g filter="url(#xm-hat-soft)">
+            <g fill="url(#xm-hat-pom)">
+              <circle cx="143" cy="29" r="13"/>
+              <circle cx="128" cy="20" r="6"/><circle cx="140" cy="12" r="6"/><circle cx="153" cy="19" r="6"/>
+              <circle cx="156" cy="32" r="5.8"/><circle cx="146" cy="42" r="5.8"/><circle cx="130" cy="35" r="5.8"/>
+            </g>
           </g>
-          <path d="M134 29c3-5 9-7 14-5M136 36c4 2 9 2 13 0" fill="none" stroke="#d6dbe3" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+          <path d="M136 24c3-5 9-7 15-6-1 4-5 8-10 9" fill="none" stroke="#c9d1dc" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
+          <!-- 毛绒帽檐：云朵状扇贝边 + 顶部绒球 + 绒毛纹理 -->
+          <g filter="url(#xm-hat-soft)">
+            <path d="M18 94C30 74 66 60 104 60c16 0 28 6 32 14 2 6 0 12-6 14-26-6-68-2-100 14-8 0-14-4-12-8Z" fill="url(#xm-hat-fur)"/>
+            <g fill="#ffffff">
+              <circle cx="34" cy="88" r="7"/><circle cx="47" cy="96" r="7"/><circle cx="63" cy="92.5" r="7"/>
+              <circle cx="79" cy="89.5" r="7"/><circle cx="95" cy="87" r="7"/><circle cx="111" cy="85.5" r="7"/>
+              <circle cx="126" cy="86" r="7"/><circle cx="136" cy="87.5" r="6"/>
+              <circle cx="50" cy="76" r="6.4"/><circle cx="68" cy="68" r="6.8"/><circle cx="88" cy="63" r="6.8"/>
+              <circle cx="108" cy="62" r="6.4"/><circle cx="126" cy="65" r="6"/>
+            </g>
+          </g>
+          <g fill="none" stroke="#cfd6e2" stroke-width="1.2" stroke-linecap="round" opacity="0.85">
+            <path d="M30 94C58 82 96 76 130 82"/>
+            <path d="M47 74c3-2 7-3 11-2"/><path d="M70 66c3-2 7-2 11-1"/><path d="M92 62c3-1 7-1 10 0"/><path d="M114 63c3 0 6 1 9 2"/>
+            <path d="M42 92c3-2 7-3 11-2"/><path d="M80 86c3-1 7-1 11 0"/><path d="M120 84c3 0 6 1 9 2"/>
+          </g>
+          <!-- 冬青小枝：两片绿叶 + 三颗红果 -->
+          <g>
+            <path d="M22 108C22 101 26 96 33 91" fill="none" stroke="#166534" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M22 104C10 98 4 84 6 72C18 78 26 90 25 102Z" fill="#15803d" stroke="#14532d" stroke-width="0.8"/>
+            <path d="M26 103C26 92 32 80 41 75C43 86 38 97 29 105Z" fill="#16a34a" stroke="#14532d" stroke-width="0.8"/>
+            <path d="M14 96C12 88 10 82 8 76" fill="none" stroke="#bbf7d0" stroke-width="1" opacity="0.75" stroke-linecap="round"/>
+            <path d="M32.5 95C33.5 89 35.5 84 38 80" fill="none" stroke="#bbf7d0" stroke-width="1" opacity="0.75" stroke-linecap="round"/>
+            <circle cx="25" cy="107" r="3.8" fill="#dc2626"/><circle cx="31.5" cy="109" r="3.2" fill="#ef4444"/><circle cx="21" cy="111.5" r="2.7" fill="#b91c1c"/>
+            <circle cx="24" cy="105.8" r="1.05" fill="#fff" opacity="0.85"/>
+          </g>
         </svg>
       </div>
       <div class="hero-text">
@@ -1408,7 +1461,50 @@ a.research-keyword:focus-visible {
           <circle cx="131" cy="39" r="1.9" fill="#fde68a"/>
           <circle cx="121" cy="38" r="1.9" fill="#ffffff"/>
         </svg></p>
-        <div class="position-divider"></div>
+        <div class="xm-seal-wrap">
+          <div class="xm-seal-row" role="img" tabindex="0" aria-label="圣诞快乐 · 新年进步（火漆印章：圣诞树与星）">
+            <span class="xm-seal-rule l" aria-hidden="true"></span>
+            <svg class="xm-seal" width="56" height="56" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="xm-seal-bg" cx="34%" cy="26%" r="82%">
+                  <stop offset="0" stop-color="#e23a3a"/><stop offset="0.55" stop-color="#a81a1a"/><stop offset="1" stop-color="#6b1010"/>
+                </radialGradient>
+                <linearGradient id="xm-seal-gold" x1="0" y1="0" x2="0.45" y2="1">
+                  <stop offset="0" stop-color="#fff1c4"/><stop offset="0.55" stop-color="#f0cd7a"/><stop offset="1" stop-color="#c4903a"/>
+                </linearGradient>
+                <path id="xm-seal-top" d="M17.8 36A18.2 18.2 0 0 1 54.2 36"/>
+                <path id="xm-seal-bot" d="M17.2 36A18.8 18.8 0 0 0 54.8 36"/>
+              </defs>
+              <g fill="#a51a1a">
+                <circle cx="36" cy="7.4" r="3.4"/><circle cx="50.3" cy="11.3" r="3.4"/><circle cx="60.7" cy="21.7" r="3.4"/><circle cx="64.6" cy="36" r="3.4"/>
+                <circle cx="60.7" cy="50.3" r="3.4"/><circle cx="50.3" cy="60.7" r="3.4"/><circle cx="36" cy="64.6" r="3.4"/><circle cx="21.7" cy="60.7" r="3.4"/>
+                <circle cx="11.3" cy="50.3" r="3.4"/><circle cx="7.4" cy="36" r="3.4"/><circle cx="11.3" cy="21.7" r="3.4"/><circle cx="21.7" cy="11.3" r="3.4"/>
+              </g>
+              <circle cx="36" cy="36" r="28.2" fill="url(#xm-seal-bg)"/>
+              <path d="M15.5 27A22.5 22.5 0 0 1 32 14.6" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.28"/>
+              <circle cx="36" cy="36" r="23.4" fill="none" stroke="url(#xm-seal-gold)" stroke-width="1.3" opacity="0.92"/>
+              <circle cx="36" cy="36" r="21.6" fill="none" stroke="#fbe3a6" stroke-width="0.5" opacity="0.45"/>
+              <text font-family="Georgia, 'Times New Roman', serif" font-size="4.5" font-weight="700" fill="#fde9b0" letter-spacing="0.45">
+                <textPath href="#xm-seal-top" startOffset="50%" text-anchor="middle">MERRY CHRISTMAS</textPath>
+              </text>
+              <text font-family="Georgia, 'Times New Roman', serif" font-size="4.5" font-weight="700" fill="#fde9b0" letter-spacing="0.55">
+                <textPath href="#xm-seal-bot" startOffset="50%" text-anchor="middle">HAPPY NEW YEAR</textPath>
+              </text>
+              <g>
+                <rect x="33.7" y="45" width="4.6" height="3.8" rx="0.7" fill="#c4903a"/>
+                <path d="M36 22.6L42.6 31.2H29.4Z" fill="url(#xm-seal-gold)"/>
+                <path d="M36 27.4L45.8 38.2H26.2Z" fill="url(#xm-seal-gold)"/>
+                <path d="M36 32.6L49.6 45.2H22.4Z" fill="url(#xm-seal-gold)"/>
+                <path d="M36 27.4L45.8 38.2H36Z" fill="#8a1414" opacity="0.22"/>
+                <path d="M36 32.6L49.6 45.2H36Z" fill="#8a1414" opacity="0.22"/>
+                <path d="M36 16.3l.95 2.45 2.6.1-2 1.6.72 2.5L36 21.45l-2.27 1.5.72-2.5-2-1.6 2.6-.1z" fill="#fff4cc" stroke="#8a1414" stroke-width="0.35" stroke-linejoin="round"/>
+                <circle cx="27.2" cy="34.2" r="1" fill="#ffe9a8"/><circle cx="45" cy="34.2" r="1" fill="#ffe9a8"/>
+              </g>
+            </svg>
+            <span class="xm-seal-rule r" aria-hidden="true"></span>
+          </div>
+          <span class="xm-seal-cap" aria-hidden="true">圣诞快乐 · 新年进步</span>
+        </div>
         <p class="position-en">Associate Professor at Sichuan University</p>
         <div class="links">
           <a href="/blog/" class="btn semantic">
