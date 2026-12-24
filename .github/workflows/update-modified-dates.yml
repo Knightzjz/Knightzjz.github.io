@@ -4,9 +4,9 @@ name: Update Modified Dates
 # real (non-bot) change to that file:
 #   * blog posts  — JSON-LD dateModified + the single visible "last updated"
 #                   line after the references + sitemap lastmod;
-#   * index.html and blog/index.html — JSON-LD dateModified (home page only)
-#                   and sitemap lastmod. No visible date: Google never shows
-#                   one for a non-article page.
+#   * index.html, blog/index.html and report/unified-fid.html — JSON-LD
+#                   dateModified (where present) and sitemap lastmod. No
+#                   visible date: Google never shows one for a non-article page.
 # Every sitemap entry is now generated, so none of them needs hand-editing.
 #
 # Two details keep this from looping:
@@ -56,7 +56,10 @@ jobs:
           # dateModified of its own (the Blog entity). Leaving it out would
           # leave unstaged changes behind and git pull --rebase would abort
           # with exit 128 — that is exactly what run #7 died of.
-          git add index.html blog/index.html blog/unified-fid.html blog/unified-fid-en.html sitemap.xml
+          # Every file the script may rewrite MUST be listed here. A rewritten
+          # file left unstaged makes `git pull --rebase` abort (exit 128) —
+          # that is why report/unified-fid.html is listed alongside the rest.
+          git add index.html blog/index.html blog/unified-fid.html blog/unified-fid-en.html report/unified-fid.html sitemap.xml
           if git diff --cached --quiet; then
             echo "No change, skipping commit."
           else
