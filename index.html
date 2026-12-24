@@ -223,14 +223,13 @@ body {
   position: absolute;
   top: -6px; left: -6px; right: -6px; bottom: -6px;
   border-radius: 50%;
-  /* 圣诞花环：红-绿交替主环（深色过渡，不带明显黄/橙）+ 点缀的冬青红果与一颗雪白珠 */
+  /* 圣诞花环：整圈硬切红-绿相间的糖杖条纹（不做渐变混色）+ 点缀的冬青红果与一颗雪白珠 */
   background:
-    radial-gradient(circle at 15% 22%, #dc2626 0 4.6px, transparent 5.2px),
-    radial-gradient(circle at 86% 20%, #ef4444 0 4.6px, transparent 5.2px),
-    radial-gradient(circle at 92% 58%, #dc2626 0 4.6px, transparent 5.2px),
-    radial-gradient(circle at 12% 66%, #fff1f2 0 4.2px, transparent 4.8px),
-    radial-gradient(circle at 50% 96%, #ef4444 0 4.6px, transparent 5.2px),
-    conic-gradient(from 200deg, #991b1b, #ef4444 12%, #b91c1c 22%, #7f1d1d 30%, #14532d 38%, #16a34a 50%, #22c55e 60%, #15803d 70%, #166534 77%, #7f1d1d 84%, #dc2626 92%, #991b1b);
+    radial-gradient(circle at 15% 22%, #f8fafc 0 4.2px, transparent 4.8px),
+    radial-gradient(circle at 86% 20%, #f8fafc 0 4.2px, transparent 4.8px),
+    radial-gradient(circle at 92% 58%, #f8fafc 0 4.2px, transparent 4.8px),
+    radial-gradient(circle at 50% 96%, #f8fafc 0 4.2px, transparent 4.8px),
+    repeating-conic-gradient(from 202.5deg, #d92128 0deg 45deg, #15803d 45deg 90deg);
   z-index: -1;
 }
 .hero-text h1 { font-size: 1.8rem; margin-bottom: 0.75rem; font-weight: 600; }
