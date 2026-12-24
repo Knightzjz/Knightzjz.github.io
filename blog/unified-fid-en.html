@@ -220,18 +220,32 @@ blockquote{margin:28px 0;padding:6px 0 6px 24px;border-left:3px solid var(--acce
 blockquote p:last-child{margin-bottom:0}
 
 /* Special Thanks hearts */
-.heart{position:fixed;z-index:9999;pointer-events:none;user-select:none;
-  font-size:17px;color:#f78fb3;text-shadow:0 1px 3px rgba(217,116,154,.35);
-  animation:heart-float 1.15s cubic-bezier(.25,.6,.4,1) forwards}
-@keyframes heart-float{
-  0%  {opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)}
-  18% {opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(var(--rot))}
-  45% {opacity:1;transform:translate(calc(-50% + var(--dx)*.5), calc(-50% - 48px)) scale(1) rotate(var(--rot))}
-  100%{opacity:0;transform:translate(calc(-50% + var(--dx)), calc(-50% - 105px)) scale(.75) rotate(var(--rot))}
+/* Helen 致谢点击彩蛋粒子：红绿拐杖糖 / 冬青 / 彩球 / 红心 / 金星 / 雪花 + 中心红绿光环 */
+.xmas-bit { position: fixed; z-index: 9999; pointer-events: none; user-select: none;
+  background-position: center; background-repeat: no-repeat; background-size: contain;
+  animation: xmas-fly 1.25s cubic-bezier(.18,.7,.32,1) forwards; will-change: transform, opacity; }
+.xmas-bit.cane-r { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2034%2046'%3E%3Cdefs%3E%3Cpattern%20id='p'%20width='9'%20height='9'%20patternUnits='userSpaceOnUse'%20patternTransform='rotate%2838%29'%3E%3Crect%20width='9'%20height='9'%20fill='%23d92128'/%3E%3Crect%20width='3.6'%20height='9'%20fill='%23ffffff'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath%20d='M12%2042V16a8%208%200%200%201%2016%200v7'%20fill='none'%20stroke='url%28%23p%29'%20stroke-width='7.6'%20stroke-linecap='round'/%3E%3C/svg%3E"); }
+.xmas-bit.cane-g { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2034%2046'%3E%3Cdefs%3E%3Cpattern%20id='p'%20width='9'%20height='9'%20patternUnits='userSpaceOnUse'%20patternTransform='rotate%2838%29'%3E%3Crect%20width='9'%20height='9'%20fill='%2315803d'/%3E%3Crect%20width='3.6'%20height='9'%20fill='%23ffffff'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath%20d='M12%2042V16a8%208%200%200%201%2016%200v7'%20fill='none'%20stroke='url%28%23p%29'%20stroke-width='7.6'%20stroke-linecap='round'/%3E%3C/svg%3E"); }
+.xmas-bit.holly { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cpath%20d='M16%2027.5C10%2024.5%204%2018.5%202%2010c7%20.2%2012%204.2%2014%209.2%202-5%207-9%2014-9.2-2%208.5-8%2014.5-14%2017.5z'%20fill='%2315803d'/%3E%3Cpath%20d='M16%2027.5V11M16%2021.5l-4.5-3.6M16%2021.5l4.5-3.6'%20stroke='%23bbf7d0'%20stroke-width='1'%20stroke-linecap='round'%20fill='none'%20opacity='.7'/%3E%3Ccircle%20cx='11'%20cy='24.2'%20r='3.1'%20fill='%23dc2626'/%3E%3Ccircle%20cx='16'%20cy='26.2'%20r='3.1'%20fill='%23ef4444'/%3E%3Ccircle%20cx='21'%20cy='24.2'%20r='3.1'%20fill='%23b91c1c'/%3E%3C/svg%3E"); }
+.xmas-bit.orn-r { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2028'%3E%3Cpath%20d='M12%201v4'%20stroke='%23c9a24a'%20stroke-width='1.6'/%3E%3Crect%20x='9.3'%20y='4'%20width='5.4'%20height='3.4'%20rx='1'%20fill='%23c9a24a'/%3E%3Ccircle%20cx='12'%20cy='16.4'%20r='9.2'%20fill='%23d92128'/%3E%3Cpath%20d='M6.6%2012.8a7.2%207.2%200%200%201%204.2-3.6'%20stroke='%23ffffff'%20stroke-width='1.7'%20stroke-linecap='round'%20fill='none'%20opacity='.65'/%3E%3Cellipse%20cx='15.6'%20cy='19.8'%20rx='4.2'%20ry='3.2'%20fill='%237f1d1d'%20opacity='.35'/%3E%3C/svg%3E"); }
+.xmas-bit.orn-g { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2028'%3E%3Cpath%20d='M12%201v4'%20stroke='%23c9a24a'%20stroke-width='1.6'/%3E%3Crect%20x='9.3'%20y='4'%20width='5.4'%20height='3.4'%20rx='1'%20fill='%23c9a24a'/%3E%3Ccircle%20cx='12'%20cy='16.4'%20r='9.2'%20fill='%2315803d'/%3E%3Cpath%20d='M6.6%2012.8a7.2%207.2%200%200%201%204.2-3.6'%20stroke='%23ffffff'%20stroke-width='1.7'%20stroke-linecap='round'%20fill='none'%20opacity='.65'/%3E%3Cellipse%20cx='15.6'%20cy='19.8'%20rx='4.2'%20ry='3.2'%20fill='%230f3d24'%20opacity='.35'/%3E%3C/svg%3E"); }
+.xmas-bit.heart { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2030'%3E%3Cpath%20d='M16%2028C7%2021%202%2015%202%209.5%202%205.4%205.2%202.5%209%202.5c3%200%205.4%201.7%207%204.4%201.6-2.7%204-4.4%207-4.4%203.8%200%207%202.9%207%207%200%205.5-5%2011.5-14%2018.5z'%20fill='%23e11d48'/%3E%3Cpath%20d='M8.4%206.4c1.2-.9%202.8-.8%203.8.2'%20stroke='%23ffffff'%20stroke-width='1.7'%20stroke-linecap='round'%20fill='none'%20opacity='.6'/%3E%3C/svg%3E"); }
+.xmas-bit.star { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpolygon%20points='12,2%2014.6,8.3%2021.4,8.9%2016.2,13.3%2017.8,20%2012,16.4%206.2,20%207.8,13.3%202.6,8.9%209.4,8.3'%20fill='%23f6c453'%20stroke='%23d99b26'%20stroke-width='.9'%20stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.xmas-bit.flake { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cg%20stroke='%235b9bd5'%20stroke-width='1.8'%20stroke-linecap='round'%20fill='none'%3E%3Cpath%20d='M12%202v20M3.3%207l17.4%2010M20.7%207L3.3%2017'/%3E%3Cpath%20d='M9.4%203.8L12%206l2.6-2.2M9.4%2020.2L12%2018l2.6%202.2'%20stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E"); }
+.xmas-ring { position: fixed; z-index: 9998; pointer-events: none; width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid #d92128; box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 0 14px rgba(217,33,40,.5);
+  animation: xmas-ring .5s ease-out forwards; }
+@keyframes xmas-fly {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(.25) rotate(0deg); }
+  14%  { opacity: 1; transform: translate(-50%,-50%) scale(1.15) rotate(calc(var(--rot) * .2)); }
+  62%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.72) rotate(var(--rot)); }
 }
-@media (prefers-reduced-motion:reduce){
-  .heart{animation-duration:.01s}
+@keyframes xmas-ring {
+  0%   { opacity: .95; transform: translate(-50%,-50%) scale(.35); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(2.8); }
 }
+@media (prefers-reduced-motion: reduce) { .xmas-bit, .xmas-ring { animation-duration: .01s; } }
 
 /* Acknowledgement card easter egg: balloons on click */
 .balloon{position:fixed;z-index:9999;pointer-events:none;user-select:none;
@@ -923,38 +937,55 @@ header.post-head .xm-tree { margin: 0 auto 20px; }
 </div>
 
 <script>
-/* Special Thanks to Helen — hearts on click */
+/* Special Thanks to Helen — Christmas candy burst on click: red/green candy canes, holly, ornaments, heart, star, snowflake */
 (function(){
   var el = document.querySelector('.thanks');
   if(!el) return;
-  var CH = ['❤','❤','❤','💗','💖','💕','💓','✨'];
-  var XM = ['🎄','🎁','⭐','🍬','❄️','🔔','🍭']; /* mid-air metamorphosis into Christmas trinkets */
-  el.title = 'Try clicking ❤ → 🎄';
+  el.title = 'Click for a Christmas burst 🎄🍬';
+  /* 粒子：类名 + 宽 + 高（px）；每次随机取 11–14 个，扇形向上炸开，带旋转与缩放 */
+  var BITS = [
+    ['cane-r', 24, 32], ['cane-r', 20, 27], ['cane-g', 24, 32], ['cane-g', 20, 27],
+    ['holly', 28, 28], ['orn-r', 21, 25], ['orn-g', 21, 25],
+    ['heart', 22, 21], ['star', 20, 20], ['flake', 21, 21]
+  ];
   function burst(e){
     var r  = el.getBoundingClientRect();
     var ox = (e.clientX !== undefined && e.clientX !== 0) ? e.clientX : r.left + r.width  / 2;
     var oy = (e.clientY !== undefined && e.clientY !== 0) ? e.clientY : r.top  + r.height / 2;
-    var n  = 7 + Math.floor(Math.random() * 5);
+    /* 中心红绿光环 */
+    var ring = document.createElement('span');
+    ring.className = 'xmas-ring';
+    ring.setAttribute('aria-hidden','true');
+    ring.style.left = ox + 'px';
+    ring.style.top  = oy + 'px';
+    document.body.appendChild(ring);
+    setTimeout(function(){ ring.remove(); }, 560);
+    var n = 11 + Math.floor(Math.random() * 4);
     for (var i = 0; i < n; i++){
-      var h = document.createElement('span');
-      h.className = 'heart';
-      h.setAttribute('aria-hidden','true');
-      h.textContent = CH[Math.floor(Math.random() * CH.length)];
-      h.style.left = (ox + (Math.random() - .5) * 78) + 'px';
-      h.style.top  = (oy + (Math.random() - .5) * 20) + 'px';
-      h.style.setProperty('--dx',  ((Math.random() - .5) * 120).toFixed(0) + 'px');
-      h.style.setProperty('--rot', ((Math.random() - .5) * 70).toFixed(0) + 'deg');
-      h.style.fontSize = (13 + Math.random() * 9).toFixed(0) + 'px';
-      h.style.animationDelay = (Math.random() * .2).toFixed(2) + 's';
-      document.body.appendChild(h);
-      (function(node){ setTimeout(function(){ node.textContent = XM[Math.floor(Math.random() * XM.length)]; }, 380 + Math.random() * 140); setTimeout(function(){ node.remove(); }, 1500); })(h);
+      var b = BITS[Math.floor(Math.random() * BITS.length)];
+      var p = document.createElement('span');
+      p.className = 'xmas-bit ' + b[0];
+      p.setAttribute('aria-hidden','true');
+      var k = 0.82 + Math.random() * 0.5;
+      p.style.width  = Math.round(b[1] * k) + 'px';
+      p.style.height = Math.round(b[2] * k) + 'px';
+      p.style.left = (ox + (Math.random() - .5) * 10) + 'px';
+      p.style.top  = (oy + (Math.random() - .5) * 8) + 'px';
+      var a = -Math.PI / 2 + (Math.random() - .5) * 2.5;
+      var d = 62 + Math.random() * 70;
+      p.style.setProperty('--dx', (Math.cos(a) * d).toFixed(0) + 'px');
+      p.style.setProperty('--dy', (Math.sin(a) * d).toFixed(0) + 'px');
+      p.style.setProperty('--rot', ((Math.random() - .5) * 320).toFixed(0) + 'deg');
+      p.style.animationDelay = (Math.random() * .12).toFixed(2) + 's';
+      document.body.appendChild(p);
+      (function(node){ setTimeout(function(){ node.remove(); }, 1500); })(p);
     }
   }
   el.addEventListener('click', burst);
   /* Keyboard reachable: an element with role="button" must answer Enter / Space */
   el.addEventListener('keydown', function(e){
     if(e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
-    e.preventDefault(); /* Space would otherwise scroll the page */
+    e.preventDefault(); /* 空格默认会滚动页面 */
     burst(e);
   });
 })();
