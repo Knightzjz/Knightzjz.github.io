@@ -1,0 +1,56 @@
+name: Switch Theme
+
+# One-click theme switch on the GitHub side — no local checkout needed.
+# Go to Actions -> Switch Theme -> Run workflow -> pick `christmas` or `default`.
+# The theme engine and every theme snapshot live in this repository:
+#   scripts/theme.py, themes/christmas.json, themes/active.txt
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: 'Theme to activate (christmas = festive, default = original plain design)'
+        required: true
+        default: 'christmas'
+        type: choice
+        options:
+          - christmas
+          - default
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: site-data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Apply theme
+        env:
+          THEME: ${{ inputs.theme }}
+        run: python scripts/theme.py use "$THEME"
+
+      - name: Commit and push
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          THEME: ${{ inputs.theme }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add index.html blog/index.html blog/unified-fid.html blog/unified-fid-en.html themes/active.txt
+          if git diff --cached --quiet; then
+            echo "Already on theme $THEME; nothing to commit."
+          else
+            git commit -m "theme: switch to $THEME [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi

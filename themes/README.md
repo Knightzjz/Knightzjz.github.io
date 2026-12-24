@@ -1,8 +1,19 @@
 # 节日主题（festival themes）
 
-页面平时是**普通设计**（`default`）。节日装饰（圣诞彩带、邮票邮戳、雪花、拐杖糖、鲜松绿花环头像框（亮红白边缎带螺旋缠绕 + 红果簇、冬青叶）、斜戴圣诞帽、祝词、火漆印章、Helen 致谢卡与彩蛋等）保存成主题包 `themes/<name>.json`，切换只要一条命令。
+页面平时是**普通设计**（`default`）。节日装饰（圣诞彩带、邮票邮戳、雪花、拐杖糖、鲜松绿 + 亮红白边缎带花环头像框、斜戴圣诞帽、祝词、火漆印章、Helen 致谢卡与彩蛋等）保存成主题包 `themes/<name>.json`，切换只要一句话。
 
-## 一键切换
+## GitHub 端一键切换（推荐，无需本地）
+
+整套主题引擎和主题包都备份在这个 GitHub 仓库里，不依赖本地文件：
+
+- `.github/workflows/switch-theme.yml` — GitHub 端一键切换工作流
+- `scripts/theme.py` — 主题引擎
+- `themes/christmas.json` — 圣诞主题补丁包
+- `themes/active.txt` — 当前生效主题
+
+用法：打开 [Actions → Switch Theme](https://github.com/Knightzjz/Knightzjz.github.io/actions/workflows/switch-theme.yml)，点 **Run workflow**，选 `christmas`（圣诞）或 `default`（普通），再点绿色按钮即可；工作流会自动在 GitHub 上改好页面、提交推送，约 1 分钟后线上生效。换电脑、清掉本地文件、手机浏览器都能操作。
+
+## 本地一键切换
 
 ```bash
 python3 scripts/theme.py use christmas        # 变成圣诞主题
@@ -24,6 +35,7 @@ python3 scripts/theme.py use christmas --push
 2. 直接改四个页面（`index.html`、`blog/index.html`、`blog/unified-fid.html`、`blog/unified-fid-en.html`）的 HTML / CSS / JS，本地预览确认
 3. 存成主题并上线：`python3 scripts/theme.py save halloween --label "万圣节" --push`
 4. 之后 `use default` / `use christmas` / `use halloween` 随便来回切；想再微调就切到该主题改完再 `save` 同名覆盖
+5. 若希望 GitHub 端也能一键切到新主题，把主题名加进 `.github/workflows/switch-theme.yml` 的 `options` 并推送即可
 
 ## 原理与注意
 
