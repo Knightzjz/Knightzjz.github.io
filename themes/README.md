@@ -1,6 +1,6 @@
 # 节日主题（festival themes）
 
-页面平时是**普通设计**（`default`）。节日装饰（圣诞彩带、邮票邮戳、雪花、拐杖糖、深松绿底金边花环头像框（酒红金边缎带螺旋缠绕 + 红果、金珠、冬青叶）、斜戴圣诞帽、祝词、火漆印章、Helen 致谢卡与彩蛋等）保存成主题包 `themes/<name>.json`，切换只要一条命令。
+页面平时是**普通设计**（`default`）。节日装饰（圣诞彩带、邮票邮戳、雪花、拐杖糖、鲜松绿花环头像框（亮红白边缎带螺旋缠绕 + 红果簇、冬青叶）、斜戴圣诞帽、祝词、火漆印章、Helen 致谢卡与彩蛋等）保存成主题包 `themes/<name>.json`，切换只要一条命令。
 
 ## 一键切换
 
@@ -34,6 +34,6 @@ python3 scripts/theme.py use christmas --push
 - GitHub Action 每次推送自动改写的 `dateModified` / `article:modified_time` 时间戳由 `theme.py` 自动忽略：既不进补丁，也不做锚点上下文，所以机器人提交不会让主题报 drifted。
 - 已保存主题：
   - `default`：普通（原始蓝金设计），内置基线，不需要 json；`use default` 时由主题包反向还原，和最近一次保存时的原始页面逐字节一致（时间戳除外）。
-  - `christmas`：最终版圣诞主题（2026-12，41 块补丁，覆盖 4 个页面）。
+  - `christmas`：最终版圣诞主题（2026-12，43 块补丁，覆盖 4 个页面）。
   `themes/active.txt` 记录当前生效主题（现为 `christmas`）。
 - 几处非装饰的通用修复（CSP 去掉无效的 `frame-ancestors`、窄屏「听本文」按钮触控高度、头像容器 `line-height:0` 让圆环成正圆）已写进普通基线、不再作为补丁，两套主题都生效。
