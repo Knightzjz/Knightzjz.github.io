@@ -1,7 +1,7 @@
 {
  "name": "christmas",
  "label": "圣诞主题",
- "saved": "2026-12-24T13:20:48+08:00",
+ "saved": "2026-12-24T13:32:49+08:00",
  "patches": [
   {
    "file": "blog/index.html",
@@ -229,9 +229,16 @@
   },
   {
    "file": "index.html",
+   "before": "  position: relative;\n  flex-shrink: 0;\n",
+   "old": "",
+   "new": "  line-height: 0;\n",
+   "after": "  transition: transform 0.3s ease;\n}\n"
+  },
+  {
+   "file": "index.html",
    "before": "  object-fit: cover;\n  border: 4px solid white;\n",
    "old": "  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.18);\n",
-   "new": "  box-shadow: 0 8px 32px rgba(185, 28, 28, 0.16);\n",
+   "new": "  box-shadow: 0 8px 32px rgba(22, 101, 52, 0.2);\n",
    "after": "  transition: box-shadow 0.3s ease;\n}\n"
   },
   {
@@ -245,7 +252,7 @@
    "file": "index.html",
    "before": "  top: -6px; left: -6px; right: -6px; bottom: -6px;\n  border-radius: 50%;\n",
    "old": "  background: linear-gradient(135deg, #0f766e 0%, #2563eb 32%, #f59e0b 72%, #fcd34d 100%);\n",
-   "new": "  /* 圣诞花环：整圈硬切红-绿相间的糖杖条纹（不做渐变混色）+ 点缀的冬青红果与一颗雪白珠 */\n  background:\n    radial-gradient(circle at 15% 22%, #f8fafc 0 4.2px, transparent 4.8px),\n    radial-gradient(circle at 86% 20%, #f8fafc 0 4.2px, transparent 4.8px),\n    radial-gradient(circle at 92% 58%, #f8fafc 0 4.2px, transparent 4.8px),\n    radial-gradient(circle at 50% 96%, #f8fafc 0 4.2px, transparent 4.8px),\n    repeating-conic-gradient(from 202.5deg, #d92128 0deg 45deg, #15803d 45deg 90deg);\n",
+   "new": "  --bs: 0.96;\n  /* 圣诞花环：整圈松绿（柔和缎面明暗 + 细微松针纹理），红果成簇错落点缀，不再红绿硬切 */\n  background:\n    radial-gradient(circle at 96.50% 61.59%, #ffc2c2 0 calc(var(--bs) * 0.86px), #e02424 calc(var(--bs) * 1.47px) calc(var(--bs) * 2.54px), #a11212 calc(var(--bs) * 3.09px), transparent calc(var(--bs) * 3.45px)),\n    radial-gradient(circle at 94.80% 68.56%, #ffc2c2 0 calc(var(--bs) * 0.64px), #e02424 calc(var(--bs) * 1.10px) calc(var(--bs) * 1.89px), #a11212 calc(var(--bs) * 2.31px), transparent calc(var(--bs) * 2.57px)),\n    radial-gradient(circle at 83.57% 84.76%, #ffc2c2 0 calc(var(--bs) * 0.74px), #e02424 calc(var(--bs) * 1.26px) calc(var(--bs) * 2.18px), #a11212 calc(var(--bs) * 2.66px), transparent calc(var(--bs) * 2.96px)),\n    radial-gradient(circle at 56.66% 97.42%, #ffc2c2 0 calc(var(--bs) * 0.89px), #e02424 calc(var(--bs) * 1.51px) calc(var(--bs) * 2.61px), #a11212 calc(var(--bs) * 3.18px), transparent calc(var(--bs) * 3.55px)),\n    radial-gradient(circle at 50.00% 98.56%, #ffc2c2 0 calc(var(--bs) * 0.62px), #e02424 calc(var(--bs) * 1.06px) calc(var(--bs) * 1.82px), #a11212 calc(var(--bs) * 2.22px), transparent calc(var(--bs) * 2.48px)),\n    radial-gradient(circle at 62.56% 96.87%, #ffc2c2 0 calc(var(--bs) * 0.61px), #e02424 calc(var(--bs) * 1.04px) calc(var(--bs) * 1.79px), #a11212 calc(var(--bs) * 2.18px), transparent calc(var(--bs) * 2.43px)),\n    radial-gradient(circle at 24.44% 90.90%, #ffc2c2 0 calc(var(--bs) * 0.72px), #e02424 calc(var(--bs) * 1.22px) calc(var(--bs) * 2.11px), #a11212 calc(var(--bs) * 2.57px), transparent calc(var(--bs) * 2.87px)),\n    radial-gradient(circle at 5.54% 67.96%, #ffc2c2 0 calc(var(--bs) * 0.81px), #e02424 calc(var(--bs) * 1.39px) calc(var(--bs) * 2.39px), #a11212 calc(var(--bs) * 2.92px), transparent calc(var(--bs) * 3.25px)),\n    radial-gradient(circle at 2.77% 60.90%, #ffc2c2 0 calc(var(--bs) * 0.62px), #e02424 calc(var(--bs) * 1.06px) calc(var(--bs) * 1.82px), #a11212 calc(var(--bs) * 2.22px), transparent calc(var(--bs) * 2.48px)),\n    radial-gradient(circle at 3.58% 36.69%, #ffc2c2 0 calc(var(--bs) * 0.77px), #e02424 calc(var(--bs) * 1.30px) calc(var(--bs) * 2.25px), #a11212 calc(var(--bs) * 2.75px), transparent calc(var(--bs) * 3.06px)),\n    radial-gradient(circle at 20.52% 12.27%, #ffc2c2 0 calc(var(--bs) * 0.86px), #e02424 calc(var(--bs) * 1.47px) calc(var(--bs) * 2.54px), #a11212 calc(var(--bs) * 3.09px), transparent calc(var(--bs) * 3.45px)),\n    radial-gradient(circle at 26.49% 7.59%, #ffc2c2 0 calc(var(--bs) * 0.61px), #e02424 calc(var(--bs) * 1.04px) calc(var(--bs) * 1.79px), #a11212 calc(var(--bs) * 2.18px), transparent calc(var(--bs) * 2.43px)),\n    radial-gradient(circle at 15.08% 16.28%, #ffc2c2 0 calc(var(--bs) * 0.64px), #e02424 calc(var(--bs) * 1.10px) calc(var(--bs) * 1.89px), #a11212 calc(var(--bs) * 2.31px), transparent calc(var(--bs) * 2.57px)),\n    radial-gradient(circle at 53.37% 1.77%, #ffc2c2 0 calc(var(--bs) * 0.72px), #e02424 calc(var(--bs) * 1.22px) calc(var(--bs) * 2.11px), #a11212 calc(var(--bs) * 2.57px), transparent calc(var(--bs) * 2.87px)),\n    radial-gradient(circle at 75.56% 9.09%, #ffc2c2 0 calc(var(--bs) * 0.77px), #e02424 calc(var(--bs) * 1.30px) calc(var(--bs) * 2.25px), #a11212 calc(var(--bs) * 2.75px), transparent calc(var(--bs) * 3.06px)),\n    radial-gradient(circle at 94.74% 31.92%, #ffc2c2 0 calc(var(--bs) * 0.69px), #e02424 calc(var(--bs) * 1.18px) calc(var(--bs) * 2.04px), #a11212 calc(var(--bs) * 2.48px), transparent calc(var(--bs) * 2.77px)),\n    radial-gradient(circle at 97.33% 39.07%, #ffc2c2 0 calc(var(--bs) * 0.56px), #e02424 calc(var(--bs) * 0.95px) calc(var(--bs) * 1.64px), #a11212 calc(var(--bs) * 2.00px), transparent calc(var(--bs) * 2.23px)),\n    conic-gradient(transparent 0deg,\n      rgba(3,28,12,0.12) 1.7deg 3.6deg,\n      rgba(214,255,224,0.05) 7.3deg 9.2deg,\n      rgba(3,28,12,0.18) 12.8deg 14.0deg,\n      rgba(3,28,12,0.15) 17.2deg 19.9deg,\n      rgba(214,255,224,0.06) 23.1deg 24.2deg,\n      rgba(3,28,12,0.12) 27.6deg 29.8deg,\n      rgba(214,255,224,0.05) 33.2deg 35.6deg,\n      rgba(214,255,224,0.06) 39.2deg 41.5deg,\n      rgba(214,255,224,0.05) 44.9deg 45.9deg,\n      rgba(3,28,12,0.15) 49.3deg 51.5deg,\n      rgba(3,28,12,0.18) 55.3deg 57.1deg,\n      rgba(214,255,224,0.06) 60.6deg 62.0deg,\n      rgba(3,28,12,0.15) 65.2deg 67.6deg,\n      rgba(214,255,224,0.06) 71.0deg 72.8deg,\n      rgba(214,255,224,0.05) 76.1deg 78.6deg,\n      rgba(3,28,12,0.18) 81.6deg 83.7deg,\n      rgba(3,28,12,0.15) 86.7deg 89.4deg,\n      rgba(214,255,224,0.06) 93.0deg 94.7deg,\n      rgba(214,255,224,0.06) 98.6deg 99.9deg,\n      rgba(3,28,12,0.12) 103.9deg 105.8deg,\n      rgba(214,255,224,0.05) 109.5deg 111.4deg,\n      rgba(214,255,224,0.06) 114.7deg 117.3deg,\n      rgba(3,28,12,0.12) 120.3deg 121.8deg,\n      rgba(214,255,224,0.05) 124.7deg 127.3deg,\n      rgba(3,28,12,0.12) 130.2deg 132.7deg,\n      rgba(3,28,12,0.18) 135.6deg 138.3deg,\n      rgba(214,255,224,0.05) 141.6deg 142.8deg,\n      rgba(3,28,12,0.12) 146.1deg 147.9deg,\n      rgba(3,28,12,0.15) 151.1deg 152.9deg,\n      rgba(3,28,12,0.18) 156.4deg 159.3deg,\n      rgba(214,255,224,0.05) 163.2deg 164.7deg,\n      rgba(3,28,12,0.18) 168.7deg 169.9deg,\n      rgba(214,255,224,0.05) 173.4deg 175.7deg,\n      rgba(3,28,12,0.18) 178.7deg 180.1deg,\n      rgba(214,255,224,0.06) 183.2deg 184.8deg,\n      rgba(214,255,224,0.05) 187.9deg 188.9deg,\n      rgba(3,28,12,0.18) 192.0deg 192.8deg,\n      rgba(3,28,12,0.12) 196.4deg 198.3deg,\n      rgba(3,28,12,0.12) 201.8deg 204.6deg,\n      rgba(214,255,224,0.05) 207.6deg 208.8deg,\n      rgba(214,255,224,0.05) 211.8deg 214.6deg,\n      rgba(3,28,12,0.18) 217.9deg 219.1deg,\n      rgba(3,28,12,0.12) 222.8deg 224.1deg,\n      rgba(214,255,224,0.06) 227.7deg 230.0deg,\n      rgba(3,28,12,0.15) 233.4deg 234.4deg,\n      rgba(3,28,12,0.15) 237.9deg 239.3deg,\n      rgba(3,28,12,0.12) 243.1deg 244.9deg,\n      rgba(214,255,224,0.06) 248.3deg 249.8deg,\n      rgba(3,28,12,0.18) 253.0deg 254.1deg,\n      rgba(214,255,224,0.05) 257.4deg 259.7deg,\n      rgba(3,28,12,0.12) 262.7deg 265.3deg,\n      rgba(214,255,224,0.05) 268.2deg 270.0deg,\n      rgba(214,255,224,0.05) 273.2deg 274.7deg,\n      rgba(3,28,12,0.12) 277.9deg 278.9deg,\n      rgba(3,28,12,0.18) 282.2deg 285.3deg,\n      rgba(214,255,224,0.06) 288.6deg 290.8deg,\n      rgba(3,28,12,0.15) 294.0deg 297.0deg,\n      rgba(214,255,224,0.06) 300.6deg 303.1deg,\n      rgba(214,255,224,0.06) 306.5deg 308.8deg,\n      rgba(214,255,224,0.06) 311.8deg 314.4deg,\n      rgba(214,255,224,0.06) 317.7deg 318.7deg,\n      rgba(214,255,224,0.05) 322.2deg 325.2deg,\n      rgba(3,28,12,0.15) 329.0deg 331.7deg,\n      rgba(214,255,224,0.06) 335.3deg 336.3deg,\n      rgba(214,255,224,0.06) 339.7deg 342.6deg,\n      rgba(3,28,12,0.18) 346.0deg 348.8deg,\n      rgba(214,255,224,0.06) 352.2deg 354.6deg,\n      rgba(214,255,224,0.06) 357.7deg 359.1deg,\n      transparent 360deg),\n    radial-gradient(circle at 32% 22%, rgba(255,255,255,0.20) 0, rgba(255,255,255,0) 44%),\n    radial-gradient(circle at 72% 86%, rgba(0,22,9,0.36) 0, rgba(0,22,9,0) 56%),\n    linear-gradient(145deg, #0c3a1f 0%, #196c3b 18%, #2a8a4e 34%, #1a7040 50%, #0e4a26 70%, #1e7842 88%, #13512c 100%);\n",
    "after": "  z-index: -1;\n}\n"
   },
   {
@@ -289,6 +296,20 @@
    "old": "  .position-divider { margin-left: auto; margin-right: auto; max-width: 100%; }\n",
    "new": "",
    "after": "  .links { justify-content: center; flex-wrap: wrap; gap: 0.5rem; }\n  .bio-section { padding: 1.25rem 1.5rem; }\n"
+  },
+  {
+   "file": "index.html",
+   "before": "  .hero-text h1 { font-size: 1.5rem; }\n  .avatar { width: 120px; height: 120px; }\n",
+   "old": "",
+   "new": "  .avatar-wrapper::after { --bs: 0.88; }\n",
+   "after": "  .news-entry { padding: 0.75rem 0; }\n  .news-date { min-width: 42px; padding-top: 0.75rem; }\n"
+  },
+  {
+   "file": "index.html",
+   "before": "  .position-en { font-size: 0.8rem; }\n  .avatar { width: 100px; height: 100px; }\n",
+   "old": "",
+   "new": "  .avatar-wrapper::after { --bs: 0.8; }\n",
+   "after": "  .links { flex-direction: column; width: 100%; }\n  .links .btn { width: 100%; justify-content: center; }\n"
   },
   {
    "file": "index.html",
