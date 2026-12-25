@@ -253,15 +253,14 @@ body {
   padding: 0.45rem 0.85rem; border-radius: 6px;
   background: var(--primary); color: white; text-decoration: none;
   font-weight: 500; font-size: 0.8rem; height: 32px;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  transition: box-shadow 0.22s ease, background-color 0.18s ease, opacity 0.18s ease;
 }
+/* 悬停/选中：不再上浮（不位移），只保留阴影反馈 */
 .btn:hover {
   opacity: 0.95;
-  transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
   text-decoration: none;
 }
-.btn:active { transform: translateY(0); }
 /* 五枚主按钮：丝绒质感（宝石底色 + 柔光 + 细绒噪点 + 内阴影绒边） */
 .btn.github, .btn.slides, .btn.scholar, .btn.semantic, .btn.email {
   background-color: var(--vm);
@@ -283,13 +282,16 @@ body {
 .btn.scholar { --vt: #3f78cc; --vm: #2c60ad; --vd: #20498a; --vg: rgba(174,210,255,0.32); --vsh: rgba(44,96,173,0.32); }
 .btn.semantic { --vt: #2c946c; --vm: #1b7a56; --vd: #126044; --vg: rgba(196,255,228,0.34); --vsh: rgba(27,122,86,0.32); }
 .btn.email { --vt: #845c96; --vm: #6c4a7b; --vd: #553760; --vg: rgba(228,186,248,0.28); --vsh: rgba(108,74,123,0.32); }
-.btn.github:hover, .btn.slides:hover, .btn.scholar:hover, .btn.semantic:hover, .btn.email:hover {
+/* 悬停/选中：不上浮、不位移，只叠丝绒质感阴影（绒面内影 + 贴合暗影 + 两圈同色柔光） */
+.btn.github:hover, .btn.slides:hover, .btn.scholar:hover, .btn.semantic:hover, .btn.email:hover,
+.btn.github:focus-visible, .btn.slides:focus-visible, .btn.scholar:focus-visible, .btn.semantic:focus-visible, .btn.email:focus-visible {
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.30),
-    inset 0 -2px 4px rgba(0,0,0,0.26),
-    inset 0 0 0 1px rgba(0,0,0,0.10),
-    0 8px 20px var(--vsh);
-  transform: translateY(-4px);
+    inset 0 1px 0 rgba(255,255,255,0.32),
+    inset 0 -3px 6px rgba(0,0,0,0.28),
+    inset 0 0 0 1px rgba(0,0,0,0.12),
+    0 2px 4px rgba(15,23,42,0.22),
+    0 8px 18px var(--vsh),
+    0 16px 30px -10px var(--vsh);
 }
 .btn.github:hover { --vt: #b02c41; --vm: #951729; --vd: #710f1d; }
 .btn.slides:hover { --vt: #996719; --vm: #8c5b15; --vd: #6b450d; }
