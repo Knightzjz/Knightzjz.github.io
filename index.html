@@ -262,16 +262,40 @@ body {
   text-decoration: none;
 }
 .btn:active { transform: translateY(0); }
-.btn.github { background: #a51c30; }
-.btn.github:hover { background: #8e1729; box-shadow: 0 8px 20px rgba(165, 28, 48, 0.28); transform: translateY(-4px); }
-.btn.slides { background: #9c6a1f; }
-.btn.slides:hover { background: #875a18; box-shadow: 0 8px 20px rgba(156, 106, 31, 0.28); transform: translateY(-4px); }
-.btn.scholar { background: #2e62b0; }
-.btn.scholar:hover { background: #27559b; box-shadow: 0 8px 20px rgba(46, 98, 176, 0.28); transform: translateY(-4px); }
-.btn.semantic { background: #1c7a57; }
-.btn.semantic:hover { background: #17694a; box-shadow: 0 8px 20px rgba(28, 122, 87, 0.28); transform: translateY(-4px); }
-.btn.email { background: #6d4b7c; }
-.btn.email:hover { background: #5d3f6b; box-shadow: 0 8px 20px rgba(109, 75, 124, 0.28); transform: translateY(-4px); }
+/* 五枚主按钮：丝绒质感（宝石底色 + 柔光 + 细绒噪点 + 内阴影绒边） */
+.btn.github, .btn.slides, .btn.scholar, .btn.semantic, .btn.email {
+  background-color: var(--vm);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29' opacity='.16'/%3E%3C/svg%3E"),
+    radial-gradient(110% 170% at 24% -12%, var(--vg) 0%, rgba(255,255,255,0) 60%),
+    linear-gradient(180deg, var(--vt) 0%, var(--vm) 56%, var(--vd) 100%);
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-size: 120px 120px, 100% 100%, 100% 100%;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.26),
+    inset 0 -2px 4px rgba(0,0,0,0.24),
+    inset 0 0 0 1px rgba(0,0,0,0.08),
+    0 2px 5px rgba(15,23,42,0.16);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.22);
+}
+.btn.github { --vt: #b93449; --vm: #a11f32; --vd: #7d1222; --vg: rgba(255,176,186,0.30); --vsh: rgba(165,28,48,0.32); }
+.btn.slides { --vt: #9f6c1c; --vm: #95621a; --vd: #754c10; --vg: rgba(255,228,170,0.30); --vsh: rgba(149,98,26,0.32); }
+.btn.scholar { --vt: #3f78cc; --vm: #2c60ad; --vd: #20498a; --vg: rgba(174,210,255,0.32); --vsh: rgba(44,96,173,0.32); }
+.btn.semantic { --vt: #2c946c; --vm: #1b7a56; --vd: #126044; --vg: rgba(196,255,228,0.34); --vsh: rgba(27,122,86,0.32); }
+.btn.email { --vt: #845c96; --vm: #6c4a7b; --vd: #553760; --vg: rgba(228,186,248,0.28); --vsh: rgba(108,74,123,0.32); }
+.btn.github:hover, .btn.slides:hover, .btn.scholar:hover, .btn.semantic:hover, .btn.email:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.30),
+    inset 0 -2px 4px rgba(0,0,0,0.26),
+    inset 0 0 0 1px rgba(0,0,0,0.10),
+    0 8px 20px var(--vsh);
+  transform: translateY(-4px);
+}
+.btn.github:hover { --vt: #b02c41; --vm: #951729; --vd: #710f1d; }
+.btn.slides:hover { --vt: #996719; --vm: #8c5b15; --vd: #6b450d; }
+.btn.scholar:hover { --vt: #3a71c2; --vm: #2859a0; --vd: #1d427d; }
+.btn.semantic:hover { --vt: #288b64; --vm: #176e4c; --vd: #0f563d; }
+.btn.email:hover { --vt: #7c558e; --vm: #634270; --vd: #4d3157; }
 
 /* News 内讲座缩略图（点击进入网页全文版，悬停显示放大预览） */
 .news-entry a.news-thumb {
@@ -1732,7 +1756,7 @@ a.research-keyword:focus-visible {
           </a>
           <a href="https://scholar.google.com/citations?user=-cNWmJMAAAAJ" target="_blank" rel="noopener noreferrer" class="btn scholar">
             <svg aria-hidden="true" focusable="false" height="16" width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
-            Scholar <span id="citation-count" title="Google Scholar citations"></span>
+            Scholar
           </a>
           <a href="/slides/" class="btn slides">
             <svg aria-hidden="true" focusable="false" height="16" width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-7v2h3v2H8v-2h3v-2H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v10h14V6H5zm3 8V9h2v5H8zm4 0V7h2v7h-2zm4 0v-3h2v3h-2z"/></svg>
