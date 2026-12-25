@@ -1406,6 +1406,8 @@ a.research-keyword:focus-visible {
   font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em; line-height: 1.4; }
 .xm-wish-text { margin: 2px 0 0; font-family: Georgia, "Songti SC", "SimSun", serif;
   font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: 0.16em; }
+.xm-wish-en { margin: 2px 0 0; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+  font-size: 9.5px; line-height: 1.35; letter-spacing: 0.03em; opacity: 0.82; }
 .xm-wish-foot { display: flex; align-items: center; justify-content: center; gap: 8px;
   margin-top: 5px; padding-top: 4px; font-size: 9px; letter-spacing: 0.08em; }
 .xm-wish-next { font-style: italic; }
@@ -1429,6 +1431,7 @@ a.research-keyword:focus-visible {
 .xm-wish.mat-gold .xm-wish-tag, .xm-wish.mat-gold .xm-wish-foot { color: #8a5b1b; }
 .xm-wish.mat-gold .xm-wish-tag { color: #7f1d1d; }
 .xm-wish.mat-gold .xm-wish-text { color: #4f2517; }
+.xm-wish.mat-gold .xm-wish-en { color: #8a5b1b; }
 .xm-wish.mat-gold .xm-wish-foot { border-top: 1px solid rgba(138, 91, 27, 0.28); }
 .xm-wish.mat-gold .xm-wish-close { border: 1px solid #8a5b1b; background: linear-gradient(180deg, #f6df9e, #c6933e); color: #4f2517; }
 
@@ -1448,6 +1451,7 @@ a.research-keyword:focus-visible {
 .xm-wish.mat-silver .xm-wish-crest { color: #6b7c8e; }
 .xm-wish.mat-silver .xm-wish-tag { color: #334e68; }
 .xm-wish.mat-silver .xm-wish-text { color: #243b53; }
+.xm-wish.mat-silver .xm-wish-en { color: #5b7188; }
 .xm-wish.mat-silver .xm-wish-foot { border-top: 1px solid rgba(90, 110, 135, 0.28); color: #5b7188; }
 .xm-wish.mat-silver .xm-wish-close { border: 1px solid #6b7c8e; background: linear-gradient(180deg, #fff, #b6c4d3); color: #243b53; }
 
@@ -1468,6 +1472,7 @@ a.research-keyword:focus-visible {
 .xm-wish.mat-velvet .xm-wish-crest { color: #f3d48b; }
 .xm-wish.mat-velvet .xm-wish-tag { color: #f6dc9e; }
 .xm-wish.mat-velvet .xm-wish-text { color: #fff2d6; }
+.xm-wish.mat-velvet .xm-wish-en { color: #e6c584; }
 .xm-wish.mat-velvet .xm-wish-foot { border-top: 1px solid rgba(235, 194, 116, 0.38); color: #e6c584; }
 .xm-wish.mat-velvet .xm-wish-close { border: 1px solid #d9ae63; background: linear-gradient(180deg, #b93434, #6b0d0d); color: #f6dfb0; }
 
@@ -1488,6 +1493,7 @@ a.research-keyword:focus-visible {
 .xm-wish.mat-emerald .xm-wish-crest { color: #f0d28c; }
 .xm-wish.mat-emerald .xm-wish-tag { color: #f4da9b; }
 .xm-wish.mat-emerald .xm-wish-text { color: #f5fbef; }
+.xm-wish.mat-emerald .xm-wish-en { color: #d9c08b; }
 .xm-wish.mat-emerald .xm-wish-foot { border-top: 1px solid rgba(228, 190, 118, 0.36); color: #d9c08b; }
 .xm-wish.mat-emerald .xm-wish-close { border: 1px solid #c99b4e; background: linear-gradient(180deg, #2d7d55, #0d3b26); color: #f6dfb0; }
 
@@ -1507,6 +1513,7 @@ a.research-keyword:focus-visible {
 .xm-wish.mat-pearl .xm-wish-crest { color: #b28a8f; }
 .xm-wish.mat-pearl .xm-wish-tag { color: #8c5a68; }
 .xm-wish.mat-pearl .xm-wish-text { color: #4d3b44; }
+.xm-wish.mat-pearl .xm-wish-en { color: #9a7c82; }
 .xm-wish.mat-pearl .xm-wish-foot { border-top: 1px solid rgba(180, 150, 145, 0.3); color: #9a7c82; }
 .xm-wish.mat-pearl .xm-wish-close { border: 1px solid #c4aba2; background: linear-gradient(180deg, #fff, #e6d8d4); color: #6a4d55; }
 
@@ -1517,7 +1524,7 @@ a.research-keyword:focus-visible {
   .xm-wish { width: 146px; right: calc(100% + 6px); top: 64px; }
   .xm-plaque { padding: 5px; }
   .xm-plaque-inner { padding: 8px 8px 5px; }
-  .xm-wish-text { font-size: 14px; } .xm-wish-foot { display: none; }
+  .xm-wish-text { font-size: 14px; } .xm-wish-en { font-size: 8.5px; } .xm-wish-foot { display: none; }
 }
 @media (max-width: 920px) { .xm-tree-card { display: none; } }
 @media (prefers-reduced-motion: reduce) { .xm-tree-card *, .xm-tree-card *::before, .xm-tree-card *::after { animation: none !important; } }
@@ -2263,11 +2270,12 @@ a.research-keyword:focus-visible {
             </g>
           </svg>
         </button>
-        <span class="xm-tree-hint" aria-hidden="true">抽张祝福</span>
+        <span class="xm-tree-hint" aria-hidden="true">圣诞快乐 · 新年进步</span>
         <div class="xm-wish mat-gold" id="xm-wish" role="status" aria-live="polite" hidden>
           <div class="xm-plaque">
             <div class="xm-plaque-inner">
               <p class="xm-wish-text"></p>
+              <p class="xm-wish-en"></p>
               <div class="xm-wish-foot"><span class="xm-wish-next">再翻一块</span></div>
             </div>
             <button type="button" class="xm-wish-close" aria-label="关闭祝福">×</button>
@@ -3468,24 +3476,81 @@ a.research-keyword:focus-visible {
       var wish = document.getElementById('xm-wish');
       var plaque = wish.querySelector('.xm-plaque');
       var txt = wish.querySelector('.xm-wish-text');
+      var en = wish.querySelector('.xm-wish-en');
       var close = wish.querySelector('.xm-wish-close');
       var blessings = [
-        { text: '圣诞快乐', mat: 'mat-gold' },
-        { text: '论文皆中', mat: 'mat-silver' },
-        { text: '岁岁平安', mat: 'mat-velvet' },
-        { text: '万事顺遂', mat: 'mat-emerald' },
-        { text: '新年进步', mat: 'mat-pearl' }
+        { text: '圣诞快乐', en: 'Merry Christmas', mat: 'mat-gold' },
+        { text: '论文皆中', en: 'May all papers be accepted', mat: 'mat-silver' },
+        { text: '岁岁平安', en: 'Peace all year round', mat: 'mat-velvet' },
+        { text: '万事顺遂', en: 'May all go smoothly', mat: 'mat-emerald' },
+        { text: '新年进步', en: 'Onward in the New Year', mat: 'mat-pearl' }
       ];
+      /* 摇树音效：纯 Web Audio 合成的一小段沙锤 + 雪橇铃，不需要音频文件。
+         AudioContext 延迟到首次点击（用户手势）时再创建，避免浏览器自动播放限制。 */
+      var actx = null, noiseBuf = null;
+      function audio() {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        try {
+          if (!actx) actx = new AC();
+          if (actx.state === 'suspended') actx.resume();
+          return actx;
+        } catch (e) { return null; }
+      }
+      function shakeSound() {
+        var ctx = audio(); if (!ctx) return;
+        var t0 = ctx.currentTime + 0.02;
+        var out = ctx.createGain(); out.gain.value = 0.7; out.connect(ctx.destination);
+        if (!noiseBuf) {
+          var len = Math.max(1, Math.floor(ctx.sampleRate * 0.4));
+          noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+          var d = noiseBuf.getChannelData(0);
+          for (var k = 0; k < len; k++) d[k] = Math.random() * 2 - 1;
+        }
+        /* 沙锤：三下由强到弱的快速摇动（带通白噪 + 很短包络） */
+        [0, 0.1, 0.21].forEach(function (dt, idx) {
+          var src = ctx.createBufferSource(); src.buffer = noiseBuf;
+          var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3000;
+          var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
+          bp.frequency.value = 5000 + idx * 900;
+          var g = ctx.createGain();
+          var t = t0 + dt, peak = 0.34 - idx * 0.06;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(peak, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.115);
+          src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(out);
+          src.start(t); src.stop(t + 0.14);
+        });
+        /* 雪橇铃：C6-E6-G6 三连轻响，每下用 5 个非谐泛音叠出金属铃的亮泽 */
+        [[1046.5, 0, 0.1], [1318.5, 0.105, 0.095], [1568, 0.21, 0.105]].forEach(function (note) {
+          [1, 2.01, 2.76, 3.9, 5.18].forEach(function (ratio, pi) {
+            var f = note[0] * ratio * (1 + (Math.random() - 0.5) * 0.006);
+            if (f > ctx.sampleRate * 0.45) return;
+            var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+            var g = ctx.createGain();
+            var t = t0 + note[1], dec = 0.4 / (1 + pi * 0.75);
+            var peak = note[2] * (0.6 / (1 + pi * 1.1));
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(peak, t + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+            o.connect(g); g.connect(out);
+            o.start(t); o.stop(t + dec + 0.03);
+          });
+        });
+        setTimeout(function () { try { out.disconnect(); } catch (e) {} }, 1300);
+      }
       var i = -1;
       try { var saved = parseInt(localStorage.getItem('xm-tree-wish'), 10); if (!isNaN(saved)) i = saved; } catch (e) {}
       function pick() {
         i = (i + 1) % blessings.length;
         var b = blessings[i];
         txt.textContent = b.text;
+        en.textContent = b.en || '';
         wish.className = 'xm-wish ' + b.mat;
         wish.hidden = false;
         plaque.classList.remove('flip'); void plaque.offsetWidth; plaque.classList.add('flip');
         card.classList.remove('shaking'); void card.offsetWidth; card.classList.add('shaking');
+        shakeSound();
         if (typeof window.spawnXmas === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           var r = btn.getBoundingClientRect();
           window.spawnXmas(r.left + r.width / 2, r.top + 34);
