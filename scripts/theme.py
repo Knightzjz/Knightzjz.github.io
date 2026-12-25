@@ -353,7 +353,7 @@ def cmd_save(args):
         "saved": dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec="seconds"),
         "patches": patches,
     }
-    with open(theme_path(name), "w", encoding="utf-8") as fh:
+    with open(theme_path(name), "w", encoding="utf-8", newline="") as fh:  # 固定 LF，避免 Windows 写出 CRLF 混进仓库
         json.dump(data, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
     set_current(name)

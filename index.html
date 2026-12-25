@@ -22,8 +22,6 @@
   <meta property="og:site_name" content="Ji-Zhe Zhou Academic Homepage">
   <meta property="og:image" content="https://knightzjz.github.io/images/og-banner.png">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image" content="https://knightzjz.github.io/images/og-banner.webp">
-  <meta property="og:image:type" content="image/webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="周吉喆 Ji-Zhe Zhou — 四川大学计算机学院副教授">
@@ -33,7 +31,7 @@
   <meta name="twitter:url" content="https://knightzjz.github.io/">
   <meta name="twitter:title" content="周吉喆 - 四川大学计算机学院">
   <meta name="twitter:description" content="周吉喆（Ji-Zhe Zhou），四川大学计算机学院副教授，Eat More Group（EMG）负责人。研究统一伪造图像检测、生成与取证统一，主导 IML-ViT、IMDL-BenCo 等开源项目。">
-  <meta name="twitter:image" content="https://knightzjz.github.io/images/og-banner.webp">
+  <meta name="twitter:image" content="https://knightzjz.github.io/images/og-banner.png">
   <meta name="twitter:image:alt" content="周吉喆 Ji-Zhe Zhou — 四川大学计算机学院副教授">
 
   <link rel="icon" href="favicon.ico" type="image/x-icon">
@@ -1271,6 +1269,8 @@ a.research-keyword:focus-visible {
   .emg-logo-badge:hover,
   .emg-flyer:hover,
   .news-more-btn:hover { transform: none; }
+  /* 触屏按钮点击目标不低于 40px（WCAG 2.5.8 建议 24px+，移动端常见 40–44px） */
+  .links .btn { height: 42px; }
 }
 
 /* Prefers reduced motion */
@@ -1327,9 +1327,13 @@ a.research-keyword:focus-visible {
 .xm-postmark { width: 86px; height: auto; margin: 8px -10px 0 0; transform: rotate(-8deg); opacity: 0.85; }
 @media (max-width: 1359px) { .xm-postmark { display: none; } }
 @media (max-width: 1239px) {
-  .xm-mail { left: 50%; right: auto; top: 1px; transform: translateX(-50%); }
-  .xm-stamp { width: 30px; transform: rotate(-4deg); }
-  .xm-postmark { display: none; }
+  /* 769–1239px 时导航贴近顶部中线，居中的邮票会压到首个导航链接（实测 1024 宽时相交），先收掉 */
+  .xm-mail { display: none; }
+}
+@media (max-width: 768px) {
+  /* 手机端导航两侧是 logo 与菜单键、中间为空，保留一枚小邮票在顶部正中装饰 */
+  .xm-mail { display: flex; left: 50%; right: auto; top: 1px; transform: translateX(-50%); }
+  .xm-stamp { width: 24px; transform: rotate(-4deg); }
 }
 /* 主页 sticky 导航给饰带让出 12px 顶部空间 */
 .site-header { padding-top: calc(1rem + 12px); }
@@ -1749,7 +1753,7 @@ a.research-keyword:focus-visible {
         <div class="xm-rule-divider" aria-hidden="true">
           <span class="xm-seal-rule l"></span><span class="xm-rule-star"></span><span class="xm-seal-rule r"></span>
         </div>
-        <p class="position-en">Associate Professor at Sichuan University</p>
+        <p class="position-en" lang="en">Associate Professor at Sichuan University</p>
         <div class="links">
           <a href="/blog/" class="btn semantic">
             <svg aria-hidden="true" focusable="false" height="16" width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
@@ -2395,7 +2399,7 @@ a.research-keyword:focus-visible {
         <path class="thanks-tw" d="M26 5l.85 2.4 2.4.85-2.4.85L26 11.5l-.85-2.4-2.4-.85 2.4-.85z" fill="#e2ac3e"/>
         <path class="thanks-tw" style="animation-delay:1.2s" d="M6 6.2l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="#e2ac3e"/>
       </svg>
-      <span class="thanks-heart" aria-hidden="true">♥</span><span class="thanks-copy">Special Thanks to <em>Ms. Helen Wang. YY</em></span>
+      <span class="thanks-heart" aria-hidden="true">♥</span><span class="thanks-copy" lang="en">Special Thanks to <em>Ms. Helen Wang. YY</em></span>
       <svg class="thanks-holly r" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
         <path d="M16 27.5C10 24.5 4 18.5 2 10c7 .2 12 4.2 14 9.2 2-5 7-9 14-9.2-2 8.5-8 14.5-14 17.5z" fill="#15803d"/>
         <path d="M16 27.5V11M16 21.5l-4.5-3.6M16 21.5l4.5-3.6M16 24.4l-5.4-3.8M16 24.4l5.4-3.8" fill="none" stroke="#bbf7d0" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
@@ -3301,8 +3305,18 @@ a.research-keyword:focus-visible {
       var SESSION_KEY = 'visitor_session_ts';
       var SESSION_MS = 3600000; // 1-hour dedup window
 
+      function readStore(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+      function writeStore(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+
+      /* 先同步显示上次缓存值：存储被禁或第三方接口慢/挂掉时也不会空白 */
+      var cached = readStore(CACHE_KEY);
+      if (cached && Number.isFinite(Number(cached))) {
+        el.textContent = Number(cached).toLocaleString();
+        el.hidden = false;
+      }
+
       var now = Date.now();
-      var lastHit = parseInt(localStorage.getItem(SESSION_KEY) || '0', 10);
+      var lastHit = parseInt(readStore(SESSION_KEY) || '0', 10);
       var isNewSession = (now - lastHit) > SESSION_MS;
 
       // New session → hit (increment). Returning → get (read only).
@@ -3313,31 +3327,15 @@ a.research-keyword:focus-visible {
       fetch(base + KEY)
         .then(function (r) { return r.json(); })
         .then(function (j) {
-          if (isNewSession) {
-            try { localStorage.setItem(SESSION_KEY, String(now)); } catch (_) {}
-          }
+          if (isNewSession) writeStore(SESSION_KEY, String(now));
           var v = j && j.value;
           if (v !== undefined && v !== null && Number.isFinite(Number(v))) {
             el.textContent = Number(v).toLocaleString();
             el.hidden = false;
-            try { localStorage.setItem(CACHE_KEY, String(v)); } catch (_) {}
-          } else {
-            // Fallback to cache, otherwise keep hidden
-            var cached = localStorage.getItem(CACHE_KEY);
-            if (cached && Number.isFinite(Number(cached))) {
-              el.textContent = Number(cached).toLocaleString();
-              el.hidden = false;
-            }
+            writeStore(CACHE_KEY, String(v));
           }
         })
-        .catch(function () {
-          // API unreachable — show cached value if available, otherwise stay hidden
-          var cached = localStorage.getItem(CACHE_KEY);
-          if (cached && Number.isFinite(Number(cached))) {
-            el.textContent = Number(cached).toLocaleString();
-            el.hidden = false;
-          }
-        });
+        .catch(function () { /* 保留已显示的缓存值；无缓存则保持隐藏 */ });
     })();
 
     /* ── 4. News Show More / Less ── */
@@ -3398,6 +3396,8 @@ a.research-keyword:focus-visible {
     (function () {
       var el = document.getElementById('thanks-line');
       if (!el) return;
+      /* 系统开启“减少动效”时不再生成粒子动画 */
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       /* 粒子：红绿拐杖糖、冬青枝、红绿彩球、红心、金星与雪花；每次随机 11–14 个，扇形向上炸开 */
       var BITS = [
         ['cane-r', 24, 32], ['cane-r', 20, 27], ['cane-g', 24, 32], ['cane-g', 20, 27],
@@ -3433,7 +3433,6 @@ a.research-keyword:focus-visible {
           (function (node) { setTimeout(function () { node.remove(); }, 1500); })(p);
         }
       }
-      window.spawnXmas = spawnXmas;
       el.addEventListener('click', function (e) {
         spawnXmas(e.clientX, e.clientY);
       });
@@ -3571,17 +3570,21 @@ a.research-keyword:focus-visible {
       }
       function decodeBell(ctx) {
         if (bellBuf) return Promise.resolve(bellBuf);
-        if (!bellPending) {
-          bellPending = new Promise(function (resolve) {
-            try {
-              var bin = atob(BELL_B64), u8 = new Uint8Array(bin.length);
-              for (var k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
-              function done(buf) { if (buf && !bellBuf) bellBuf = buf; resolve(bellBuf || null); }
-              var p = ctx.decodeAudioData(u8.buffer, done, function () { resolve(null); });
-              if (p && typeof p.then === 'function') p.then(done).catch(function () { resolve(null); });
-            } catch (e) { resolve(null); }
-          });
-        }
+        if (bellPending) return bellPending;
+        bellPending = new Promise(function (resolve) {
+          var settled = false;
+          function done(buf) { if (settled) return; settled = true; resolve(buf || null); }
+          try {
+            var bin = atob(BELL_B64), u8 = new Uint8Array(bin.length);
+            for (var k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+            var p = ctx.decodeAudioData(u8.buffer, done, function () { done(null); });
+            if (p && typeof p.then === 'function') p.then(done, function () { done(null); });
+          } catch (e) { done(null); }
+        }).then(function (buf) {
+          if (buf) { bellBuf = buf; return buf; }
+          bellPending = null; /* 解码失败：清掉缓存，下次点击/预热时重试 */
+          return null;
+        });
         return bellPending;
       }
       function playBell(ctx, buf) {
@@ -3614,6 +3617,13 @@ a.research-keyword:focus-visible {
         try { localStorage.setItem('xm-tree-wish', String(i)); } catch (e) {}
       }
       btn.addEventListener('click', pick);
+      /* 首次点击前（按下 / 触摸 / 按键）就预热解码，点击即响；解码失败会在点击时自动重试 */
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
+        btn.addEventListener(ev, function () {
+          var ctx = getAudio();
+          if (ctx) decodeBell(ctx);
+        }, { once: true, passive: true });
+      });
       close.addEventListener('click', function (e) { e.stopPropagation(); wish.hidden = true; });
       document.addEventListener('click', function (e) { if (!card.contains(e.target)) wish.hidden = true; });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') wish.hidden = true; });
