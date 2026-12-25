@@ -1348,10 +1348,15 @@ a.research-keyword:focus-visible {
   0%, 100% { filter: drop-shadow(0 0 2px rgba(246, 206, 122, 0.5)); }
   50% { filter: drop-shadow(0 0 10px rgba(246, 206, 122, 0.95)); }
 }
-.xm-tr-lights .bulb { animation: xm-light-blink 2.4s ease-in-out infinite; }
-.xm-tr-lights .l2 { animation-delay: 0.8s; }
-.xm-tr-lights .l3 { animation-delay: 1.6s; }
-@keyframes xm-light-blink { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; filter: drop-shadow(0 0 5px #ffe6a6); } }
+/* 树上小灯：打开页面后按顺序自动点亮（每颗灯的延迟写在 SVG 上），随后循环跑马灯闪烁 */
+.xm-tr-lights .bulb { opacity: 0.95; animation: xm-light-chase 2.8s ease-in-out infinite both; }
+@keyframes xm-light-chase {
+  0% { opacity: 0.32; }
+  9% { opacity: 1; }
+  20% { opacity: 0.92; }
+  38% { opacity: 0.32; }
+  100% { opacity: 0.32; }
+}
 .xm-tr-twinkles .tw { animation: xm-twinkle 2.8s ease-in-out infinite; }
 .xm-tr-twinkles .t2 { animation-delay: 0.9s; }
 .xm-tr-twinkles .t3 { animation-delay: 1.7s; }
@@ -1787,17 +1792,14 @@ a.research-keyword:focus-visible {
               <linearGradient id="xm-tr-trunk" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0" stop-color="#7d4b28"/><stop offset="0.55" stop-color="#5c3418"/><stop offset="1" stop-color="#3a1e0c"/>
               </linearGradient>
-              <linearGradient id="xm-tr-gred" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#e05550"/><stop offset="0.3" stop-color="#bd2222"/><stop offset="0.72" stop-color="#8f1012"/><stop offset="1" stop-color="#5a0708"/>
-              </linearGradient>
-              <linearGradient id="xm-tr-ggreen" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#2f9668"/><stop offset="0.34" stop-color="#166745"/><stop offset="0.74" stop-color="#0b432c"/><stop offset="1" stop-color="#062a1b"/>
-              </linearGradient>
               <radialGradient id="xm-tr-ground" cx="50%" cy="50%" r="50%">
                 <stop offset="0" stop-color="#fffdf8" stop-opacity="0.98"/><stop offset="0.68" stop-color="#edf2f6" stop-opacity="0.78"/><stop offset="1" stop-color="#dbe6ef" stop-opacity="0"/>
               </radialGradient>
               <radialGradient id="xm-tr-bulb" cx="50%" cy="50%" r="50%">
                 <stop offset="0" stop-color="#fff6cc" stop-opacity="0.95"/><stop offset="0.4" stop-color="#ffe08a" stop-opacity="0.42"/><stop offset="1" stop-color="#ffd673" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="xm-tr-bglow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fffdf0" stop-opacity="0.98"/><stop offset="0.30" stop-color="#ffeaa0" stop-opacity="0.78"/><stop offset="0.60" stop-color="#ffd066" stop-opacity="0.34"/><stop offset="1" stop-color="#ffc94f" stop-opacity="0"/>
               </radialGradient>
               <filter id="xm-tr-tsh" x="-15%" y="-15%" width="130%" height="140%">
                 <feDropShadow dx="0" dy="3.4" stdDeviation="2.4" flood-color="#02150d" flood-opacity="0.5"/>
@@ -2149,46 +2151,106 @@ a.research-keyword:focus-visible {
               <circle cx="59.2" cy="149.9" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="61.5" cy="151.7" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="63.9" cy="153.4" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="66.3" cy="155" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="68.6" cy="156.5" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="71" cy="158" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="73.4" cy="159.3" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="75.7" cy="160.6" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="78.1" cy="161.8" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="80.5" cy="162.9" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="82.8" cy="163.9" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="85.2" cy="164.8" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="87.5" cy="165.7" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="89.9" cy="166.4" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="92.3" cy="167.1" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="94.6" cy="167.7" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="97" cy="168.2" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="99.4" cy="168.6" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="101.7" cy="169" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="104.1" cy="169.2" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="106.5" cy="169.4" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="108.8" cy="169.5" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="111.2" cy="169.5" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="113.5" cy="169.4" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="115.9" cy="169.2" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="118.3" cy="169" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="120.6" cy="168.6" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="123" cy="168.2" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="125.4" cy="167.7" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="127.7" cy="167.1" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="130.1" cy="166.4" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="132.5" cy="165.7" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="134.8" cy="164.8" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="137.2" cy="163.9" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="139.5" cy="162.9" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="141.9" cy="161.8" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="144.3" cy="160.6" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="146.6" cy="159.3" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="149" cy="158" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="151.4" cy="156.5" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="153.7" cy="155" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="156.1" cy="153.4" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="158.5" cy="151.7" r="1.1" fill="url(#xm-tr-gold)"/><circle cx="160.8" cy="149.9" r="1.1" fill="url(#xm-tr-gold)"/>
             </g>
             <g class="xm-tr-lights">
-              <circle cx="94" cy="63.3" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l1"/>
-              <circle cx="94" cy="63.3" r="1.2" fill="#fff2c2"/>
-              <circle cx="126" cy="63.3" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l2"/>
-              <circle cx="126" cy="63.3" r="1.2" fill="#fff2c2"/>
-              <circle cx="77" cy="93.5" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l1"/>
-              <circle cx="77" cy="93.5" r="1.2" fill="#fff2c2"/>
-              <circle cx="110" cy="98" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l2"/>
-              <circle cx="110" cy="98" r="1.2" fill="#fff2c2"/>
-              <circle cx="143" cy="93.5" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l3"/>
-              <circle cx="143" cy="93.5" r="1.2" fill="#fff2c2"/>
-              <circle cx="63.8" cy="129.1" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l1"/>
-              <circle cx="63.8" cy="129.1" r="1.2" fill="#fff2c2"/>
-              <circle cx="94.6" cy="133.5" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l2"/>
-              <circle cx="94.6" cy="133.5" r="1.2" fill="#fff2c2"/>
-              <circle cx="125.4" cy="133.5" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l3"/>
-              <circle cx="125.4" cy="133.5" r="1.2" fill="#fff2c2"/>
-              <circle cx="156.2" cy="129.1" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l1"/>
-              <circle cx="156.2" cy="129.1" r="1.2" fill="#fff2c2"/>
-              <circle cx="53.1" cy="164.8" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l1"/>
-              <circle cx="53.1" cy="164.8" r="1.2" fill="#fff2c2"/>
-              <circle cx="83.5" cy="168.9" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l2"/>
-              <circle cx="83.5" cy="168.9" r="1.2" fill="#fff2c2"/>
-              <circle cx="114" cy="170" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l3"/>
-              <circle cx="114" cy="170" r="1.2" fill="#fff2c2"/>
-              <circle cx="143.1" cy="168.2" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l1"/>
-              <circle cx="143.1" cy="168.2" r="1.2" fill="#fff2c2"/>
-              <circle cx="168.3" cy="164.6" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l2"/>
-              <circle cx="168.3" cy="164.6" r="1.2" fill="#fff2c2"/>
-              <circle cx="43.4" cy="202.6" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l1"/>
-              <circle cx="43.4" cy="202.6" r="1.2" fill="#fff2c2"/>
-              <circle cx="70.6" cy="206.1" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l2"/>
-              <circle cx="70.6" cy="206.1" r="1.2" fill="#fff2c2"/>
-              <circle cx="97.9" cy="207.8" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l3"/>
-              <circle cx="97.9" cy="207.8" r="1.2" fill="#fff2c2"/>
-              <circle cx="125.1" cy="207.7" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l1"/>
-              <circle cx="125.1" cy="207.7" r="1.2" fill="#fff2c2"/>
-              <circle cx="152.4" cy="205.8" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l2"/>
-              <circle cx="152.4" cy="205.8" r="1.2" fill="#fff2c2"/>
-              <circle cx="176.6" cy="202.6" r="4.8" fill="url(#xm-tr-bulb)" class="bulb l3"/>
-              <circle cx="176.6" cy="202.6" r="1.2" fill="#fff2c2"/>
+              <g class="bulb" style="animation-delay:0.43s">
+                <circle cx="94" cy="63.3" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="94" cy="63.3" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="94" cy="63.3" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:0.59s">
+                <circle cx="126" cy="63.3" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="126" cy="63.3" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="126" cy="63.3" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:0.58s">
+                <circle cx="77" cy="93.5" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="77" cy="93.5" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="77" cy="93.5" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:0.75s">
+                <circle cx="110" cy="98" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="110" cy="98" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="110" cy="98" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:0.92s">
+                <circle cx="143" cy="93.5" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="143" cy="93.5" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="143" cy="93.5" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:0.75s">
+                <circle cx="63.8" cy="129.1" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="63.8" cy="129.1" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="63.8" cy="129.1" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:0.91s">
+                <circle cx="94.6" cy="133.5" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="94.6" cy="133.5" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="94.6" cy="133.5" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:1.07s">
+                <circle cx="125.4" cy="133.5" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="125.4" cy="133.5" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="125.4" cy="133.5" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:1.23s">
+                <circle cx="156.2" cy="129.1" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="156.2" cy="129.1" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="156.2" cy="129.1" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:0.94s">
+                <circle cx="53.1" cy="164.8" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="53.1" cy="164.8" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="53.1" cy="164.8" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:1.09s">
+                <circle cx="83.5" cy="168.9" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="83.5" cy="168.9" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="83.5" cy="168.9" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:1.25s">
+                <circle cx="114" cy="170" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="114" cy="170" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="114" cy="170" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:1.40s">
+                <circle cx="143.1" cy="168.2" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="143.1" cy="168.2" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="143.1" cy="168.2" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:1.53s">
+                <circle cx="168.3" cy="164.6" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="168.3" cy="164.6" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="168.3" cy="164.6" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:1.13s">
+                <circle cx="43.4" cy="202.6" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="43.4" cy="202.6" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="43.4" cy="202.6" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:1.27s">
+                <circle cx="70.6" cy="206.1" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="70.6" cy="206.1" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="70.6" cy="206.1" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:1.41s">
+                <circle cx="97.9" cy="207.8" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="97.9" cy="207.8" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="97.9" cy="207.8" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:1.55s">
+                <circle cx="125.1" cy="207.7" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="125.1" cy="207.7" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="125.1" cy="207.7" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:1.69s">
+                <circle cx="152.4" cy="205.8" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="152.4" cy="205.8" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="152.4" cy="205.8" r="1.8" fill="#fffdf0"/>
+              </g>
+              <g class="bulb" style="animation-delay:1.81s">
+                <circle cx="176.6" cy="202.6" r="11.5" fill="url(#xm-tr-bglow)"/>
+                <circle cx="176.6" cy="202.6" r="4.8" fill="url(#xm-tr-bulb)"/>
+                <circle cx="176.6" cy="202.6" r="1.8" fill="#fffdf0"/>
+              </g>
             </g>
             <g class="xm-tr-orns" filter="url(#xm-tr-orn-shadow)">
               <path d="M58 180.4V183.2" stroke="#d9b36c" stroke-width="0.7" opacity="0.75"/><rect x="56.2" y="182.5" width="3.6" height="2.9" rx="0.8" fill="url(#xm-tr-gold)"/><circle cx="58" cy="192" r="6.6" fill="url(#xm-tr-red)"/><path d="M62.1 195.8A5.5 5.5 0 0 1 58.4 197.4" fill="none" stroke="#ffe9c4" stroke-opacity="0.30" stroke-width="0.9" stroke-linecap="round"/><ellipse cx="56" cy="189.5" rx="2.4" ry="1.3" fill="#fff" opacity="0.66" transform="rotate(-34 56 189.5)"/><circle cx="55" cy="190.8" r="0.7" fill="#fff" opacity="0.97"/>
@@ -2234,22 +2296,6 @@ a.research-keyword:focus-visible {
             </g>
             <g class="xm-tr-snowfall" fill="#fff">
               <circle cx="36" cy="196" r="1.7"/><circle cx="64" cy="176" r="1.4"/><circle cx="90" cy="150" r="1.5"/><circle cx="130" cy="150" r="1.5"/><circle cx="156" cy="176" r="1.4"/><circle cx="184" cy="196" r="1.7"/><circle cx="110" cy="118" r="1.3"/><circle cx="56" cy="138" r="1.2"/><circle cx="164" cy="138" r="1.2"/>
-            </g>
-            <g transform="translate(14,201)">
-              <rect x="0" y="6" width="40" height="26" rx="3" fill="url(#xm-tr-gred)"/>
-              <rect x="-1.5" y="-1" width="43" height="9" rx="2.5" fill="url(#xm-tr-gred)"/>
-              <rect x="16.2" y="-1" width="7.6" height="33" fill="url(#xm-tr-gold)"/>
-              <rect x="-1.5" y="13" width="43" height="4.6" fill="url(#xm-tr-gold)"/>
-              <path d="M20 -1C13 -10 3 -9 6 -3c1.4 3 8 4.6 14 2zm0 0C27 -10 37 -9 34 -3c-1.4 3 -8 4.6 -14 2z" fill="url(#xm-tr-gold)" stroke="#8a5b1b" stroke-width="0.5" stroke-linejoin="round"/>
-              <ellipse cx="20" cy="-1.2" rx="2.8" ry="2.4" fill="#f7e2a6" stroke="#8a5b1b" stroke-width="0.5"/>
-            </g>
-            <g transform="translate(166,202)">
-              <rect x="0" y="6" width="40" height="25" rx="3" fill="url(#xm-tr-ggreen)"/>
-              <rect x="-1.5" y="-1" width="43" height="9" rx="2.5" fill="url(#xm-tr-ggreen)"/>
-              <rect x="16.2" y="-1" width="7.6" height="32" fill="url(#xm-tr-cream)"/>
-              <rect x="-1.5" y="13" width="43" height="4.6" fill="url(#xm-tr-cream)"/>
-              <path d="M20 -1C13 -10 3 -9 6 -3c1.4 3 8 4.6 14 2zm0 0C27 -10 37 -9 34 -3c-1.4 3 -8 4.6 -14 2z" fill="url(#xm-tr-cream)" stroke="#b08b53" stroke-width="0.5" stroke-linejoin="round"/>
-              <ellipse cx="20" cy="-1.2" rx="2.8" ry="2.4" fill="#fffaf0" stroke="#b08b53" stroke-width="0.5"/>
             </g>
             <g transform="translate(110,204)">
               <path d="M-3 2L-14 21l6.4-1.3 3.4-8.2 3.4 1z" fill="#9c1515"/>
