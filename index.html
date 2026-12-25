@@ -379,6 +379,9 @@ body {
   .news-thumb-img { width: 84px; height: 47px; }
 }
 .btn svg { width: 13px; height: 13px; }
+/* Scholar 引文数字：JS 照常抓取并写入 #citation-count，只是默认不显示（防止撑宽按钮挤到圣诞树）；
+   想把数字加回来：删掉下面这一行即可。 */
+.btn.scholar #citation-count { display: none; }
 :where(a, button, input, select, textarea):focus-visible {
   outline: 2px solid var(--primary); outline-offset: 2px;
 }
@@ -1756,7 +1759,7 @@ a.research-keyword:focus-visible {
           </a>
           <a href="https://scholar.google.com/citations?user=-cNWmJMAAAAJ" target="_blank" rel="noopener noreferrer" class="btn scholar">
             <svg aria-hidden="true" focusable="false" height="16" width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
-            Scholar
+            Scholar <span id="citation-count" title="Google Scholar citations"></span>
           </a>
           <a href="/slides/" class="btn slides">
             <svg aria-hidden="true" focusable="false" height="16" width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-7v2h3v2H8v-2h3v-2H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v10h14V6H5zm3 8V9h2v5H8zm4 0V7h2v7h-2zm4 0v-3h2v3h-2z"/></svg>
