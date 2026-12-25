@@ -3522,9 +3522,10 @@ a.research-keyword:focus-visible {
         { text: '万事顺遂', en: 'May all go smoothly', mat: 'mat-emerald' },
         { text: '新年进步', en: 'Onward in the New Year', mat: 'mat-pearl' }
       ];
-      /* 摇树音效：纯 Web Audio 合成的一小段沙锤 + 雪橇铃，不需要音频文件。
+      /* 摇树音效：纯 Web Audio 合成的三连圣诞铃铛（jingle bells），不需要音频文件。
+         每一下由一组非谐泛音 + 微量失谐叠出小铜铃的金属亮泽；没有沙锤噪声。
          AudioContext 延迟到首次点击（用户手势）时再创建，避免浏览器自动播放限制。 */
-      var actx = null, noiseBuf = null;
+      var actx = null;
       function audio() {
         var AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
@@ -3537,41 +3538,29 @@ a.research-keyword:focus-visible {
       function shakeSound() {
         var ctx = audio(); if (!ctx) return;
         var t0 = ctx.currentTime + 0.02;
-        var out = ctx.createGain(); out.gain.value = 0.7; out.connect(ctx.destination);
-        if (!noiseBuf) {
-          var len = Math.max(1, Math.floor(ctx.sampleRate * 0.4));
-          noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
-          var d = noiseBuf.getChannelData(0);
-          for (var k = 0; k < len; k++) d[k] = Math.random() * 2 - 1;
-        }
-        /* 沙锤：三下由强到弱的快速摇动（带通白噪 + 很短包络） */
-        [0, 0.1, 0.21].forEach(function (dt, idx) {
-          var src = ctx.createBufferSource(); src.buffer = noiseBuf;
-          var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3000;
-          var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
-          bp.frequency.value = 5000 + idx * 900;
-          var g = ctx.createGain();
-          var t = t0 + dt, peak = 0.34 - idx * 0.06;
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.exponentialRampToValueAtTime(peak, t + 0.012);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.115);
-          src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(out);
-          src.start(t); src.stop(t + 0.14);
-        });
-        /* 雪橇铃：C6-E6-G6 三连轻响，每下用 5 个非谐泛音叠出金属铃的亮泽 */
-        [[1046.5, 0, 0.1], [1318.5, 0.105, 0.095], [1568, 0.21, 0.105]].forEach(function (note) {
-          [1, 2.01, 2.76, 3.9, 5.18].forEach(function (ratio, pi) {
-            var f = note[0] * ratio * (1 + (Math.random() - 0.5) * 0.006);
-            if (f > ctx.sampleRate * 0.45) return;
-            var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
-            var g = ctx.createGain();
-            var t = t0 + note[1], dec = 0.4 / (1 + pi * 0.75);
-            var peak = note[2] * (0.6 / (1 + pi * 1.1));
-            g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(peak, t + 0.005);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
-            o.connect(g); g.connect(out);
-            o.start(t); o.stop(t + dec + 0.03);
+        var out = ctx.createGain(); out.gain.value = 0.62; out.connect(ctx.destination);
+        /* 三连铃：C6-E6-G6，由低到高像轻轻晃动一串小铃铛 */
+        var notes = [[1046.5, 0, 0.24], [1318.5, 0.115, 0.22], [1568, 0.23, 0.24]];
+        var partials = [
+          [0.5, 0.16], [1, 1.0], [2.01, 0.62], [2.76, 0.48],
+          [3.9, 0.34], [5.18, 0.22], [6.72, 0.13]
+        ];
+        notes.forEach(function (note) {
+          partials.forEach(function (p, pi) {
+            /* 每个泛音叠两路轻微失谐的正弦，制造铃铛的拍频光泽 */
+            [-0.0022, 0.0022].forEach(function (cents) {
+              var f = note[0] * p[0] * (1 + cents + (Math.random() - 0.5) * 0.002);
+              if (f > ctx.sampleRate * 0.45) return;
+              var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+              var g = ctx.createGain();
+              var t = t0 + note[1], dec = 0.72 / (1 + pi * 0.42);
+              var peak = note[2] * p[1] * 0.5;
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.exponentialRampToValueAtTime(peak, t + 0.004);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+              o.connect(g); g.connect(out);
+              o.start(t); o.stop(t + dec + 0.03);
+            });
           });
         });
         setTimeout(function () { try { out.disconnect(); } catch (e) {} }, 1300);
@@ -3588,10 +3577,6 @@ a.research-keyword:focus-visible {
         plaque.classList.remove('flip'); void plaque.offsetWidth; plaque.classList.add('flip');
         card.classList.remove('shaking'); void card.offsetWidth; card.classList.add('shaking');
         shakeSound();
-        if (typeof window.spawnXmas === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          var r = btn.getBoundingClientRect();
-          window.spawnXmas(r.left + r.width / 2, r.top + 34);
-        }
         try { localStorage.setItem('xm-tree-wish', String(i)); } catch (e) {}
       }
       btn.addEventListener('click', pick);
