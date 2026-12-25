@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>统一的伪造图像检测 · 37 页讲座预览 | 周吉喆</title>
+<meta name="description" content="《统一的伪造图像检测 / Unified Fake Image Detection》37 页讲座幻灯片网页预览：37 张整页页面图逐页排列，可切换内嵌 PDF 预览，附速览版与原版 PDF 下载。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://countapi.mileshilliard.com; frame-src 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<link rel="canonical" href="https://knightzjz.github.io/slides/unified-fid.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="统一的伪造图像检测 · 37 页讲座预览">
+<meta property="og:description" content="37 页讲座幻灯片整页图逐页预览，可切换内嵌 PDF 预览，附速览版与原版 PDF 下载。">
+<meta property="og:url" content="https://knightzjz.github.io/slides/unified-fid.html">
+<meta property="og:image" content="https://knightzjz.github.io/downloads/unified-fake-image-detection-cover.jpg">
+<meta property="og:image:alt" content="《统一的伪造图像检测》讲座封面：Unified Fake Image Detection">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="统一的伪造图像检测 · 37 页讲座预览">
+<meta name="twitter:description" content="37 页讲座幻灯片整页图逐页预览，可切换内嵌 PDF 预览，附速览版与原版 PDF 下载。">
+<meta name="twitter:image" content="https://knightzjz.github.io/downloads/unified-fake-image-detection-cover.jpg">
+<meta name="author" content="Ji-Zhe Zhou (周吉喆)">
+<link rel="alternate" type="application/pdf" href="https://knightzjz.github.io/downloads/unified-fake-image-detection-lite.pdf" title="统一的伪造图像检测（速览版 PDF，37 页，约 2.7 MB）">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/images/avatar-180w.webp" type="image/webp" sizes="180x180">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "PresentationDigitalDocument", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://knightzjz.github.io/slides/unified-fid.html"}, "name": "统一的伪造图像检测 / Unified Fake Image Detection — 讲座速览（37 页页面图预览）", "headline": "统一的伪造图像检测 / Unified Fake Image Detection", "description": "《统一的伪造图像检测 / Unified Fake Image Detection》37 页讲座幻灯片网页预览：37 张整页页面图逐页排列，可切换内嵌 PDF 预览，附速览版与原版 PDF 下载。", "url": "https://knightzjz.github.io/slides/unified-fid.html", "image": "https://knightzjz.github.io/downloads/unified-fake-image-detection-cover.jpg", "datePublished": "2026-12-23T19:05:02+08:00", "dateModified": "2026-12-24T13:24:17+08:00", "inLanguage": "zh-CN", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ji-Zhe Zhou (周吉喆)"}, "publisher": {"@type": "Person", "name": "Ji-Zhe Zhou (周吉喆)", "url": "https://knightzjz.github.io/"}, "keywords": "统一伪造图像检测, Unified Fake Image Detection, Unified FID, 图像鉴伪, 伪造图像检测, AIGC 检测, Deepfake 检测, 图像篡改检测, 文档篡改检测, ForensicHub, SICA, DeFakerOne2", "encoding": [{"@type": "MediaObject", "name": "统一的伪造图像检测（速览版 PDF）", "description": "37 页，逐页整页图 + 不可见文字层，约 2.7 MB，加载更快。", "encodingFormat": "application/pdf", "uploadDate": "2026-12-24T00:03:45+08:00", "contentUrl": "https://knightzjz.github.io/downloads/unified-fake-image-detection-lite.pdf", "contentSize": 2861989}, {"@type": "MediaObject", "name": "统一的伪造图像检测（原版 PDF）", "description": "37 页幻灯片完整版 PDF，含完整文字层、25 条书签与 146 个链接。", "encodingFormat": "application/pdf", "contentUrl": "https://knightzjz.github.io/downloads/unified-fake-image-detection.pdf"}]}
+</script>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#262218; --ink-2:#5b5445; --ink-3:#7a7263;
+  --line:#e7e1d4; --line-2:#d9d2c2; --accent:#1d4ed8; --accent-2:#0f766e;
+  --shadow:0 10px 30px rgba(40,32,20,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+[hidden]{display:none !important}
+.topbar{border-bottom:1px solid var(--line);background:rgba(251,250,247,.94)}
+.topbar .in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:flex-start}
+/* 返回按钮：与博客页同款胶囊样式，顶部与底部各一 */
+.back-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 28px;
+  border:1px solid var(--line-2);border-radius:999px;font-size:14px;color:var(--ink-2);
+  text-decoration:none;letter-spacing:.1em;background:var(--panel);
+  transition:border-color .22s,color .22s,background .22s}
+.back-btn:hover{text-decoration:none;border-color:var(--accent);color:var(--accent);background:#f2f6fd}
+.back-btn .arr{font-family:Georgia,serif;font-size:15px;display:inline-block;transition:transform .2s}
+.back-btn:hover .arr{transform:translateX(-3px)}
+.back-end{display:flex;justify-content:center;margin:52px 0 0}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 72px}
+/* 视图切换 */
+.viewbar{display:flex;gap:8px;align-items:center;margin:0 0 16px}
+.viewbar button{font:inherit;font-size:.86rem;padding:6px 16px;border-radius:999px;border:1px solid var(--line-2);
+  background:#fff;color:var(--ink-2);cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.viewbar button:hover{border-color:var(--accent);color:var(--accent)}
+.viewbar button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.pdf-frame{display:block;width:100%;height:min(84vh,1000px);border:1px solid var(--line);border-radius:12px;
+  box-shadow:var(--shadow);background:#fff}
+.pages{display:flex;flex-direction:column;gap:20px;margin:0}
+.rpage{margin:0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow);background:#fff;scroll-margin-top:16px}
+.rpage a{display:block;line-height:0}
+.rpage img{display:block;width:100%;height:auto}
+.rpage figcaption{position:absolute;right:12px;bottom:12px;padding:2px 10px;border-radius:999px;
+  background:rgba(28,25,18,.72);color:#fff;font-size:.74rem;line-height:1.7;letter-spacing:.04em;
+  pointer-events:none;font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  main{padding:20px 12px 56px}
+  .pdf-frame{height:70vh}
+  .pages{gap:14px}
+  .rpage{border-radius:10px}
+  .rpage figcaption{right:8px;bottom:8px;font-size:.68rem;padding:1px 8px}
+  .back-btn{padding:9px 20px;font-size:13px}
+}
+@media print{
+  .topbar,.viewbar,.back-end{display:none}
+  body{background:#fff}
+  .rpage{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="in">
+    <a class="back-btn" href="/slides/"><span class="arr">←</span>返回讲座列表</a>
+  </div>
+</header>
+<main>
+<article>
+<div class="viewbar">
+  <button type="button" class="active" data-view="pages">整页图</button>
+  <button type="button" data-view="pdf">PDF 预览</button>
+</div>
+
+<div class="pages" id="pages-view" aria-label="讲座全部 37 页页面图">
+<figure class="rpage" id="p1">
+  <a href="/downloads/unified-fid-pages/p01.jpg" target="_blank" rel="noopener" aria-label="第 1 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p01.jpg" width="1681" height="945" loading="eager" fetchpriority="high" decoding="async" alt="《统一的伪造图像检测》第 1 页（共 37 页）：统一的伪造图像检测">
+  </a>
+  <figcaption>1 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p2">
+  <a href="/downloads/unified-fid-pages/p02.jpg" target="_blank" rel="noopener" aria-label="第 2 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p02.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 2 页（共 37 页）：图像鉴伪的性能鸿沟">
+  </a>
+  <figcaption>2 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p3">
+  <a href="/downloads/unified-fid-pages/p03.jpg" target="_blank" rel="noopener" aria-label="第 3 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p03.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 3 页（共 37 页）：图像鉴伪的性能鸿沟">
+  </a>
+  <figcaption>3 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p4">
+  <a href="/downloads/unified-fid-pages/p04.jpg" target="_blank" rel="noopener" aria-label="第 4 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p04.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 4 页（共 37 页）：图像鉴伪领域的研究现状">
+  </a>
+  <figcaption>4 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p5">
+  <a href="/downloads/unified-fid-pages/p05.jpg" target="_blank" rel="noopener" aria-label="第 5 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p05.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 5 页（共 37 页）：图像鉴伪论文年均净增 30.25 篇，接近 2021 年全年发文量">
+  </a>
+  <figcaption>5 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p6">
+  <a href="/downloads/unified-fid-pages/p06.jpg" target="_blank" rel="noopener" aria-label="第 6 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p06.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 6 页（共 37 页）：四类检测器在各自基准上的代表性指标均达到 99%">
+  </a>
+  <figcaption>6 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p7">
+  <a href="/downloads/unified-fid-pages/p07.jpg" target="_blank" rel="noopener" aria-label="第 7 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p07.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 7 页（共 37 页）：中美鉴伪产品能识别哪些伪造手法？">
+  </a>
+  <figcaption>7 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p8">
+  <a href="/downloads/unified-fid-pages/p08.jpg" target="_blank" rel="noopener" aria-label="第 8 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p08.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 8 页（共 37 页）：从基准测试到真实场景，性能鸿沟在哪里？">
+  </a>
+  <figcaption>8 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p9">
+  <a href="/downloads/unified-fid-pages/p09.jpg" target="_blank" rel="noopener" aria-label="第 9 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p09.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 9 页（共 37 页）：这个性能鸿沟通常被归因于“泛化能力”不足">
+  </a>
+  <figcaption>9 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p10">
+  <a href="/downloads/unified-fid-pages/p10.jpg" target="_blank" rel="noopener" aria-label="第 10 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p10.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 10 页（共 37 页）：泛化能力增强了，性能鸿沟为什么还在？">
+  </a>
+  <figcaption>10 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p11">
+  <a href="/downloads/unified-fid-pages/p11.jpg" target="_blank" rel="noopener" aria-label="第 11 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p11.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 11 页（共 37 页）：统一图像伪造检测的需求与定义">
+  </a>
+  <figcaption>11 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p12">
+  <a href="/downloads/unified-fid-pages/p12.jpg" target="_blank" rel="noopener" aria-label="第 12 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p12.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 12 页（共 37 页）：现有任务严格按伪造手法划分，检测范围狭隘、不互通">
+  </a>
+  <figcaption>12 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p13">
+  <a href="/downloads/unified-fid-pages/p13.jpg" target="_blank" rel="noopener" aria-label="第 13 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p13.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 13 页（共 37 页）：单纯提升任务泛化性不解决检测范围问题">
+  </a>
+  <figcaption>13 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p14">
+  <a href="/downloads/unified-fid-pages/p14.jpg" target="_blank" rel="noopener" aria-label="第 14 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p14.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 14 页（共 37 页）：鉴伪必须先预判手法，但在实际场景中不现实">
+  </a>
+  <figcaption>14 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p15">
+  <a href="/downloads/unified-fid-pages/p15.jpg" target="_blank" rel="noopener" aria-label="第 15 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p15.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 15 页（共 37 页）：不只是泛化问题，关键还在任务定义">
+  </a>
+  <figcaption>15 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p16">
+  <a href="/downloads/unified-fid-pages/p16.jpg" target="_blank" rel="noopener" aria-label="第 16 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p16.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 16 页（共 37 页）：统一伪造图像检测（Unified FID ）的定义">
+  </a>
+  <figcaption>16 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p17">
+  <a href="/downloads/unified-fid-pages/p17.jpg" target="_blank" rel="noopener" aria-label="第 17 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p17.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 17 页（共 37 页）：科学问题与技术方案">
+  </a>
+  <figcaption>17 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p18">
+  <a href="/downloads/unified-fid-pages/p18.jpg" target="_blank" rel="noopener" aria-label="第 18 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p18.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 18 页（共 37 页）：猜想：把各任务的数据合起来训练就行了吗？">
+  </a>
+  <figcaption>18 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p19">
+  <a href="/downloads/unified-fid-pages/p19.jpg" target="_blank" rel="noopener" aria-label="第 19 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p19.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 19 页（共 37 页）：四个域之间难以简单统一训测">
+  </a>
+  <figcaption>19 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p20">
+  <a href="/downloads/unified-fid-pages/p20.jpg" target="_blank" rel="noopener" aria-label="第 20 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p20.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 20 页（共 37 页）：ForensicHub 的设计框架">
+  </a>
+  <figcaption>20 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p21">
+  <a href="/downloads/unified-fid-pages/p21.jpg" target="_blank" rel="noopener" aria-label="第 21 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p21.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 21 页（共 37 页）：ForensicHub ：首次统一四个任务的模型训练和评测">
+  </a>
+  <figcaption>21 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p22">
+  <a href="/downloads/unified-fid-pages/p22.jpg" target="_blank" rel="noopener" aria-label="第 22 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p22.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 22 页（共 37 页）：全参数微调中的领域负迁移">
+  </a>
+  <figcaption>22 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p23">
+  <a href="/downloads/unified-fid-pages/p23.jpg" target="_blank" rel="noopener" aria-label="第 23 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p23.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 23 页（共 37 页）：为什么加入更多训练数据，性能反而下降？">
+  </a>
+  <figcaption>23 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p24">
+  <a href="/downloads/unified-fid-pages/p24.jpg" target="_blank" rel="noopener" aria-label="第 24 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p24.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 24 页（共 37 页）：Artifacts 的表征坍塌">
+  </a>
+  <figcaption>24 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p25">
+  <a href="/downloads/unified-fid-pages/p25.jpg" target="_blank" rel="noopener" aria-label="第 25 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p25.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 25 页（共 37 页）：表征坍塌的溯因：①训练过程中的梯度冲突（优化）">
+  </a>
+  <figcaption>25 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p26">
+  <a href="/downloads/unified-fid-pages/p26.jpg" target="_blank" rel="noopener" aria-label="第 26 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p26.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 26 页（共 37 页）：表征坍塌的溯因：② 不同域的专家激活偏好（表征）">
+  </a>
+  <figcaption>26 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p27">
+  <a href="/downloads/unified-fid-pages/p27.jpg" target="_blank" rel="noopener" aria-label="第 27 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p27.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 27 页（共 37 页）：表征坍塌的溯因：② 专家分化与跨域共享并存（表征）">
+  </a>
+  <figcaption>27 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p28">
+  <a href="/downloads/unified-fid-pages/p28.jpg" target="_blank" rel="noopener" aria-label="第 28 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p28.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 28 页（共 37 页）：表征坍塌的溯因：③各域的 artifacts 几乎不能互相迁移（任务）">
+  </a>
+  <figcaption>28 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p29">
+  <a href="/downloads/unified-fid-pages/p29.jpg" target="_blank" rel="noopener" aria-label="第 29 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p29.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 29 页（共 37 页）：伪造痕迹的跨域异构性与表征坍塌">
+  </a>
+  <figcaption>29 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p30">
+  <a href="/downloads/unified-fid-pages/p30.jpg" target="_blank" rel="noopener" aria-label="第 30 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p30.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 30 页（共 37 页）：统一伪造图像检测任务中的核心科学问题是：">
+  </a>
+  <figcaption>30 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p31">
+  <a href="/downloads/unified-fid-pages/p31.jpg" target="_blank" rel="noopener" aria-label="第 31 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p31.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 31 页（共 37 页）：SICA 用语义先验和低秩更新重建特征空间">
+  </a>
+  <figcaption>31 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p32">
+  <a href="/downloads/unified-fid-pages/p32.jpg" target="_blank" rel="noopener" aria-label="第 32 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p32.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 32 页（共 37 页）：SICA 四域宏平均准确率达 85.4% ，三个领域排名第一">
+  </a>
+  <figcaption>32 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p33">
+  <a href="/downloads/unified-fid-pages/p33.jpg" target="_blank" rel="noopener" aria-label="第 33 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p33.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 33 页（共 37 页）：DeFakerOne2 通过三阶段潮汐训练适配不同难度的样本">
+  </a>
+  <figcaption>33 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p34">
+  <a href="/downloads/unified-fid-pages/p34.jpg" target="_blank" rel="noopener" aria-label="第 34 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p34.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 34 页（共 37 页）：DeFakerOne2 在八项评测中全部领先">
+  </a>
+  <figcaption>34 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p35">
+  <a href="/downloads/unified-fid-pages/p35.jpg" target="_blank" rel="noopener" aria-label="第 35 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p35.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 35 页（共 37 页）：统一图像伪造检测的研究展望">
+  </a>
+  <figcaption>35 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p36">
+  <a href="/downloads/unified-fid-pages/p36.jpg" target="_blank" rel="noopener" aria-label="第 36 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p36.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 36 页（共 37 页）：研究展望  |  不同的伪造痕迹如何在一个模型里共存？">
+  </a>
+  <figcaption>36 / 37</figcaption>
+</figure>
+<figure class="rpage" id="p37">
+  <a href="/downloads/unified-fid-pages/p37.jpg" target="_blank" rel="noopener" aria-label="第 37 页，共 37 页，点击查看原图">
+    <img src="/downloads/unified-fid-pages/p37.jpg" width="1681" height="945" loading="lazy" decoding="async" alt="《统一的伪造图像检测》第 37 页（共 37 页）：统一伪造图像检测">
+  </a>
+  <figcaption>37 / 37</figcaption>
+</figure>
+</div>
+
+<iframe class="pdf-frame" id="pdf-view" src="/downloads/unified-fake-image-detection-lite.pdf" title="统一的伪造图像检测 / Unified Fake Image Detection（37 页）" loading="lazy" hidden></iframe>
+
+<div class="back-end"><a class="back-btn" href="/slides/"><span class="arr">←</span>返回讲座列表</a></div>
+</article>
+</main>
+<script>
+(function(){
+  /* 讲座幻灯片 PDF 下载计数：与中文博文的下载按钮共用同一个 countapi key，两处下载合并累计。
+     仅记录下载（带 data-dl-pdf 的按钮），不拦截下载本身。 */
+  var KEY = 'knightzjz-report-unified-fid-downloads-v3';
+  var BASE = 13;
+  var CACHE_KEY = 'report_dl_count_cache_v3';
+  var API = 'https://countapi.mileshilliard.com/api/v1/';
+  var links = document.querySelectorAll('a[data-dl-pdf]');
+  if (!links.length) return;
+  function record() {
+    fetch(API + 'hit/' + KEY, { keepalive: true })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.value !== undefined && j.value !== null && Number.isFinite(Number(j.value))) {
+          var shown = Number(j.value) + BASE;
+          var prev = NaN;
+          try { prev = Number(localStorage.getItem(CACHE_KEY)); } catch (_) {}
+          if (!Number.isFinite(prev) || shown > prev) {
+            try { localStorage.setItem(CACHE_KEY, String(shown)); } catch (_) {}
+          }
+        }
+      })
+      .catch(function () { /* silent: never block the download */ });
+  }
+  Array.prototype.forEach.call(links, function (a) {
+    a.addEventListener('click', record);
+    a.addEventListener('auxclick', function (e) { if (e.button === 1) record(); });
+  });
+})();
+</script>
+<script>
+(function(){
+  var btns = document.querySelectorAll('.viewbar button');
+  var pdf = document.getElementById('pdf-view');
+  var pages = document.getElementById('pages-view');
+  function show(view){
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-view') === view);
+    pdf.hidden = view !== 'pdf';
+    pages.hidden = view !== 'pages';
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function(){ show(this.getAttribute('data-view')); });
+  }
+  if (location.hash === '#pdf') show('pdf');
+})();
+</script>
+</body>
+</html>

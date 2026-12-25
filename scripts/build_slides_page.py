@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
-"""Build the two-level report section from manifests.
+"""Build the two-level slides section from manifests.
 
-  report/index.html          list of all reports (one card per report: cover + title + downloads)
-  report/<slug>.html         detail page: PDF embedded by default, toggle to full-page JPEGs
+  slides/index.html          list of all slide decks (one card per deck: cover + title + downloads)
+  slides/<slug>.html         detail page: full-page JPEGs by default, toggle to embedded PDF
 
 Usage:
 
-    python3 scripts/build_report_page.py scripts/reports/<slug>.json [--force-pages]
-    python3 scripts/build_report_page.py scripts/reports/<slug>.json --no-render
-    python3 scripts/build_report_page.py --index-only
+    python3 scripts/build_slides_page.py scripts/slides/<slug>.json [--force-pages]
+    python3 scripts/build_slides_page.py scripts/slides/<slug>.json --no-render
+    python3 scripts/build_slides_page.py --index-only
 
 Outputs:
 
-    report/index.html                       the report list (from scripts/report_index_template.html)
-    report/<slug>.html                      the detail page (from scripts/report_template.html)
+    slides/index.html                       the slides list (from scripts/slides_index_template.html)
+    slides/<slug>.html                      the detail page (from scripts/slides_template.html)
     downloads/<slug>-pages/p01.jpg ...      page images for the "整页图" view (pymupdf)
 
 Manual follow-ups that stay outside this script (see scripts/update_modified_dates.py):
-  * add ``("report/<slug>.html", "report/<slug>.html")`` to ``PAGES`` there
+  * add ``("slides/<slug>.html", "slides/<slug>.html")`` to ``PAGES`` there
   * add the pages to ``sitemap.xml`` and ``.github/workflows/update-modified-dates.yml``
   * link it from the homepage News list and ``llms.txt``
 
-Manifest fields (see scripts/reports/unified-fid.json for a filled-in example):
+Manifest fields (see scripts/slides/unified-fid.json for a filled-in example):
   slug, title, subtitle, byline, lang, locale, page_title, description,
   og_title, og_description, og_image, og_image_alt, keywords, datePublished, author, publisher,
   cover {src, width, height, alt}, source_pdf, pdf_preview, pdf_title,
@@ -50,8 +50,8 @@ except ImportError:  # older PyMuPDF exposes the same API as fitz
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://knightzjz.github.io"
-TEMPLATE = os.path.join(ROOT, "scripts", "report_template.html")
-INDEX_TEMPLATE = os.path.join(ROOT, "scripts", "report_index_template.html")
+TEMPLATE = os.path.join(ROOT, "scripts", "slides_template.html")
+INDEX_TEMPLATE = os.path.join(ROOT, "scripts", "slides_index_template.html")
 
 COUNTER_JS = """<script>
 (function(){
@@ -183,20 +183,20 @@ def counter_script(m):
     return Template(COUNTER_JS).safe_substitute(
         key=counter["key"], base=counter.get("base", 0), cache=counter["cache"],
         api=counter.get("api", "https://countapi.mileshilliard.com/api/v1/"),
-        comment=counter.get("comment", "报告 PDF 下载计数：全站同一份报告的各下载入口共用一个 countapi key。"),
+        comment=counter.get("comment", "讲座幻灯片 PDF 下载计数：全站同一份幻灯片的各下载入口共用一个 countapi key。"),
     )
 
 
 def build_index():
-    """Build report/index.html from every manifest in scripts/reports/*.json."""
+    """Build slides/index.html from every manifest in scripts/slides/*.json."""
     manifests = []
-    for path in sorted(glob.glob(os.path.join(ROOT, "scripts", "reports", "*.json"))):
+    for path in sorted(glob.glob(os.path.join(ROOT, "scripts", "slides", "*.json"))):
         with open(path, encoding="utf-8") as fh:
             manifests.append(json.load(fh))
     cards = []
     for m in manifests:
         buttons, _ = download_buttons(m, "index")
-        href = f"/report/{m['slug']}.html"
+        href = f"/slides/{m['slug']}.html"
         cards.append(
             f'<article class="rcard">\n'
             f'  <a class="cover" href="{href}">\n'
@@ -214,22 +214,22 @@ def build_index():
     tpl = Template(open(INDEX_TEMPLATE, encoding="utf-8").read())
     page = tpl.safe_substitute(
         lang="zh-CN",
-        page_title="报告 / Reports | 周吉喆",
-        description="周吉喆（Ji-Zhe Zhou）的报告幻灯片列表，含统一的伪造图像检测（Unified Fake Image Detection）等报告。",
-        canonical=f"{SITE}/report/",
-        og_title="报告 / Reports | 周吉喆",
-        og_description="周吉喆（Ji-Zhe Zhou）的报告幻灯片列表。",
+        page_title="讲座 / Slides | 周吉喆",
+        description="周吉喆（Ji-Zhe Zhou）的讲座幻灯片列表，含统一的伪造图像检测（Unified Fake Image Detection）等讲座幻灯片。",
+        canonical=f"{SITE}/slides/",
+        og_title="讲座 / Slides | 周吉喆",
+        og_description="周吉喆（Ji-Zhe Zhou）的讲座幻灯片列表。",
         og_image=manifests[0]["og_image"] if manifests else "",
         og_image_alt=manifests[0].get("og_image_alt", "") if manifests else "",
         og_locale="zh_CN",
         cards="\n".join(cards),
         counter_script=counter_script(manifests[0]) if manifests else "",
     )
-    out = os.path.join(ROOT, "report", "index.html")
+    out = os.path.join(ROOT, "slides", "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(page)
-    print(f"built report/index.html  ({len(manifests)} reports, {os.path.getsize(out) / 1024:.1f} KB)")
+    print(f"built slides/index.html  ({len(manifests)} decks, {os.path.getsize(out) / 1024:.1f} KB)")
     return out
 
 
@@ -267,12 +267,12 @@ def build(manifest_path, force_pages=False, no_render=False):
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec="seconds")
     ld = {
         "@context": "https://schema.org",
-        "@type": "Report",
-        "mainEntityOfPage": {"@type": "WebPage", "@id": f"{SITE}/report/{slug}.html"},
-        "name": m.get("ld_name", f"{m['title']} / {m['subtitle']} — 报告速览（{count} 页页面图预览）"),
+        "@type": "PresentationDigitalDocument",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": f"{SITE}/slides/{slug}.html"},
+        "name": m.get("ld_name", f"{m['title']} / {m['subtitle']} — 讲座速览（{count} 页页面图预览）"),
         "headline": m.get("ld_headline", f"{m['title']} / {m['subtitle']}"),
         "description": m["description"],
-        "url": f"{SITE}/report/{slug}.html",
+        "url": f"{SITE}/slides/{slug}.html",
         "image": m["og_image"],
         "datePublished": m.get("datePublished", now),
         "dateModified": m.get("dateModified", now),
@@ -293,7 +293,7 @@ def build(manifest_path, force_pages=False, no_render=False):
         lang=e(m.get("lang", "zh-CN")),
         page_title=e(m["page_title"]),
         description=e(m["description"]),
-        canonical=f"{SITE}/report/{slug}.html",
+        canonical=f"{SITE}/slides/{slug}.html",
         og_title=e(m["og_title"]),
         og_description=e(m["og_description"]),
         og_image=e(m["og_image"]),
@@ -311,16 +311,16 @@ def build(manifest_path, force_pages=False, no_render=False):
         actions=buttons,
         pdf_src=e(pdf_src),
         pdf_title=e(m.get("pdf_title", m["title"])),
-        pages_label=e(m.get("pages_label", f"报告全部 {count} 页页面图")),
+        pages_label=e(m.get("pages_label", f"讲座全部 {count} 页页面图")),
         gallery=gallery,
         footer=m["footer"],
         counter_script=counter_script(m),
     )
-    out = os.path.join(ROOT, "report", f"{slug}.html")
+    out = os.path.join(ROOT, "slides", f"{slug}.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(page)
-    print(f"built report/{slug}.html  ({count} pages → {pages_dir_rel}, "
+    print(f"built slides/{slug}.html  ({count} pages → {pages_dir_rel}, "
           f"{os.path.getsize(out) / 1024:.1f} KB html, PDF {pdf_src})")
     build_index()
     return out
@@ -328,10 +328,10 @@ def build(manifest_path, force_pages=False, no_render=False):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("manifest", nargs="?", help="path to scripts/reports/<slug>.json")
+    ap.add_argument("manifest", nargs="?", help="path to scripts/slides/<slug>.json")
     ap.add_argument("--force-pages", action="store_true", help="re-render page JPEGs even if they exist")
     ap.add_argument("--no-render", action="store_true", help="reuse existing page JPEGs (no pymupdf needed)")
-    ap.add_argument("--index-only", action="store_true", help="only rebuild report/index.html")
+    ap.add_argument("--index-only", action="store_true", help="only rebuild slides/index.html")
     args = ap.parse_args()
     if args.index_only:
         build_index()

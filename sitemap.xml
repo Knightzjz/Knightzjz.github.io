@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://knightzjz.github.io/</loc>
-    <lastmod>2026-12-25T12:34:36+08:00</lastmod>
+    <lastmod>2026-12-25T12:42:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -32,14 +32,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://knightzjz.github.io/blog/unified-fid.html"/>
   </url>
   <url>
-    <loc>https://knightzjz.github.io/report/</loc>
-    <lastmod>2026-12-24T22:40:00+08:00</lastmod>
+    <loc>https://knightzjz.github.io/slides/</loc>
+    <lastmod>2026-12-25T12:42:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://knightzjz.github.io/report/unified-fid.html</loc>
-    <lastmod>2026-12-24T23:49:21+08:00</lastmod>
+    <loc>https://knightzjz.github.io/slides/unified-fid.html</loc>
+    <lastmod>2026-12-25T12:42:00+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

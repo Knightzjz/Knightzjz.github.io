@@ -7,14 +7,14 @@
 本文件是给 AI 检索与问答代理（LLM / Agent）的站点资源导览，所列链接均为公开可访问的规范 URL。
 所有页面与文件均允许抓取、索引与摘要引用（见 robots.txt）。面向人类读者的入口：https://knightzjz.github.io/
 
-## 报告幻灯片：统一的伪造图像检测 / Presentation PDF
+## 讲座幻灯片：统一的伪造图像检测 / Presentation PDF
 
-同一份 37 页（16:9）报告幻灯片的多种机器可读形态，内容一致，按用途取用。
+同一份 37 页（16:9）讲座幻灯片的多种机器可读形态，内容一致，按用途取用。
 ⚠️ PDF 是二进制文件，纯文本型 WebFetch / 抓取工具通常读不到内容；这类工具请优先抓取下面的 **纯文本版（TXT）**。
 
-- [报告总览 / Report index](https://knightzjz.github.io/report/)
-  text/html · 报告列表页，每张卡片对应一份报告（封面、标题、作者与下载入口）。
-- [统一伪造图像检测（报告详情页）](https://knightzjz.github.io/report/unified-fid.html)
+- [讲座总览 / Slides index](https://knightzjz.github.io/slides/)
+  text/html · 讲座列表页，每张卡片对应一份讲座幻灯片（封面、标题、作者与下载入口）。
+- [统一伪造图像检测（讲座详情页）](https://knightzjz.github.io/slides/unified-fid.html)
   text/html · 默认展示 37 页整页图（一页一张 JPEG，可点开看原图），可一键切换为内嵌 PDF 预览；附封面图与两个 PDF、TXT 下载按钮。需要机器可读的文字请改用下面的纯文本版（TXT）或带文字层的 PDF。
 - [统一伪造图像检测（原版 PDF）](https://knightzjz.github.io/downloads/unified-fake-image-detection.pdf)
   PDF · 37 页 · 10,077,266 字节（约 9.6 MB）· 完整文字层（可抽取约 10,000 字符）、25 条书签、146 个链接（内部跳转 124、外部 URL 22）。
@@ -44,5 +44,5 @@
 
 ## 引用 / Citation
 
-> 周吉喆（Ji-Zhe Zhou）. 统一的伪造图像检测 / Unified Fake Image Detection [报告]. 四川大学计算机学院, 2026-12-23.
+> 周吉喆（Ji-Zhe Zhou）. 统一的伪造图像检测 / Unified Fake Image Detection [讲座幻灯片]. 四川大学计算机学院, 2026-12-23.
 > https://knightzjz.github.io/downloads/unified-fake-image-detection.pdf

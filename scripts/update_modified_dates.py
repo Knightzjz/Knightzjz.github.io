@@ -20,7 +20,7 @@ a human can actually see, so 1 and 2 must never drift apart. That is also why
 the old JavaScript updater was deleted: it overwrote ``dateModified`` at
 render time with the deploy timestamp, which silently broke that agreement.
 
-Landing pages (``PAGES`` — the home page, the blog index and the report
+Landing pages (``PAGES`` — the home page, the blog index and the slides
 reading page) get machine-readable metadata only: their JSON-LD ``dateModified`` and their sitemap
 ``<lastmod>``. They deliberately carry NO visible updated date. Google never
 renders a date for a non-article page, so a visible line would have nothing
@@ -32,7 +32,7 @@ belonging to the Blog entity must stay the FIRST one in the file — ahead of
 anything inside the ``blogPost`` array. That is why those entries carry
 ``datePublished`` only.
 
-Downloadable assets (``ASSETS`` — the report PDFs under downloads/) carry no
+Downloadable assets (``ASSETS`` — the slides PDFs under downloads/) carry no
 metadata of their own, so only their sitemap ``<lastmod>`` is refreshed.
 
 Idempotent by construction: bot commits carry ``[skip ci]`` and are skipped
@@ -42,7 +42,7 @@ GitHub Action from re-triggering itself forever.
 
 Usage:
     python scripts/update_modified_dates.py            # rewrite files
-    DRY_RUN=1 python scripts/update_modified_dates.py  # report only
+    DRY_RUN=1 python scripts/update_modified_dates.py  # slides only
 """
 
 from __future__ import annotations
@@ -72,10 +72,10 @@ POSTS = [
 PAGES = [
     ("index.html", ""),
     ("blog/index.html", "blog/"),
-    ("report/unified-fid.html", "report/unified-fid.html"),
+    ("slides/unified-fid.html", "slides/unified-fid.html"),
 ]
 
-# Downloadable report assets (``ASSETS``). A PDF has no <head>, so the only
+# Downloadable slide assets (``ASSETS``). A PDF has no <head>, so the only
 # freshness signal a search engine gets for it is the sitemap ``<lastmod>`` —
 # it tracks the last real commit that touched the file, same as everything
 # else. The entry itself must already exist in sitemap.xml (seeded by hand
