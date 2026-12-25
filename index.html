@@ -3551,10 +3551,10 @@ a.research-keyword:focus-visible {
         { text: '万事顺遂', en: 'May all go smoothly', mat: 'mat-emerald' },
         { text: '新年进步', en: 'Onward in the New Year', mat: 'mat-pearl' }
       ];
-      /* 摇树音效：纯 Web Audio 合成的三连圣诞铃铛（jingle bells），不需要音频文件。
-         每一下由一组非谐泛音 + 微量失谐叠出小铜铃的金属亮泽；没有沙锤噪声。
+      /* 摇树音效：纯 Web Audio 合成的经典圣诞铃铛（三连小铃铛 C6-E6-G6），
+         下面垫一点很轻的沙锤噪声作辅助；不需要音频文件。
          AudioContext 延迟到首次点击（用户手势）时再创建，避免浏览器自动播放限制。 */
-      var actx = null;
+      var actx = null, noiseBuf = null;
       function audio() {
         var AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
@@ -3568,11 +3568,11 @@ a.research-keyword:focus-visible {
         var ctx = audio(); if (!ctx) return;
         var t0 = ctx.currentTime + 0.02;
         var out = ctx.createGain(); out.gain.value = 0.62; out.connect(ctx.destination);
-        /* 三连铃：C6-E6-G6，由低到高像轻轻晃动一串小铃铛 */
+        /* 铃铛：C6-E6-G6 由低到高，一组非谐泛音 + 微量失谐叠出经典小铜铃的亮泽 */
         var notes = [[1046.5, 0, 0.24], [1318.5, 0.115, 0.22], [1568, 0.23, 0.24]];
         var partials = [
-          [0.5, 0.16], [1, 1.0], [2.01, 0.62], [2.76, 0.48],
-          [3.9, 0.34], [5.18, 0.22], [6.72, 0.13]
+          [0.5, 0.14], [1, 1.0], [2.01, 0.68], [2.76, 0.56],
+          [3.9, 0.44], [5.18, 0.32], [6.72, 0.22]
         ];
         notes.forEach(function (note) {
           partials.forEach(function (p, pi) {
@@ -3591,6 +3591,26 @@ a.research-keyword:focus-visible {
               o.start(t); o.stop(t + dec + 0.03);
             });
           });
+        });
+        /* 辅助沙锤：每下铃后垫一点带通白噪“嚓”声，音量压到铃的约三分之一，只做点缀 */
+        if (!noiseBuf) {
+          var len = Math.max(1, Math.floor(ctx.sampleRate * 0.45));
+          noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+          var d = noiseBuf.getChannelData(0);
+          for (var k = 0; k < len; k++) d[k] = Math.random() * 2 - 1;
+        }
+        notes.forEach(function (note, idx) {
+          var src = ctx.createBufferSource(); src.buffer = noiseBuf;
+          var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3600;
+          var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+          bp.frequency.value = 6200 + idx * 350;
+          var ng = ctx.createGain();
+          var nt = t0 + note[1] + 0.004;
+          ng.gain.setValueAtTime(0.0001, nt);
+          ng.gain.exponentialRampToValueAtTime(0.115 - idx * 0.012, nt + 0.008);
+          ng.gain.exponentialRampToValueAtTime(0.0001, nt + 0.085);
+          src.connect(hp); hp.connect(bp); bp.connect(ng); ng.connect(out);
+          src.start(nt, Math.random() * 0.2); src.stop(nt + 0.11);
         });
         setTimeout(function () { try { out.disconnect(); } catch (e) {} }, 1300);
       }
