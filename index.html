@@ -381,9 +381,9 @@ body {
   .news-thumb-img { width: 84px; height: 47px; }
 }
 .btn svg { width: 13px; height: 13px; }
-/* Scholar 引文数字：JS 照常抓取并写入 #citation-count，只是默认不显示（防止撑宽按钮挤到圣诞树）；
-   想把数字加回来：删掉下面这一行即可。 */
+/* Scholar 引文数字：JS 照常抓取并写入 #citation-count；PC 端不显示（防止撑宽按钮挤到圣诞树），移动端 ≤768px 保留显示 */
 .btn.scholar #citation-count { display: none; }
+@media (max-width: 768px) { .btn.scholar #citation-count { display: inline; } }
 :where(a, button, input, select, textarea):focus-visible {
   outline: 2px solid var(--primary); outline-offset: 2px;
 }
