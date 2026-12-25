@@ -3607,7 +3607,7 @@ a.research-keyword:focus-visible {
           var ng = ctx.createGain();
           var nt = t0 + note[1] + 0.004;
           ng.gain.setValueAtTime(0.0001, nt);
-          ng.gain.exponentialRampToValueAtTime(0.115 - idx * 0.012, nt + 0.008);
+          ng.gain.exponentialRampToValueAtTime(0.52 - idx * 0.052, nt + 0.008);
           ng.gain.exponentialRampToValueAtTime(0.0001, nt + 0.085);
           src.connect(hp); hp.connect(bp); bp.connect(ng); ng.connect(out);
           src.start(nt, Math.random() * 0.2); src.stop(nt + 0.11);
