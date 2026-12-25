@@ -1405,7 +1405,7 @@ a.research-keyword:focus-visible {
   100% { opacity: 1; transform: rotateY(0) scale(1); }
 }
 @keyframes xm-plaque-shine { 0% { opacity: 0; background-position: 150% 0; } 18% { opacity: 1; } 100% { opacity: 0; background-position: -60% 0; } }
-.xm-plaque-inner { position: relative; z-index: 1; padding: 10px 12px 6px; border-radius: 4px; }
+.xm-plaque-inner { position: relative; z-index: 1; padding: 9px 12px 9px; border-radius: 4px; }
 .xm-wish-crest { display: block; font-size: 11px; line-height: 1; margin-bottom: 4px; }
 .xm-wish-tag { display: block; font-family: Georgia, "Times New Roman", serif;
   font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em; line-height: 1.4; }
@@ -1413,9 +1413,6 @@ a.research-keyword:focus-visible {
   font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: 0.16em; }
 .xm-wish-en { margin: 2px 0 0; font-family: Georgia, "Times New Roman", serif; font-style: italic;
   font-size: 9.5px; line-height: 1.35; letter-spacing: 0.03em; opacity: 0.82; }
-.xm-wish-foot { display: flex; align-items: center; justify-content: center; gap: 8px;
-  margin-top: 5px; padding-top: 4px; font-size: 9px; letter-spacing: 0.08em; }
-.xm-wish-next { font-style: italic; }
 .xm-wish-close { position: absolute; top: -9px; right: -9px; width: 20px; height: 20px; border-radius: 50%;
   font-size: 13px; line-height: 16px; cursor: pointer; padding: 0; box-shadow: 0 2px 6px rgba(70, 35, 10, 0.3); }
 
@@ -1433,11 +1430,10 @@ a.research-keyword:focus-visible {
 .xm-wish.mat-gold .xm-plaque::before { border-color: rgba(105, 65, 15, 0.42); }
 .xm-wish.mat-gold .xm-plaque-inner { background: linear-gradient(158deg, rgba(255, 251, 236, 0.94), rgba(250, 239, 211, 0.88)); border: 1px solid rgba(138, 91, 27, 0.28); }
 .xm-wish.mat-gold .xm-wish-crest { color: #a97628; }
-.xm-wish.mat-gold .xm-wish-tag, .xm-wish.mat-gold .xm-wish-foot { color: #8a5b1b; }
+.xm-wish.mat-gold .xm-wish-tag { color: #8a5b1b; }
 .xm-wish.mat-gold .xm-wish-tag { color: #7f1d1d; }
 .xm-wish.mat-gold .xm-wish-text { color: #4f2517; }
 .xm-wish.mat-gold .xm-wish-en { color: #8a5b1b; }
-.xm-wish.mat-gold .xm-wish-foot { border-top: 1px solid rgba(138, 91, 27, 0.28); }
 .xm-wish.mat-gold .xm-wish-close { border: 1px solid #8a5b1b; background: linear-gradient(180deg, #f6df9e, #c6933e); color: #4f2517; }
 
 /* 2. 鎏银 */
@@ -1457,7 +1453,6 @@ a.research-keyword:focus-visible {
 .xm-wish.mat-silver .xm-wish-tag { color: #334e68; }
 .xm-wish.mat-silver .xm-wish-text { color: #243b53; }
 .xm-wish.mat-silver .xm-wish-en { color: #5b7188; }
-.xm-wish.mat-silver .xm-wish-foot { border-top: 1px solid rgba(90, 110, 135, 0.28); color: #5b7188; }
 .xm-wish.mat-silver .xm-wish-close { border: 1px solid #6b7c8e; background: linear-gradient(180deg, #fff, #b6c4d3); color: #243b53; }
 
 /* 3. 酒红丝绒 · 烫金 */
@@ -1478,7 +1473,6 @@ a.research-keyword:focus-visible {
 .xm-wish.mat-velvet .xm-wish-tag { color: #f6dc9e; }
 .xm-wish.mat-velvet .xm-wish-text { color: #fff2d6; }
 .xm-wish.mat-velvet .xm-wish-en { color: #e6c584; }
-.xm-wish.mat-velvet .xm-wish-foot { border-top: 1px solid rgba(235, 194, 116, 0.38); color: #e6c584; }
 .xm-wish.mat-velvet .xm-wish-close { border: 1px solid #d9ae63; background: linear-gradient(180deg, #b93434, #6b0d0d); color: #f6dfb0; }
 
 /* 4. 松绿丝绒 · 金线 */
@@ -1499,7 +1493,6 @@ a.research-keyword:focus-visible {
 .xm-wish.mat-emerald .xm-wish-tag { color: #f4da9b; }
 .xm-wish.mat-emerald .xm-wish-text { color: #f5fbef; }
 .xm-wish.mat-emerald .xm-wish-en { color: #d9c08b; }
-.xm-wish.mat-emerald .xm-wish-foot { border-top: 1px solid rgba(228, 190, 118, 0.36); color: #d9c08b; }
 .xm-wish.mat-emerald .xm-wish-close { border: 1px solid #c99b4e; background: linear-gradient(180deg, #2d7d55, #0d3b26); color: #f6dfb0; }
 
 /* 5. 珠光贝母 */
@@ -1519,7 +1512,6 @@ a.research-keyword:focus-visible {
 .xm-wish.mat-pearl .xm-wish-tag { color: #8c5a68; }
 .xm-wish.mat-pearl .xm-wish-text { color: #4d3b44; }
 .xm-wish.mat-pearl .xm-wish-en { color: #9a7c82; }
-.xm-wish.mat-pearl .xm-wish-foot { border-top: 1px solid rgba(180, 150, 145, 0.3); color: #9a7c82; }
 .xm-wish.mat-pearl .xm-wish-close { border: 1px solid #c4aba2; background: linear-gradient(180deg, #fff, #e6d8d4); color: #6a4d55; }
 
 @media (max-width: 1180px) { .xm-tree-card { width: 162px; top: -22px; right: 0; } .xm-wish { width: 190px; top: 49px; } }
@@ -1528,8 +1520,8 @@ a.research-keyword:focus-visible {
   .xm-tree-hint { font-size: 9px; padding: 2px 7px; }
   .xm-wish { width: 146px; right: calc(100% + 6px); top: 64px; }
   .xm-plaque { padding: 5px; }
-  .xm-plaque-inner { padding: 8px 8px 5px; }
-  .xm-wish-text { font-size: 14px; } .xm-wish-en { font-size: 8.5px; } .xm-wish-foot { display: none; }
+  .xm-plaque-inner { padding: 7px 8px 7px; }
+  .xm-wish-text { font-size: 14px; } .xm-wish-en { font-size: 8.5px; }
 }
 @media (max-width: 920px) { .xm-tree-card { display: none; } }
 @media (prefers-reduced-motion: reduce) { .xm-tree-card *, .xm-tree-card *::before, .xm-tree-card *::after { animation: none !important; } }
@@ -2322,7 +2314,6 @@ a.research-keyword:focus-visible {
             <div class="xm-plaque-inner">
               <p class="xm-wish-text"></p>
               <p class="xm-wish-en"></p>
-              <div class="xm-wish-foot"><span class="xm-wish-next">再翻一块</span></div>
             </div>
             <button type="button" class="xm-wish-close" aria-label="关闭祝福">×</button>
           </div>
