@@ -3433,14 +3433,20 @@ a.research-keyword:focus-visible {
           (function (node) { setTimeout(function () { node.remove(); }, 1500); })(p);
         }
       }
+      /* 复用圣诞树的雪橇铃（第 9 段脚本挂到 window 上）；本段在树脚本之前执行，点击时才取值 */
+      function chime() {
+        if (typeof window.__xmasBell === 'function') window.__xmasBell();
+      }
       el.addEventListener('click', function (e) {
         spawnXmas(e.clientX, e.clientY);
+        chime();
       });
       el.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
           e.preventDefault();
           var rect = el.getBoundingClientRect();
           spawnXmas(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          chime();
         }
       });
     })();
@@ -3617,12 +3623,17 @@ a.research-keyword:focus-visible {
         try { localStorage.setItem('xm-tree-wish', String(i)); } catch (e) {}
       }
       btn.addEventListener('click', pick);
+      /* 感谢 Helen 行（第 6 段脚本）的点击音效复用这枚雪橇铃 */
+      window.__xmasBell = shakeSound;
       /* 首次点击前（按下 / 触摸 / 按键）就预热解码，点击即响；解码失败会在点击时自动重试 */
-      ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
-        btn.addEventListener(ev, function () {
-          var ctx = getAudio();
-          if (ctx) decodeBell(ctx);
-        }, { once: true, passive: true });
+      [btn, document.getElementById('thanks-line')].forEach(function (node) {
+        if (!node) return;
+        ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
+          node.addEventListener(ev, function () {
+            var ctx = getAudio();
+            if (ctx) decodeBell(ctx);
+          }, { once: true, passive: true });
+        });
       });
       close.addEventListener('click', function (e) { e.stopPropagation(); wish.hidden = true; });
       document.addEventListener('click', function (e) { if (!card.contains(e.target)) wish.hidden = true; });
