@@ -59,7 +59,7 @@ jobs:
           # Every file the script may rewrite MUST be listed here. A rewritten
           # file left unstaged makes `git pull --rebase` abort (exit 128) —
           # that is why slides/unified-fid.html is listed alongside the rest.
-          git add index.html blog/index.html blog/unified-fid.html blog/unified-fid-en.html slides/unified-fid.html sitemap.xml
+          git add index.html blog/index.html blog/unified-fid.html blog/unified-fid-en.html slides/index.html slides/unified-fid.html sitemap.xml
           if git diff --cached --quiet; then
             echo "No change, skipping commit."
           else

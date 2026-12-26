@@ -72,6 +72,7 @@ POSTS = [
 PAGES = [
     ("index.html", ""),
     ("blog/index.html", "blog/"),
+    ("slides/index.html", "slides/"),
     ("slides/unified-fid.html", "slides/unified-fid.html"),
 ]
 

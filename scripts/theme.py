@@ -259,7 +259,25 @@ def cmd_status(_args):
     print("active:", act)
     if act == DEFAULT:
         # plain pages must contain none of the saved themes' themed blocks
-        return 0
+        texts = {f: read(f) for f in FILES}
+        total = bad = 0
+        for name in list_themes():
+            try:
+                t = load_theme(name)
+            except Exception as e:
+                print(f"  theme '{name}': unreadable ({e})")
+                bad += 1
+                continue
+            for i, p in enumerate(t.get("patches", []), 1):
+                total += 1
+                dst = p["before"] + p["new"] + p["after"]
+                n = texts.get(p["file"], "").count(dst)
+                if n:
+                    bad += 1
+                    head = dst.strip().splitlines()[0][:70] if dst.strip() else "(empty)"
+                    print(f"  LEFTOVER theme '{name}' patch #{i} {p['file']} (matches={n}): {head!r}")
+        print(f"themed blocks: {total}, clean: {total - bad}, leftover: {bad}")
+        return 1 if bad else 0
     t = load_theme(act)
     texts = {f: read(f) for f in FILES}
     bad = 0

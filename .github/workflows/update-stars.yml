@@ -44,5 +44,6 @@ jobs:
             echo "No change, skipping commit."
           else
             git commit -m "chore: update github stars [skip ci]"
+            git pull --rebase origin main
             git push
           fi

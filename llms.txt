@@ -2,7 +2,7 @@
 
 > 周吉喆（Ji-Zhe Zhou），四川大学计算机学院副教授，Eat More Group（EMG）负责人。
 > 研究方向：统一伪造图像检测（Unified Fake Image Detection, Unified FID）、生成与取证统一、图像被动取证。
-> 代表开源项目：IML-ViT、IMDL-BenCo、ForensicHub、SICA、DeFakerOne2。
+> 代表开源项目：IML-ViT、IMDL-BenCo、ForensicHub、SICA、Venus-DeFakerOne2。
 
 本文件是给 AI 检索与问答代理（LLM / Agent）的站点资源导览，所列链接均为公开可访问的规范 URL。
 所有页面与文件均允许抓取、索引与摘要引用（见 robots.txt）。面向人类读者的入口：https://knightzjz.github.io/
@@ -28,7 +28,7 @@
 - 整页页面图（37 张）：`https://knightzjz.github.io/downloads/unified-fid-pages/p01.jpg` … `p37.jpg`
   image/jpeg · 1681×945（16:9）· 与 PDF 各页一一对应，`pNN` 即页码（两位补零）。
 
-元数据：作者 周吉喆（Ji-Zhe Zhou，四川大学计算机学院）；日期 2026-12-23；关键词 图像鉴伪、统一伪造图像检测、Unified FID、Unified Fake Image Detection、ForensicHub、SICA、DeFakerOne2；语言 中文（含英文术语与中英对照标题）。
+元数据：作者 周吉喆（Ji-Zhe Zhou，四川大学计算机学院）；日期 2026-12-23；关键词 图像鉴伪、统一伪造图像检测、Unified FID、Unified Fake Image Detection、ForensicHub、SICA、Venus-DeFakerOne2；语言 中文（含英文术语与中英对照标题）。
 
 ## 博客长文 / Blog Post
 

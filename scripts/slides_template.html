@@ -41,6 +41,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 [hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .topbar{border-bottom:1px solid var(--line);background:rgba(251,250,247,.94)}
 .topbar .in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:flex-start}
 /* 返回按钮：与博客页同款胶囊样式，顶部与底部各一 */
@@ -92,6 +93,7 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 72px}
 </header>
 <main>
 <article>
+<h1 class="sr-only">$title <span lang="en">$subtitle</span></h1>
 <div class="viewbar">
   <button type="button" class="active" data-view="pages">整页图</button>
   <button type="button" data-view="pdf">PDF 预览</button>
