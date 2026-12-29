@@ -1007,6 +1007,20 @@ a.research-keyword:focus-visible {
 .pub-venue-badge.icml   { background: linear-gradient(135deg, #dc2626, #ef4444); }
 .pub-venue-badge.arxiv  { background: linear-gradient(135deg, #b45309, #d97706); }
 .pub-venue-badge.aaai   { background: linear-gradient(135deg, #1e40af, #2563eb); }
+.pub-award-badge {
+  position: absolute; top: 0; right: 0;
+  font-size: 0.5rem; font-weight: 700;
+  padding: 2px 5px; border-radius: 999px;
+  letter-spacing: 0.02em; line-height: 1.5;
+  pointer-events: none; z-index: 1; color: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  white-space: nowrap;
+}
+.pub-award-badge em { font-style: normal; font-size: 0.85em; }
+.pub-award-badge.oral      { background: linear-gradient(135deg, #b45309, #f59e0b); }
+.pub-award-badge.spotlight { background: linear-gradient(135deg, #1d4ed8, #60a5fa); }
+/* keep room for the award pill on the same top line */
+.pub-thumb-wrap:has(.pub-award-badge) .pub-venue-badge { padding-left: 8px; padding-right: 8px; }
 /* Horizontal scroll strip — hidden on desktop, shown on mobile */
 .pub-thumbs-strip { display: none; }
 .pub-thumbs-strip img { height: 160px; width: auto; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
@@ -1039,8 +1053,6 @@ a.research-keyword:focus-visible {
 .pub-link.pdf:hover { background: #fee2e2; }
 .pub-link.code { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
 .pub-link.code:hover { background: #dcfce7; }
-.pub-link.oral { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
-.pub-link.oral:hover { background: #fde68a; }
 .gh-stars {
   display: inline-flex; align-items: center;
   padding: 0.05rem 0.4rem; border-radius: 20px;
@@ -1158,6 +1170,8 @@ a.research-keyword:focus-visible {
   .news-more-btn { padding: 12px 16px; font-size: 0.8rem; }
   .pub { padding: 1rem; }
   .pub-thumb { width: 90px; }
+  /* 90px 缩略图放不下两枚 pill：奖牌改贴右下角 */
+  .pub-award-badge { top: auto; bottom: 0; }
   .pub h3 { font-size: 1rem; }
   .pub .authors { font-size: 0.8rem; }
   .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -2693,6 +2707,7 @@ a.research-keyword:focus-visible {
           <div class="pub-thumb-wrap">
             <img src="images/pub-thumbs/pal.webp" alt="PAL paper first page" class="pub-thumb" width="140" height="181" loading="lazy">
             <span class="pub-venue-badge neurips">NeurIPS'26</span>
+            <span class="pub-award-badge oral"><em>🏅</em> Oral</span>
           </div>
           <div class="pub-thumbs-strip" data-pub="pal"></div>
           <div class="pub-body">
@@ -2702,8 +2717,7 @@ a.research-keyword:focus-visible {
             <p class="venue">Advances in Neural Information Processing Systems (NeurIPS), 2026</p>
             <div class="pub-links">
               <a href="https://arxiv.org/abs/2610.07916" target="_blank" rel="noopener noreferrer" class="pub-link pdf">📄 Paper</a>
-              <a href="https://github.com/venus-guangjian/PAL" target="_blank" rel="noopener noreferrer" class="pub-link code">💻 Code</a><span class="gh-stars" data-repo="venus-guangjian/PAL"></span>
-              <a href="https://neurips.cc/virtual/2026/oral/155639" target="_blank" rel="noopener noreferrer" class="pub-link oral">🏅 Oral</a>
+              <a href="https://github.com/venus-guangjian/PAL" target="_blank" rel="noopener noreferrer" class="pub-link code">💻 Code</a>
             </div>
           </div>
         </article>
@@ -2713,6 +2727,7 @@ a.research-keyword:focus-visible {
           <div class="pub-thumb-wrap">
             <img src="images/pub-thumbs/sica.webp" alt="SICA paper first page" class="pub-thumb" width="140" height="181" loading="lazy">
             <span class="pub-venue-badge icml">ICML'26</span>
+            <span class="pub-award-badge oral"><em>🏅</em> Oral</span>
           </div>
           <div class="pub-thumbs-strip" data-pub="sica"></div>
           <div class="pub-body">
@@ -2732,6 +2747,7 @@ a.research-keyword:focus-visible {
           <div class="pub-thumb-wrap">
             <img src="images/pub-thumbs/rita.webp" alt="RITA paper first page" class="pub-thumb" width="140" height="181" loading="lazy">
             <span class="pub-venue-badge cvpr">CVPR'26</span>
+            <span class="pub-award-badge oral"><em>🏅</em> Oral</span>
           </div>
           <div class="pub-thumbs-strip" data-pub="rita"></div>
           <div class="pub-body">
@@ -2789,6 +2805,7 @@ a.research-keyword:focus-visible {
           <div class="pub-thumb-wrap">
             <img src="images/pub-thumbs/imdlbenco.webp" alt="IMDL-BenCo paper first page" class="pub-thumb" width="140" height="181" loading="lazy">
             <span class="pub-venue-badge neurips">NeurIPS'24</span>
+            <span class="pub-award-badge spotlight"><em>🏅</em> Spotlight</span>
           </div>
           <div class="pub-thumbs-strip" data-pub="imdlbenco"></div>
           <div class="pub-body">
@@ -2808,6 +2825,7 @@ a.research-keyword:focus-visible {
           <div class="pub-thumb-wrap">
             <img src="images/pub-thumbs/ncl-iml.webp" alt="NCL-IML paper first page" class="pub-thumb" width="140" height="181" loading="lazy">
             <span class="pub-venue-badge iccv">ICCV'23</span>
+            <span class="pub-award-badge oral"><em>🏅</em> Oral</span>
           </div>
           <div class="pub-thumbs-strip" data-pub="ncl-iml"></div>
           <div class="pub-body">
