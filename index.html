@@ -1008,19 +1008,11 @@ a.research-keyword:focus-visible {
 .pub-venue-badge.arxiv  { background: linear-gradient(135deg, #b45309, #d97706); }
 .pub-venue-badge.aaai   { background: linear-gradient(135deg, #1e40af, #2563eb); }
 .pub-award-badge {
-  position: absolute; top: 0; right: 0;
-  font-size: 0.5rem; font-weight: 700;
-  padding: 2px 5px; border-radius: 999px;
-  letter-spacing: 0.02em; line-height: 1.5;
-  pointer-events: none; z-index: 1; color: #fff;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-  white-space: nowrap;
+  position: absolute; top: 3px; right: 3px;
+  font-size: 1.1rem; line-height: 1;
+  pointer-events: none; z-index: 1;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
 }
-.pub-award-badge em { font-style: normal; font-size: 0.85em; }
-.pub-award-badge.oral      { background: linear-gradient(135deg, #b45309, #f59e0b); }
-.pub-award-badge.spotlight { background: linear-gradient(135deg, #1d4ed8, #60a5fa); }
-/* keep room for the award pill on the same top line */
-.pub-thumb-wrap:has(.pub-award-badge) .pub-venue-badge { padding-left: 8px; padding-right: 8px; }
 /* Horizontal scroll strip — hidden on desktop, shown on mobile */
 .pub-thumbs-strip { display: none; }
 .pub-thumbs-strip img { height: 160px; width: auto; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
@@ -2494,7 +2486,7 @@ a.research-keyword:focus-visible {
           <span class="news-date"><span class="news-month">Oct</span><span class="news-year">2026</span></span>
           <p>
             <span class="news-tag paper">📄 NeurIPS 2026</span>
-            <a href="https://neurips.cc/virtual/2026/oral/155639" target="_blank" rel="noopener noreferrer" class="news-tag oral" title="NeurIPS 2026 Oral session · 112 orals / 30,709 submissions">Oral · Top 0.4%</a>
+            <a href="https://neurips.cc/virtual/2026/oral/155639" target="_blank" rel="noopener noreferrer" class="news-tag oral" title="NeurIPS 2026 Oral session">Oral · Top 0.3%</a>
             <a href="https://arxiv.org/abs/2610.07916" target="_blank" rel="noopener noreferrer">Can We Model the Artifacts Explicitly? Disentangle Artifacts via Pairwise Edit Relations for Image Manipulation Localization</a> — ours might be <strong class="news-first">the first NeurIPS main-track Oral paper in image manipulation localization (IML)</strong>.
           </p>
         </div>
@@ -2707,11 +2699,11 @@ a.research-keyword:focus-visible {
           <div class="pub-thumb-wrap">
             <img src="images/pub-thumbs/pal.webp" alt="PAL paper first page" class="pub-thumb" width="140" height="181" loading="lazy">
             <span class="pub-venue-badge neurips">NeurIPS'26</span>
-            <span class="pub-award-badge oral"><em>🏅</em> Oral</span>
+            <span class="pub-award-badge">🏅</span>
           </div>
           <div class="pub-thumbs-strip" data-pub="pal"></div>
           <div class="pub-body">
-            <span class="badge oral">⭐ NeurIPS 2026 Oral (Top 0.4%)</span>
+            <span class="badge oral">⭐ NeurIPS 2026 Oral (Top 0.3%)</span>
             <h3>Can We Model the Artifacts Explicitly? Disentangle Artifacts via Pairwise Edit Relations for Image Manipulation Localization</h3>
             <p class="authors">Xuekang Zhu, Kaiwen Feng, Ruifeng Wang, Xiwen Wang, Xiaochen Ma, Bo Du, Changjiang Jiang, Chenfan Qu, Songyu Ye, Xia Du, Wentao Feng, Jian Liu, <strong>Ji-Zhe Zhou</strong></p>
             <p class="venue">Advances in Neural Information Processing Systems (NeurIPS), 2026</p>
@@ -2727,7 +2719,6 @@ a.research-keyword:focus-visible {
           <div class="pub-thumb-wrap">
             <img src="images/pub-thumbs/sica.webp" alt="SICA paper first page" class="pub-thumb" width="140" height="181" loading="lazy">
             <span class="pub-venue-badge icml">ICML'26</span>
-            <span class="pub-award-badge oral"><em>🏅</em> Oral</span>
           </div>
           <div class="pub-thumbs-strip" data-pub="sica"></div>
           <div class="pub-body">
@@ -2747,7 +2738,6 @@ a.research-keyword:focus-visible {
           <div class="pub-thumb-wrap">
             <img src="images/pub-thumbs/rita.webp" alt="RITA paper first page" class="pub-thumb" width="140" height="181" loading="lazy">
             <span class="pub-venue-badge cvpr">CVPR'26</span>
-            <span class="pub-award-badge oral"><em>🏅</em> Oral</span>
           </div>
           <div class="pub-thumbs-strip" data-pub="rita"></div>
           <div class="pub-body">
@@ -2805,7 +2795,7 @@ a.research-keyword:focus-visible {
           <div class="pub-thumb-wrap">
             <img src="images/pub-thumbs/imdlbenco.webp" alt="IMDL-BenCo paper first page" class="pub-thumb" width="140" height="181" loading="lazy">
             <span class="pub-venue-badge neurips">NeurIPS'24</span>
-            <span class="pub-award-badge spotlight"><em>🏅</em> Spotlight</span>
+            <span class="pub-award-badge">🏅</span>
           </div>
           <div class="pub-thumbs-strip" data-pub="imdlbenco"></div>
           <div class="pub-body">
@@ -2825,7 +2815,7 @@ a.research-keyword:focus-visible {
           <div class="pub-thumb-wrap">
             <img src="images/pub-thumbs/ncl-iml.webp" alt="NCL-IML paper first page" class="pub-thumb" width="140" height="181" loading="lazy">
             <span class="pub-venue-badge iccv">ICCV'23</span>
-            <span class="pub-award-badge oral"><em>🏅</em> Oral</span>
+            <span class="pub-award-badge">🏅</span>
           </div>
           <div class="pub-thumbs-strip" data-pub="ncl-iml"></div>
           <div class="pub-body">
