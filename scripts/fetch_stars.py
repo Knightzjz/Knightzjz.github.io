@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPOS = [
+    "venus-guangjian/PAL",
     "venus-guangjian/SICA_OpenMMSec",
     "scu-zjz/RITA",
     "SunnyHaze/IML-ViT",

@@ -1039,6 +1039,8 @@ a.research-keyword:focus-visible {
 .pub-link.pdf:hover { background: #fee2e2; }
 .pub-link.code { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
 .pub-link.code:hover { background: #dcfce7; }
+.pub-link.oral { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+.pub-link.oral:hover { background: #fde68a; }
 .gh-stars {
   display: inline-flex; align-items: center;
   padding: 0.05rem 0.4rem; border-radius: 20px;
@@ -2686,6 +2688,26 @@ a.research-keyword:focus-visible {
       <h2><span aria-hidden="true">📚</span> Selected Publications</h2>
       <div class="pub-list">
 
+        <!-- NeurIPS 2026 Oral -->
+        <article class="pub">
+          <div class="pub-thumb-wrap">
+            <img src="images/pub-thumbs/pal.webp" alt="PAL paper first page" class="pub-thumb" width="140" height="181" loading="lazy">
+            <span class="pub-venue-badge neurips">NeurIPS'26</span>
+          </div>
+          <div class="pub-thumbs-strip" data-pub="pal"></div>
+          <div class="pub-body">
+            <span class="badge oral">⭐ NeurIPS 2026 Oral (Top 0.4%)</span>
+            <h3>Can We Model the Artifacts Explicitly? Disentangle Artifacts via Pairwise Edit Relations for Image Manipulation Localization</h3>
+            <p class="authors">Xuekang Zhu, Kaiwen Feng, Ruifeng Wang, Xiwen Wang, Xiaochen Ma, Bo Du, Changjiang Jiang, Chenfan Qu, Songyu Ye, Xia Du, Wentao Feng, Jian Liu, <strong>Ji-Zhe Zhou</strong></p>
+            <p class="venue">Advances in Neural Information Processing Systems (NeurIPS), 2026</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2610.07916" target="_blank" rel="noopener noreferrer" class="pub-link pdf">📄 Paper</a>
+              <a href="https://github.com/venus-guangjian/PAL" target="_blank" rel="noopener noreferrer" class="pub-link code">💻 Code</a><span class="gh-stars" data-repo="venus-guangjian/PAL"></span>
+              <a href="https://neurips.cc/virtual/2026/oral/155639" target="_blank" rel="noopener noreferrer" class="pub-link oral">🏅 Oral</a>
+            </div>
+          </div>
+        </article>
+
         <!-- ICML 2026 -->
         <article class="pub">
           <div class="pub-thumb-wrap">
@@ -2720,24 +2742,6 @@ a.research-keyword:focus-visible {
             <div class="pub-links">
               <a href="https://arxiv.org/abs/2509.20006" target="_blank" rel="noopener noreferrer" class="pub-link pdf">📄 Paper</a>
               <a href="https://github.com/scu-zjz/RITA" target="_blank" rel="noopener noreferrer" class="pub-link code">💻 Code</a><span class="gh-stars" data-repo="scu-zjz/RITA"></span>
-            </div>
-          </div>
-        </article>
-
-        <!-- IML-ViT -->
-        <article class="pub">
-          <div class="pub-thumb-wrap">
-            <img src="images/pub-thumbs/iml-vit.webp" alt="IML-ViT paper first page" class="pub-thumb" width="140" height="181" loading="lazy">
-            <span class="pub-venue-badge arxiv">arXiv</span>
-          </div>
-          <div class="pub-thumbs-strip" data-pub="iml-vit"></div>
-          <div class="pub-body">
-            <h3>IML-ViT: Benchmarking Image Manipulation Localization by Vision Transformer</h3>
-            <p class="authors">Xiaochen Ma, Bo Du, Zhuohang Jiang, Xia Du, Ahmed Y. Al Hammadi, <strong>Jizhe Zhou</strong></p>
-            <p class="venue">arXiv preprint arXiv:2307.14863, 2023</p>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2307.14863" target="_blank" rel="noopener noreferrer" class="pub-link pdf">📄 arXiv</a>
-              <a href="https://github.com/SunnyHaze/IML-ViT" target="_blank" rel="noopener noreferrer" class="pub-link code">💻 Code</a><span class="gh-stars" data-repo="SunnyHaze/IML-ViT"></span>
             </div>
           </div>
         </article>
@@ -3463,6 +3467,7 @@ a.research-keyword:focus-visible {
     /* ── 7. Lazy-inject publication thumbnails (mobile only) ── */
     (function () {
       var THUMBS = {
+        'pal':         { base: 'pal',         pages: 25 },
         'sica':        { base: 'sica',        pages: 23 },
         'rita':        { base: 'rita',        pages: 18 },
         'iml-vit':     { base: 'iml-vit',     pages: 16 },
