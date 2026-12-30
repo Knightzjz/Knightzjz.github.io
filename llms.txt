@@ -17,10 +17,10 @@
 - [统一伪造图像检测（讲座详情页）](https://knightzjz.github.io/slides/unified-fid.html)
   text/html · 默认展示 37 页整页图（一页一张 JPEG，可点开看原图），可一键切换为内嵌 PDF 预览；附封面图与两个 PDF、TXT 下载按钮。需要机器可读的文字请改用下面的纯文本版（TXT）或带文字层的 PDF。
 - [统一伪造图像检测（原版 PDF）](https://knightzjz.github.io/downloads/unified-fake-image-detection.pdf)
-  PDF · 37 页 · 10,077,266 字节（约 9.6 MB）· 完整文字层（可抽取约 10,000 字符）、25 条书签、146 个链接（内部跳转 124、外部 URL 22）。
+  PDF · 37 页 · 17,494,823 字节（约 16.7 MB）· 原尺寸完整版，完整文字层（可抽取约 9,700 字符）、6 个外部 URL 链接。
   首选用于全文检索、文字抽取与引用。
 - [统一伪造图像检测（速览版 PDF）](https://knightzjz.github.io/downloads/unified-fake-image-detection-lite.pdf)
-  PDF · 37 页 · 2,861,989 字节（约 2.7 MB）· 逐页 1280×720 整页图 + 不可见文字层（文字同样可抽取），书签 25 条、链接 146 个、元数据与原版一致，画面与原版逐像素相同。加载更快，适合快速打开与预览。
+  PDF · 37 页 · 6,033,576 字节（约 5.8 MB）· 压缩优化版，画面与原版一致（仅图像压缩率不同），含完整可抽取文字层与 6 个外链。加载更快，适合快速打开与预览。
 - [统一伪造图像检测（纯文本版）](https://knightzjz.github.io/downloads/unified-fake-image-detection.txt)
   text/plain · 约 20 KB · 上述 37 页幻灯片的逐页文字抽取（`--- Slide N ---` 分页），无需解析 PDF 即可直接阅读；推荐给只接受纯文本的抓取工具与 AI。
 - [封面图 / Cover](https://knightzjz.github.io/downloads/unified-fake-image-detection-cover.jpg)

@@ -32,27 +32,27 @@
   "downloads": [
     {
       "label": "速览版 PDF",
-      "note": "37 页 · 约 2.7 MB",
+      "note": "37 页 · 约 5.8 MB",
       "href": "/downloads/unified-fake-image-detection-lite.pdf",
       "download": "统一的伪造图像检测（速览版）.pdf",
       "primary": true,
       "count": true,
       "encoding": {
         "name": "统一的伪造图像检测（速览版 PDF）",
-        "description": "37 页，逐页整页图 + 不可见文字层，约 2.7 MB，加载更快。",
+        "description": "37 页压缩优化版 PDF，含完整文字层（可检索），画面与原版一致，约 5.8 MB，加载更快。",
         "encodingFormat": "application/pdf",
-        "uploadDate": "2026-12-24T00:03:45+08:00"
+        "uploadDate": "2026-12-30T22:07:29+08:00"
       }
     },
     {
       "label": "原版 PDF",
-      "note": "37 页 · 约 9.6 MB",
+      "note": "37 页 · 约 16.7 MB",
       "href": "/downloads/unified-fake-image-detection.pdf",
       "download": "统一的伪造图像检测.pdf",
       "count": true,
       "encoding": {
         "name": "统一的伪造图像检测（原版 PDF）",
-        "description": "37 页幻灯片完整版 PDF，含完整文字层、25 条书签与 146 个链接。",
+        "description": "37 页幻灯片原尺寸完整版 PDF，保留原始图像质量，含完整文字层与 6 个外链。",
         "encodingFormat": "application/pdf"
       }
     }
@@ -61,7 +61,7 @@
     {
       "type": "application/pdf",
       "href": "https://knightzjz.github.io/downloads/unified-fake-image-detection-lite.pdf",
-      "title": "统一的伪造图像检测（速览版 PDF，37 页，约 2.7 MB）"
+      "title": "统一的伪造图像检测（速览版 PDF，37 页，约 5.8 MB）"
     }
   ],
   "nav": [
@@ -92,9 +92,9 @@
     "图像鉴伪的性能鸿沟",
     "图像鉴伪领域的研究现状",
     "图像鉴伪论文年均净增 30.25 篇，接近 2021 年全年发文量",
-    "四类检测器在各自基准上的代表性指标均达到 99%",
-    "中美鉴伪产品能识别哪些伪造手法？",
-    "从基准测试到真实场景，性能鸿沟在哪里？",
+    "四类检测器在各自的基准上都已达到 99%（AUC/F1）",
+    "中美都有鉴伪产品，真实场景下表现如何？",
+    "学界与业界存在明显性能鸿沟(Gap)",
     "这个性能鸿沟通常被归因于“泛化能力”不足",
     "泛化能力增强了，性能鸿沟为什么还在？",
     "统一图像伪造检测的需求与定义",
@@ -102,32 +102,32 @@
     "单纯提升任务泛化性不解决检测范围问题",
     "鉴伪必须先预判手法，但在实际场景中不现实",
     "不只是泛化问题，关键还在任务定义",
-    "统一伪造图像检测（Unified FID ）的定义",
+    "统一伪造图像检测（Unified FID）的定义",
     "科学问题与技术方案",
     "猜想：把各任务的数据合起来训练就行了吗？",
     "四个域之间难以简单统一训测",
     "ForensicHub 的设计框架",
-    "ForensicHub ：首次统一四个任务的模型训练和评测",
-    "全参数微调中的领域负迁移",
+    "ForensicHub：首次统一四个任务的模型训练和评测",
+    "ForensicHub观察到的重要现象：领域负迁移",
     "为什么加入更多训练数据，性能反而下降？",
-    "Artifacts 的表征坍塌",
+    "Artifacts的表征坍塌",
     "表征坍塌的溯因：①训练过程中的梯度冲突（优化）",
-    "表征坍塌的溯因：② 不同域的专家激活偏好（表征）",
-    "表征坍塌的溯因：② 专家分化与跨域共享并存（表征）",
-    "表征坍塌的溯因：③各域的 artifacts 几乎不能互相迁移（任务）",
-    "伪造痕迹的跨域异构性与表征坍塌",
+    "表征坍塌的溯因：②不同域激活的专家与表征都不一致（表征）",
+    "表征坍塌的溯因：② 专家激活模式完全不同（表征）",
+    "表征坍塌的溯因：③各域的 artifacts几乎不能互相迁移（任务）",
+    "吉喆现象",
     "统一伪造图像检测任务中的核心科学问题是：",
-    "SICA 用语义先验和低秩更新重建特征空间",
-    "SICA 四域宏平均准确率达 85.4% ，三个领域排名第一",
-    "DeFakerOne2 通过三阶段潮汐训练适配不同难度的样本",
+    "SICA 用语义先验重建特征空间，只做少量稀疏更新",
+    "SICA 用一个模型全包围四个域",
+    "DeFakerOne2 用潮汐训练做稀疏更新，预防坍塌",
     "DeFakerOne2 在八项评测中全部领先",
-    "统一图像伪造检测的研究展望",
+    "统一图像伪造检测的应用与展望",
     "研究展望  |  不同的伪造痕迹如何在一个模型里共存？",
     "统一伪造图像检测"
   ],
   "pdf_preview": "/downloads/unified-fake-image-detection-lite.pdf",
   "pdf_title": "统一的伪造图像检测 / Unified Fake Image Detection（37 页）",
-  "dateModified": "2026-12-25T12:44:23+08:00",
+  "dateModified": "2026-12-30T22:07:29+08:00",
   "index_links": [
     {
       "label": "查看速览",
