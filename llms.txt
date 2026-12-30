@@ -27,6 +27,7 @@
   image/jpeg · 801×450 · 第 1 页标题页。
 - 整页页面图（37 张）：`https://knightzjz.github.io/downloads/unified-fid-pages/p01.jpg` … `p37.jpg`
   image/jpeg · 1681×945（16:9）· 与 PDF 各页一一对应，`pNN` 即页码（两位补零）。
+  另提供同名 WebP 响应式版本：`pNN.webp`（1681×945 同分辨率，约省 43% 体积）与 `pNN_sm.webp`（840×472，窄屏约省 78%）；详情页优先加载 WebP，原 JPEG 保留供点击查看原图与兼容回退。
 
 元数据：作者 周吉喆（Ji-Zhe Zhou，四川大学计算机学院）；日期 2026-12-23；关键词 图像鉴伪、统一伪造图像检测、Unified FID、Unified Fake Image Detection、ForensicHub、SICA、Venus-DeFakerOne2；语言 中文（含英文术语与中英对照标题）。
 

@@ -26,7 +26,11 @@
     "prefix": "p",
     "digits": 2,
     "zoom": 1.75,
-    "quality": 80
+    "quality": 80,
+    "webp_variants": {
+      "full": true,
+      "small_width": 840
+    }
   },
   "pages_label": "讲座全部 37 页页面图",
   "downloads": [

@@ -117,12 +117,27 @@ def render_pages(manifest, force=False):
     doc = pymupdf.open(src)
     size = (math.ceil(doc[0].rect.width * zoom), math.ceil(doc[0].rect.height * zoom))
     alts = []
+    try:
+        from PIL import Image as PILImage
+    except ImportError:
+        PILImage = None
     for i, page in enumerate(doc, 1):
-        fn = os.path.join(out_dir, f"{prefix}{i:0{digits}d}.jpg")
+        stem = f"{prefix}{i:0{digits}d}"
+        fn = os.path.join(out_dir, f"{stem}.jpg")
         if force or not os.path.exists(fn):
             page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), alpha=False).save(fn, jpg_quality=quality)
+        if PILImage is not None:
+            big_wp = os.path.join(out_dir, f"{stem}.webp")
+            sm_wp = os.path.join(out_dir, f"{stem}_sm.webp")
+            if force or not (os.path.exists(big_wp) and os.path.exists(sm_wp)):
+                im = PILImage.open(fn).convert("RGB")
+                im.save(big_wp, "WEBP", quality=80, method=6)
+                im.resize((840, 472), PILImage.LANCZOS).save(sm_wp, "WEBP", quality=78, method=6)
         alts.append(page_first_line(page))
     keep = {f"{prefix}{i:0{digits}d}.jpg" for i in range(1, doc.page_count + 1)}
+    if PILImage is not None:
+        keep |= {f"{prefix}{i:0{digits}d}.webp" for i in range(1, doc.page_count + 1)}
+        keep |= {f"{prefix}{i:0{digits}d}_sm.webp" for i in range(1, doc.page_count + 1)}
     for fn in sorted(os.listdir(out_dir)):
         if fn.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and fn not in keep:
             os.remove(os.path.join(out_dir, fn))
@@ -132,8 +147,9 @@ def render_pages(manifest, force=False):
 def reuse_pages(manifest):
     pcfg = manifest.get("pages", {})
     out_dir, out_dir_rel, prefix, digits = page_paths(pcfg, manifest["slug"])
+    # Count canonical page images only (WebP variants are optional responsive sources).
     names = sorted(fn for fn in os.listdir(out_dir)
-                   if fn.startswith(prefix) and fn.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))
+                   if fn.startswith(prefix) and fn.lower().endswith((".jpg", ".jpeg", ".png")))
     count = manifest.get("page_count", len(names))
     alts = manifest.get("page_alts", [""] * count)
     size = tuple(manifest.get("page_size", [1681, 945]))
@@ -241,6 +257,7 @@ def build(manifest_path, force_pages=False, no_render=False):
         count, alts, size, pages_dir_rel, prefix, digits = reuse_pages(m)
     else:
         count, alts, size, pages_dir_rel, prefix, digits = render_pages(m, force_pages)
+    out_dir, _, _, _ = page_paths(m.get("pages", {}), slug)
     urls = {i: f"/{pages_dir_rel}/{prefix}{i:0{digits}d}.jpg" for i in range(1, count + 1)}
 
     figs = []
@@ -248,15 +265,37 @@ def build(manifest_path, force_pages=False, no_render=False):
         alt_line = alts[i - 1] if i - 1 < len(alts) else ""
         alt_text = f"《{m['title']}》第 {i} 页（共 {count} 页）" + (f"：{alt_line}" if alt_line else "")
         load = 'loading="eager" fetchpriority="high"' if i == 1 else 'loading="lazy"'
+        # Optional WebP variants: full resolution + 840w for narrow screens.
+        # Fallback stays the full-resolution JPEG (also used by "点击查看原图").
+        stem = f"{prefix}{i:0{digits}d}"
+        big_webp = f"/{pages_dir_rel}/{stem}.webp"
+        small_webp = f"/{pages_dir_rel}/{stem}_sm.webp"
+        picture = ""
+        if os.path.exists(os.path.join(out_dir, f"{stem}.webp")) and os.path.exists(os.path.join(out_dir, f"{stem}_sm.webp")):
+            picture = (
+                f'    <picture>\n'
+                f'      <source type="image/webp"\n'
+                f'              srcset="{small_webp} 840w, {big_webp} {size[0]}w"\n'
+                f'              sizes="(max-width: 900px) 100vw, 1080px">\n'
+            )
+            closing = "    </picture>\n"
+        else:
+            closing = ""
         figs.append(
             f'<figure class="rpage" id="{"p" if prefix == "p" else prefix}{i}">\n'
             f'  <a href="{urls[i]}" target="_blank" rel="noopener" aria-label="第 {i} 页，共 {count} 页，点击查看原图">\n'
+            f'{picture}'
             f'    <img src="{urls[i]}" width="{size[0]}" height="{size[1]}" {load} decoding="async" alt="{e(alt_text)}">\n'
+            f'{closing}'
             f'  </a>\n'
             f'  <figcaption>{i} / {count}</figcaption>\n'
             f'</figure>'
         )
     gallery = "\n".join(figs)
+    first_stem = f"{prefix}{1:0{digits}d}"
+    preload_img = ""
+    if os.path.exists(os.path.join(out_dir, f"{first_stem}.webp")):
+        preload_img = f'<link rel="preload" as="image" type="image/webp" href="/{pages_dir_rel}/{first_stem}.webp" fetchpriority="high">'
 
     buttons, encodings = download_buttons(m)
     alt_links = "\n".join(
@@ -300,6 +339,7 @@ def build(manifest_path, force_pages=False, no_render=False):
         og_image_alt=e(m.get("og_image_alt", m["cover"]["alt"])),
         og_locale=m.get("locale", "zh_CN"),
         alternates=alt_links,
+        preload_img=preload_img,
         jsonld=json.dumps(ld, ensure_ascii=False),
         cover_src=e(m["cover"]["src"]),
         cover_w=m["cover"]["width"],
